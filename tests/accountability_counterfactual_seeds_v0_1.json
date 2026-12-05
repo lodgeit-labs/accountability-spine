@@ -1,0 +1,155 @@
+{
+  "suite_id": "accountability_spine_v0_1",
+  "status": "experimental_constraint_candidate",
+  "base_scenario": "tc1_happy_path",
+  "base_expected": {
+    "accountable_reports": [
+      "report_r1"
+    ],
+    "trustworthy_reports": [
+      "report_r1"
+    ],
+    "failures": []
+  },
+  "counterfactual_mutations": [
+    {
+      "mutation_id": "cf_01_drop_evidence_link",
+      "question": "Would report_r1 still be accountable if evidence_e1 were not linked to claim_c1?",
+      "retract_facts": [
+        "evidence_e1 is linked to claim_c1."
+      ],
+      "assert_facts": [],
+      "expected_accountable": false,
+      "expected_failure": {
+        "report": "report_r1",
+        "claim": "claim_c1",
+        "reason": "missing_supporting_evidence"
+      }
+    },
+    {
+      "mutation_id": "cf_02_supersede_evidence",
+      "question": "Would report_r1 still be accountable if evidence_e1 had been superseded?",
+      "retract_facts": [],
+      "assert_facts": [
+        "evidence_e1 is superseded."
+      ],
+      "expected_accountable": false,
+      "expected_failure": {
+        "report": "report_r1",
+        "claim": "claim_c1",
+        "reason": "missing_supporting_evidence"
+      }
+    },
+    {
+      "mutation_id": "cf_03_drop_provenance_timestamp",
+      "question": "Would report_r1 still be accountable if evidence_e1 lacked a timestamp?",
+      "retract_facts": [
+        "evidence_e1 has timestamp '2026-12-04T09:00:00Z'."
+      ],
+      "assert_facts": [],
+      "expected_accountable": false,
+      "expected_failure": {
+        "report": "report_r1",
+        "claim": "claim_c1",
+        "reason": "missing_traceable_provenance"
+      }
+    },
+    {
+      "mutation_id": "cf_04_revoke_reviewer_authority",
+      "question": "Would report_r1 still be accountable if bob lacked authority to review claim_c1?",
+      "retract_facts": [
+        "bob is authorized to review claim_c1."
+      ],
+      "assert_facts": [],
+      "expected_accountable": false,
+      "expected_failure": {
+        "report": "report_r1",
+        "claim": "claim_c1",
+        "reason": "unauthorized_reviewer"
+      }
+    },
+    {
+      "mutation_id": "cf_05_preparer_reviews_own_claim",
+      "question": "Would report_r1 still be accountable if alice, the preparer, performed the only review?",
+      "retract_facts": [
+        "bob reviewed claim_c1."
+      ],
+      "assert_facts": [
+        "alice reviewed claim_c1.",
+        "alice is authorized to review claim_c1."
+      ],
+      "expected_accountable": false,
+      "expected_failure": {
+        "report": "report_r1",
+        "claim": "claim_c1",
+        "reason": "self_review_prohibited"
+      }
+    },
+    {
+      "mutation_id": "cf_06_inject_unresolved_exception",
+      "question": "Would report_r1 still be accountable if an unresolved exception existed on claim_c1?",
+      "retract_facts": [],
+      "assert_facts": [
+        "claim_c1 has unresolved exception recon_mismatch_99."
+      ],
+      "expected_accountable": false,
+      "expected_failure": {
+        "report": "report_r1",
+        "claim": "claim_c1",
+        "reason": "unresolved_exception"
+      }
+    },
+    {
+      "mutation_id": "cf_07_drop_all_claims_anti_vacuity",
+      "question": "Would report_r1 pass vacuously if its material claims were omitted from the payload?",
+      "retract_facts": [
+        "report_r1 contains claim_c1."
+      ],
+      "assert_facts": [],
+      "expected_accountable": false,
+      "expected_failure": null
+    },
+    {
+      "mutation_id": "cf_08_drop_responsible_actor",
+      "question": "Would report_r1 still be accountable if alice were not responsible for claim_c1?",
+      "retract_facts": [
+        "alice is responsible for claim_c1."
+      ],
+      "assert_facts": [],
+      "expected_accountable": false,
+      "expected_failure": {
+        "report": "report_r1",
+        "claim": "claim_c1",
+        "reason": "missing_responsible_actor"
+      }
+    },
+    {
+      "mutation_id": "cf_09_drop_review",
+      "question": "Would report_r1 still be accountable if claim_c1 had no recorded review?",
+      "retract_facts": [
+        "bob reviewed claim_c1."
+      ],
+      "assert_facts": [],
+      "expected_accountable": false,
+      "expected_failure": {
+        "report": "report_r1",
+        "claim": "claim_c1",
+        "reason": "missing_review"
+      }
+    },
+    {
+      "mutation_id": "cf_10_add_reviewer_conflict",
+      "question": "Would report_r1 still be accountable if bob had a conflict of interest on claim_c1?",
+      "retract_facts": [],
+      "assert_facts": [
+        "bob has a conflict of interest on claim_c1."
+      ],
+      "expected_accountable": false,
+      "expected_failure": {
+        "report": "report_r1",
+        "claim": "claim_c1",
+        "reason": "reviewer_conflict_of_interest"
+      }
+    }
+  ]
+}

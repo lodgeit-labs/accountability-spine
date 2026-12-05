@@ -1,0 +1,521 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lodgeit.org/schemas/experimental/fbt-accountable-claim-envelope-v0.1.schema.json",
+  "title": "FBT Calculator Accountable Claim Envelope v0.1",
+  "description": "Experimental envelope for wrapping fbt-calculator-api outputs as evidence-backed accountability claims. Candidate schema only; not LodgeiT canon.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "status",
+    "report_envelope",
+    "claim",
+    "evidence_items",
+    "provenance_chain",
+    "audit_events",
+    "assurance_gate"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "fbt_accountable_claim_envelope_v0_1"
+    },
+    "status": {
+      "const": "experimental_constraint_candidate"
+    },
+    "report_envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "report_id",
+        "report_type",
+        "jurisdiction",
+        "period_start",
+        "period_end",
+        "report_sha256"
+      ],
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]+$"
+        },
+        "report_type": {
+          "type": "string",
+          "enum": [
+            "fbt_return",
+            "fbt_schedule",
+            "fbt_workpaper",
+            "other"
+          ]
+        },
+        "jurisdiction": {
+          "type": "string",
+          "enum": [
+            "AU"
+          ]
+        },
+        "period_start": {
+          "type": "string",
+          "format": "date"
+        },
+        "period_end": {
+          "type": "string",
+          "format": "date"
+        },
+        "report_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sbrm_or_tavi_anchor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "anchor_type",
+            "anchor_id"
+          ],
+          "properties": {
+            "anchor_type": {
+              "type": "string",
+              "enum": [
+                "sbrm_report",
+                "sbrm_information_block",
+                "sbrm_fact",
+                "tavi_report_instance",
+                "none"
+              ]
+            },
+            "anchor_id": {
+              "type": "string"
+            },
+            "anchor_sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "claim_type",
+        "materiality_status",
+        "claim_text",
+        "responsible_actor_id",
+        "prepared_by_actor_id",
+        "review"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]+$"
+        },
+        "claim_type": {
+          "type": "string",
+          "enum": [
+            "fbt_calculation_result",
+            "fbt_schedule_total",
+            "fbt_statutory_position",
+            "fbt_return_claim",
+            "disclosure_block_claim"
+          ]
+        },
+        "materiality_status": {
+          "type": "string",
+          "enum": [
+            "material",
+            "immaterial",
+            "not_assessed"
+          ]
+        },
+        "claim_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim_reference"
+          },
+          "default": []
+        },
+        "responsible_actor_id": {
+          "type": "string"
+        },
+        "prepared_by_actor_id": {
+          "type": "string"
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reviewed",
+            "reviewer_actor_id",
+            "reviewer_authorized"
+          ],
+          "properties": {
+            "reviewed": {
+              "type": "boolean"
+            },
+            "reviewer_actor_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reviewer_authorized": {
+              "type": "boolean",
+              "description": "Input authority fact. The spine still derives valid independent review by checking authority plus no self-review plus no conflict."
+            },
+            "reviewer_independent": {
+              "type": "boolean",
+              "description": "Deprecated input convenience field. Do not use as proof. Independence must be derived by the accountability spine.",
+              "deprecated": true
+            },
+            "review_timestamp": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "review_note_sha256": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/sha256"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reviewer_independence_result": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "not_run",
+                "derived_independent",
+                "self_review_prohibited",
+                "reviewer_conflict_of_interest",
+                null
+              ],
+              "readOnly": true,
+              "description": "Optional derived output from the accountability spine or harness; not an input fact."
+            }
+          },
+          "description": "Input review facts only. Independence is derived by the accountability spine from reviewer, preparer, authority, and conflict facts; do not treat this schema as proof of independent review."
+        },
+        "unresolved_exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exception"
+          },
+          "default": []
+        }
+      }
+    },
+    "evidence_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/evidence_item"
+      }
+    },
+    "provenance_chain": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/provenance_step"
+      }
+    },
+    "audit_events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/audit_event"
+      },
+      "default": []
+    },
+    "assurance_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_procedures_completed",
+        "accountability_status",
+        "trust_status",
+        "failure_reasons"
+      ],
+      "properties": {
+        "required_procedures_completed": {
+          "type": "boolean"
+        },
+        "accountability_status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "passed",
+            "failed"
+          ],
+          "readOnly": true,
+          "description": "Derived output from the accountability spine or harness; not a source assertion."
+        },
+        "trust_status": {
+          "type": "string",
+          "enum": [
+            "not_run",
+            "derived_trustworthy",
+            "not_trustworthy"
+          ],
+          "readOnly": true,
+          "description": "Derived output from the accountability spine or harness; not a source assertion."
+        },
+        "failure_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "missing_responsible_actor",
+              "missing_supporting_evidence",
+              "missing_traceable_provenance",
+              "missing_review",
+              "unauthorized_reviewer",
+              "self_review_prohibited",
+              "reviewer_conflict_of_interest",
+              "unresolved_exception"
+            ]
+          },
+          "default": [],
+          "readOnly": true,
+          "description": "Derived output from the accountability spine or harness; not a source assertion."
+        },
+        "empty_report_anti_vacuity_blocked": {
+          "type": "boolean",
+          "readOnly": true,
+          "description": "Harness-level result for payloads with no bound material claim. This is not a claim-level LE failure reason."
+        }
+      },
+      "description": "Output/readback section. These fields are derived by the accountability spine or harness and must not be accepted as source facts."
+    }
+  },
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[A-Fa-f0-9]{64}$"
+    },
+    "claim_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference_type",
+        "reference_id"
+      ],
+      "properties": {
+        "reference_type": {
+          "type": "string",
+          "enum": [
+            "sbrm_fact",
+            "sbrm_information_block",
+            "tavi_object",
+            "calculator_output",
+            "workpaper"
+          ]
+        },
+        "reference_id": {
+          "type": "string"
+        },
+        "reference_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "evidence_type",
+        "linked_claim_id",
+        "valid",
+        "superseded",
+        "source",
+        "timestamp",
+        "system_or_actor_id",
+        "content_sha256"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]+$"
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "source_document",
+            "ledger_event",
+            "bank_feed_record",
+            "contract",
+            "deterministic_calculation_trace",
+            "fbt_engine_output",
+            "rule_file",
+            "review_note"
+          ]
+        },
+        "linked_claim_id": {
+          "type": "string"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "superseded": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "system_or_actor_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_id",
+        "step_type",
+        "input_sha256",
+        "output_sha256",
+        "generator_id",
+        "timestamp"
+      ],
+      "properties": {
+        "step_id": {
+          "type": "string"
+        },
+        "step_type": {
+          "type": "string",
+          "enum": [
+            "ingest",
+            "normalize",
+            "calculate",
+            "validate",
+            "render",
+            "review"
+          ]
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "output_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "generator_id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rule_file_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "engine_version": {
+          "type": "string"
+        }
+      }
+    },
+    "audit_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "actor_id",
+        "timestamp"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "event_type": {
+          "type": "string",
+          "enum": [
+            "created",
+            "updated",
+            "reviewed",
+            "approved",
+            "rejected",
+            "overridden",
+            "exception_opened",
+            "exception_resolved"
+          ]
+        },
+        "actor_id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "prior_state": {
+          "type": "string"
+        },
+        "new_state": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "exception_id",
+        "exception_type",
+        "material",
+        "resolved"
+      ],
+      "properties": {
+        "exception_id": {
+          "type": "string"
+        },
+        "exception_type": {
+          "type": "string",
+          "enum": [
+            "variance_over_threshold",
+            "reconciliation_mismatch",
+            "missing_source_record",
+            "manual_override",
+            "other"
+          ]
+        },
+        "material": {
+          "type": "boolean"
+        },
+        "resolved": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

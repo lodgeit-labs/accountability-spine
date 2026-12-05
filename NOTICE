@@ -1,0 +1,32 @@
+Accountability Spine (Logical English kit)
+Copyright 2026 LodgeiT Labs
+
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+Status: experimental constraint candidate. Not LodgeiT canon.
+
+
+Attribution
+-----------
+
+This kit narrows five ideas (claim, evidence, provenance, authorised review,
+unresolved exception) from the Accountability Ontology Prototype in RDF
+published on the Digital Financial Reporting blog (Seattle Method), by
+Charles Hoffman:
+
+    https://digitalfinancialreporting.blogspot.com/2026/11/accountability-ontology-prototype-in-rdf.html
+
+No files from that ontology are copied into this repository. It is cited as a
+candidate external ontology only. Nothing here is endorsed by, or an official
+implementation of, that work.
+
+
+Referenced (not redistributed)
+------------------------------
+
+Logical English engine, Apache-2.0, by Logical Contracts:
+
+    https://github.com/LogicalContracts/LogicalEnglish
+
+The rules in this kit were tested against commit
+1b31805c917d2e857e95ad66352d1465658fa3e6. The engine is not vendored here.

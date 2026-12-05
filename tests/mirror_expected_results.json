@@ -1,0 +1,465 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "kind": "scenario",
+      "id": "tc1_happy_path",
+      "passed": true,
+      "result": {
+        "accountable": [
+          "report_r1"
+        ],
+        "failures": [],
+        "trustworthy": [
+          "report_r1"
+        ]
+      },
+      "expected": {
+        "accountable": true,
+        "trustworthy": true,
+        "failures": []
+      }
+    },
+    {
+      "kind": "scenario",
+      "id": "tc2_missing_evidence",
+      "passed": true,
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_supporting_evidence"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected": {
+        "accountable": false,
+        "trustworthy": false,
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_supporting_evidence"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "scenario",
+      "id": "tc3_missing_provenance",
+      "passed": true,
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_traceable_provenance"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected": {
+        "accountable": false,
+        "trustworthy": false,
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_traceable_provenance"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "scenario",
+      "id": "tc4_unauthorized_reviewer",
+      "passed": true,
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "unauthorized_reviewer"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected": {
+        "accountable": false,
+        "trustworthy": false,
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "unauthorized_reviewer"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "scenario",
+      "id": "tc5_unresolved_exception",
+      "passed": true,
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "unresolved_exception"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected": {
+        "accountable": false,
+        "trustworthy": false,
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "unresolved_exception"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "scenario",
+      "id": "tc6_self_review_prohibited",
+      "passed": true,
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "self_review_prohibited"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected": {
+        "accountable": false,
+        "trustworthy": false,
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "self_review_prohibited"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "scenario",
+      "id": "tc7_empty_report_anti_vacuity",
+      "passed": true,
+      "result": {
+        "accountable": [],
+        "failures": [],
+        "trustworthy": []
+      },
+      "expected": {
+        "accountable": false,
+        "trustworthy": false,
+        "failures": []
+      }
+    },
+    {
+      "kind": "scenario",
+      "id": "tc8_missing_responsible_actor",
+      "passed": true,
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_responsible_actor"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected": {
+        "accountable": false,
+        "trustworthy": false,
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_responsible_actor"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "scenario",
+      "id": "tc9_missing_review",
+      "passed": true,
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_review"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected": {
+        "accountable": false,
+        "trustworthy": false,
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_review"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "scenario",
+      "id": "tc10_reviewer_conflict_of_interest",
+      "passed": true,
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "reviewer_conflict_of_interest"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected": {
+        "accountable": false,
+        "trustworthy": false,
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "reviewer_conflict_of_interest"
+          ]
+        ]
+      }
+    },
+    {
+      "kind": "counterfactual",
+      "id": "cf_01_drop_evidence_link",
+      "passed": true,
+      "question": "Would report_r1 still be accountable if evidence_e1 were not linked to claim_c1?",
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_supporting_evidence"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected_failure": [
+        "report_r1",
+        "claim_c1",
+        "missing_supporting_evidence"
+      ]
+    },
+    {
+      "kind": "counterfactual",
+      "id": "cf_02_supersede_evidence",
+      "passed": true,
+      "question": "Would report_r1 still be accountable if evidence_e1 had been superseded?",
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_supporting_evidence"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected_failure": [
+        "report_r1",
+        "claim_c1",
+        "missing_supporting_evidence"
+      ]
+    },
+    {
+      "kind": "counterfactual",
+      "id": "cf_03_drop_provenance_timestamp",
+      "passed": true,
+      "question": "Would report_r1 still be accountable if evidence_e1 lacked a timestamp?",
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_traceable_provenance"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected_failure": [
+        "report_r1",
+        "claim_c1",
+        "missing_traceable_provenance"
+      ]
+    },
+    {
+      "kind": "counterfactual",
+      "id": "cf_04_revoke_reviewer_authority",
+      "passed": true,
+      "question": "Would report_r1 still be accountable if bob lacked authority to review claim_c1?",
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "unauthorized_reviewer"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected_failure": [
+        "report_r1",
+        "claim_c1",
+        "unauthorized_reviewer"
+      ]
+    },
+    {
+      "kind": "counterfactual",
+      "id": "cf_05_preparer_reviews_own_claim",
+      "passed": true,
+      "question": "Would report_r1 still be accountable if alice, the preparer, performed the only review?",
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "self_review_prohibited"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected_failure": [
+        "report_r1",
+        "claim_c1",
+        "self_review_prohibited"
+      ]
+    },
+    {
+      "kind": "counterfactual",
+      "id": "cf_06_inject_unresolved_exception",
+      "passed": true,
+      "question": "Would report_r1 still be accountable if an unresolved exception existed on claim_c1?",
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "unresolved_exception"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected_failure": [
+        "report_r1",
+        "claim_c1",
+        "unresolved_exception"
+      ]
+    },
+    {
+      "kind": "counterfactual",
+      "id": "cf_07_drop_all_claims_anti_vacuity",
+      "passed": true,
+      "question": "Would report_r1 pass vacuously if its material claims were omitted from the payload?",
+      "result": {
+        "accountable": [],
+        "failures": [],
+        "trustworthy": []
+      },
+      "expected_failure": null
+    },
+    {
+      "kind": "counterfactual",
+      "id": "cf_08_drop_responsible_actor",
+      "passed": true,
+      "question": "Would report_r1 still be accountable if alice were not responsible for claim_c1?",
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_responsible_actor"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected_failure": [
+        "report_r1",
+        "claim_c1",
+        "missing_responsible_actor"
+      ]
+    },
+    {
+      "kind": "counterfactual",
+      "id": "cf_09_drop_review",
+      "passed": true,
+      "question": "Would report_r1 still be accountable if claim_c1 had no recorded review?",
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "missing_review"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected_failure": [
+        "report_r1",
+        "claim_c1",
+        "missing_review"
+      ]
+    },
+    {
+      "kind": "counterfactual",
+      "id": "cf_10_add_reviewer_conflict",
+      "passed": true,
+      "question": "Would report_r1 still be accountable if bob had a conflict of interest on claim_c1?",
+      "result": {
+        "accountable": [],
+        "failures": [
+          [
+            "report_r1",
+            "claim_c1",
+            "reviewer_conflict_of_interest"
+          ]
+        ],
+        "trustworthy": []
+      },
+      "expected_failure": [
+        "report_r1",
+        "claim_c1",
+        "reviewer_conflict_of_interest"
+      ]
+    }
+  ]
+}

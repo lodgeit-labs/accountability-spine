@@ -1,0 +1,47 @@
+name: LE check
+
+# Runs the two runners in tests/ and compares the Logical English engine's
+# answers with the independent SWI-Prolog mirror.
+#
+# The Logical English engine is pinned to the commit the kit was verified
+# against. Bumping ENGINE_COMMIT is a deliberate act: re-run both runners
+# locally, record the result in README.md under "What has been verified", and
+# only then change the pin here.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      ENGINE_COMMIT: 1b31805c917d2e857e95ad66352d1465658fa3e6
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - name: Install SWI-Prolog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends swi-prolog-nox
+          swipl --version
+
+      - name: Check out the Logical English engine at the pinned commit
+        run: |
+          git clone --quiet https://github.com/LogicalContracts/LogicalEnglish engine
+          git -C engine checkout --quiet "$ENGINE_COMMIT"
+          git -C engine log --oneline -1
+
+      - name: Prolog mirror
+        working-directory: tests
+        run: python3 run_accountability_counterfactuals.py --json
+
+      - name: Logical English against the mirror
+        working-directory: tests
+        run: python3 run_le_native_v0_2.py --engine ../engine --json
