@@ -1,0 +1,12 @@
+@prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
+@prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:r1 a acct:Report, acct:TrustworthyReport ; acct:containsClaim ex:c1 ; acct:assuranceProceduresCompleted true .
+ex:c1 a acct:MaterialClaim ; acct:preparedBy ex:alice ; acct:responsibleActor ex:alice ; acct:evidence ex:e1 ; acct:reviewedBy ex:bob ; acct:authorizedReviewer ex:bob ; acct:unresolvedExceptionItem ex:variance-over-threshold-01 .
+ex:e1 a acct:EvidenceItem ; acct:valid true ; acct:source ex:xero-gl-export-batch-44 ; acct:generatedAtTime "2026-12-04T09:00:00Z"^^xsd:dateTime ; acct:generatedBy ex:clawdog-ingestor-v1 .
+ex:alice a acct:Actor .
+ex:bob a acct:Actor .
+ex:clawdog-ingestor-v1 a acct:Actor .
+ex:xero-gl-export-batch-44 a acct:Source .
+ex:variance-over-threshold-01 a acct:Exception .
