@@ -183,6 +183,26 @@ which LE2 also defines itself. v0.3 says `has been superseded`.
 This file follows all of these so that it runs on both engines. The comparison
 with the mirror treats a space and an underscore in a name as the same.
 
+## RDF / SHACL candidate projection
+
+This repository includes a candidate RDF/SHACL projection of the Accountability Spine v0.2 Logical English model under rdf/.
+
+Status: candidate / non-canon. RDF stores the vocabulary and instance graph shape; SHACL checks structural accountability constraints; Logical English remains the proof/explanation gate for derived concepts such as AccountableReport and TrustworthyReport.
+
+Validation setup on Windows CMD:
+
+python -m venv .venv-rdf
+.\.venv-rdf\Scripts\python.exe -m pip install --upgrade pip
+.\.venv-rdf\Scripts\python.exe -m pip install -r requirements-rdf.txt
+validate-rdf.cmd
+
+Expected validation results:
+
+- rdf/examples/passing-report.ttl -> Conforms: True
+- rdf/examples/failing-unresolved-exception.ttl -> Conforms: False
+
+Recorded local outputs are in rdf/results/.
+
 ## Licence
 
 See `LICENSE`.

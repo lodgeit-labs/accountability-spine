@@ -1,0 +1,70 @@
+@prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+acct:MaterialClaimShape
+    a sh:NodeShape ;
+    sh:targetClass acct:MaterialClaim ;
+    sh:message "A material claim must have a responsible actor, valid traceable evidence, an independent authorized review, and no unresolved exception." ;
+    sh:property [ sh:path acct:responsibleActor ; sh:class acct:Actor ; sh:minCount 1 ; sh:message "Missing responsible actor." ] ;
+    sh:property [ sh:path acct:evidence ; sh:class acct:EvidenceItem ; sh:minCount 1 ; sh:node acct:EvidenceItemShape ; sh:message "Missing valid traceable supporting evidence." ] ;
+    sh:property [ sh:path acct:reviewedBy ; sh:class acct:Actor ; sh:minCount 1 ; sh:message "Missing recorded review." ] ;
+    sh:property [ sh:path acct:unresolvedExceptionItem ; sh:maxCount 0 ; sh:message "Unresolved exception blocks claim accountability." ] ;
+    sh:sparql [
+        sh:message "Every reviewer must be explicitly authorized for the claim." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this ?reviewer
+            WHERE { $this acct:reviewedBy ?reviewer . FILTER NOT EXISTS { $this acct:authorizedReviewer ?reviewer . } }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Self-review is prohibited: a preparer cannot be the independent reviewer." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this ?actor
+            WHERE { $this acct:preparedBy ?actor ; acct:reviewedBy ?actor . }
+        """
+    ] ;
+    sh:sparql [
+        sh:message "Reviewer has a recorded conflict of interest on the claim." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this ?reviewer
+            WHERE { $this acct:reviewedBy ?reviewer ; acct:reviewerConflict ?reviewer . }
+        """
+    ] .
+
+acct:EvidenceItemShape
+    a sh:NodeShape ;
+    sh:targetClass acct:EvidenceItem ;
+    sh:property [ sh:path acct:valid ; sh:hasValue true ; sh:message "Evidence must be explicitly valid." ] ;
+    sh:property [ sh:path acct:source ; sh:class acct:Source ; sh:minCount 1 ; sh:message "Evidence must have a source." ] ;
+    sh:property [ sh:path acct:generatedAtTime ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:message "Evidence must have a timestamp." ] ;
+    sh:property [ sh:path acct:generatedBy ; sh:class acct:Actor ; sh:minCount 1 ; sh:message "Evidence must have a generating system or actor." ] ;
+    sh:sparql [
+        sh:message "Superseded evidence cannot provide valid support." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE { $this acct:superseded true . }
+        """
+    ] .
+
+acct:ReportShape
+    a sh:NodeShape ;
+    sh:targetClass acct:Report ;
+    sh:message "A report must contain at least one material claim." ;
+    sh:property [ sh:path acct:containsClaim ; sh:class acct:MaterialClaim ; sh:minCount 1 ; sh:message "Report has no material claim; anti-vacuity gate failed." ] .
+
+acct:TrustworthyReportCandidateShape
+    a sh:NodeShape ;
+    sh:targetClass acct:TrustworthyReport ;
+    sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:hasValue true ; sh:message "Trustworthy report requires completed assurance procedures." ] ;
+    sh:sparql [
+        sh:message "Trust must be derived: a TrustworthyReport cannot contain material claims with unresolved exceptions." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this ?claim
+            WHERE { $this acct:containsClaim ?claim . ?claim acct:unresolvedExceptionItem ?exception . }
+        """
+    ] .
