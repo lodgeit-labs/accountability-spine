@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env sh
+#!/usr/bin/env sh
 set -eu
 PYSHACL="pyshacl"
 SHAPES="./rdf/shapes/accountability-spine.shacl.ttl"

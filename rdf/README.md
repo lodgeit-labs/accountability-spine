@@ -37,3 +37,9 @@ Recorded outputs:
 
 - `results/passing-report-pyshacl.txt`
 - `results/failing-unresolved-exception-pyshacl.txt`
+
+## Checksums
+
+`SHA256SUMS.txt` in this directory covers the files here; the repository root
+`SHA256SUMS.txt` covers the whole tree. Regenerate both when you change anything
+in this directory.
