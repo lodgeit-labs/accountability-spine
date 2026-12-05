@@ -7,7 +7,7 @@ the templates are:
     *an actor* is responsible for *a claim*,
     *an evidence item* is linked to *a claim*,
     *an evidence item* is valid,
-    *an evidence item* is superseded,
+    *an evidence item* has been superseded,
     *an evidence item* has source *a source*,
     *an evidence item* has timestamp *a timestamp*,
     *an evidence item* has system or actor *an actor*,
@@ -49,7 +49,7 @@ an evidence item provides valid support for a claim if
     the evidence item is linked to the claim
     and the evidence item is valid
     and it is not the case that
-        the evidence item is superseded.
+        the evidence item has been superseded.
 
 an evidence item provides traceable support for a claim if
     the evidence item provides valid support for the claim
@@ -314,3 +314,6 @@ query check_trustworthy is:
 
 query check_failure_reasons is:
     which report fails accountability on which claim with reason which reason.
+
+query check_failed_reports is:
+    which report fails accountability.

@@ -24,9 +24,14 @@ implementation of, that work.
 Referenced (not redistributed)
 ------------------------------
 
-Logical English engine, Apache-2.0, by Logical Contracts:
+Logical English 2 (LE2), Apache-2.0, by Logical Contracts:
+
+    https://github.com/LogicalContractsOrg/LogicalEnglish2
+
+Original Logical English engine, Apache-2.0, by Logical Contracts:
 
     https://github.com/LogicalContracts/LogicalEnglish
 
-The rules in this kit were tested against commit
-1b31805c917d2e857e95ad66352d1465658fa3e6. The engine is not vendored here.
+The rules in this kit were tested against LE2 commit
+a3c2da760d0f319edca802622c46350816ca374f and original-engine commit
+1b31805c917d2e857e95ad66352d1465658fa3e6. Neither engine is vendored here.

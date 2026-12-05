@@ -2,10 +2,13 @@
 
 **Status: experimental constraint candidate. Not LodgeiT canon.**
 
-A small set of executable accountability rules written in
-[Logical English](https://github.com/LogicalContracts/LogicalEnglish), with a
-test suite that runs the rules in the Logical English engine and checks every
-answer against an independent SWI-Prolog version of the same rules.
+A small set of executable accountability rules written in Logical English,
+with a test suite that runs the rules in a Logical English engine and checks
+every answer against an independent SWI-Prolog version of the same rules.
+
+The primary engine is [Logical English 2](https://github.com/LogicalContractsOrg/LogicalEnglish2)
+(LE2). The same file also runs on the
+[original Logical English engine](https://github.com/LogicalContracts/LogicalEnglish).
 
 ## What it says
 
@@ -45,9 +48,9 @@ A map of the wider work is public at <https://bra.in/4j3BPE>.
 
 | Path | What it is |
 |---|---|
-| `le/accountability_spine_v0_2.le` | The Logical English source: templates, rules, 10 scenarios, 3 queries. |
-| `tests/run_le_native_v0_2.py` | Runs the `.le` file in the Logical English engine and compares all answers with the Prolog mirror. |
-| `tests/harness.pl` | The small Prolog harness the runner uses to load the `.le` file and ask the queries. |
+| `le/accountability_spine_v0_3.le` | The Logical English source: templates, rules, 10 scenarios, 4 queries. |
+| `tests/run_le_tests.py` | Runs the `.le` file in a Logical English engine (LE2 or the original) and compares all answers with the expected results. |
+| `tests/harness_le2.pl`, `tests/harness_classic.pl` | The small Prolog harnesses the runner uses, one per engine. |
 | `tests/run_accountability_counterfactuals.py` | The independent SWI-Prolog mirror of the rules, with its own 20 checks. Does not read the `.le` file. |
 | `tests/accountability_counterfactual_seeds_v0_1.json` | 10 counterfactual mutations of the happy path, each with its expected failure reason. |
 | `tests/mirror_expected_results.json` | The mirror's results for all 20 checks. The expected answers. |
@@ -58,22 +61,23 @@ A map of the wider work is public at <https://bra.in/4j3BPE>.
 
 You need Python 3.9+, SWI-Prolog (`swipl` on your PATH) and git.
 
-1. Get this kit and the Logical English engine:
+1. Get this kit and Logical English 2:
 
    ```
-   git clone https://github.com/LogicalContracts/LogicalEnglish
+   git clone https://github.com/lodgeit-labs/accountability-spine
+   git clone https://github.com/LogicalContractsOrg/LogicalEnglish2
    ```
 
-2. Run the Logical English check from the kit's `tests` folder:
+2. Run the check from the kit's `tests` folder:
 
    ```
-   python run_le_native_v0_2.py --engine <path to the LogicalEnglish folder>
+   python run_le_tests.py --engine <path to the LogicalEnglish2 folder>
    ```
 
    Expected last line, with exit code 0:
 
    ```
-   20 of 20 match the mirror (mirror_expected_results.json)
+   20 of 20 match the expected results (le2 engine)
    ```
 
 3. Optional. Run the Prolog mirror on its own:
@@ -84,6 +88,10 @@ You need Python 3.9+, SWI-Prolog (`swipl` on your PATH) and git.
 
    Expected: `"status": "passed"`, exit code 0.
 
+To use the original engine instead, clone
+`https://github.com/LogicalContracts/LogicalEnglish` and pass that folder to
+`--engine`. The runner detects which engine it has been given.
+
 Useful options for step 2: `--json` for a machine-readable report, `--keep` to
 keep the generated 20-scenario `.le` file so you can read it.
 
@@ -92,12 +100,13 @@ Exit codes for both runners: `0` all checks pass, `1` a check failed,
 
 ## What the tests check
 
-There are 20 checks: 10 scenarios and 10 counterfactuals. For each one, three
+There are 20 checks: 10 scenarios and 10 counterfactuals. For each one, four
 questions are asked:
 
 1. Which report is an accountable report?
 2. Which report is trustworthy?
 3. Which report fails accountability on which claim, with which reason?
+4. Which report fails accountability?
 
 A counterfactual takes the happy path, removes or adds one or two facts, and
 reruns the questions. The result must flip, and the failure reason must be the
@@ -107,16 +116,37 @@ report with nothing in it is not accountable.
 The counterfactuals are not written in the `.le` file. The runner builds them
 from the seeds file and runs them through the engine as ordinary scenarios.
 
+The expected answers for questions 1 to 3 come from the Prolog mirror. The
+mirror does not report question 4, so its expected answer is derived from
+question 3: the reports that have at least one failure reason.
+
 ## What has been verified
 
 | Run | Environment | Result |
 |---|---|---|
-| Prolog mirror | Windows | 20 of 20 pass |
+| Logical English v0.3 on LE2 | Linux, SWI-Prolog 9.0.4, LE2 commit `a3c2da76` | 20 of 20 match |
+| Logical English v0.3 on the original engine | Linux, SWI-Prolog 9.0.4, engine commit `1b31805c` | 20 of 20 match |
 | Prolog mirror | Linux, SWI-Prolog 9.0.4 | 20 of 20 pass |
-| Logical English v0.2 against the mirror | Linux, SWI-Prolog 9.0.4, engine commit `1b31805c` | 20 of 20 match |
-| Logical English v0.2 against the mirror | Windows, SWI-Prolog 10.1.4, engine commit `1b31805c` | 20 of 20 match |
+| Prolog mirror | Windows | 20 of 20 pass |
 
-The Logical English run has been reproduced in two environments.
+v0.3 has been run on Linux only. It has not yet been run on Windows, on either
+engine. (v0.2 was run on the original engine on both Linux and Windows; see the
+git history.)
+
+## Known gaps in the tests
+
+- **The trust rule is only partly tested.** No scenario has a report that is
+  accountable but has not completed its assurance procedures, or that is
+  accountable but has an unresolved material exception at report level.
+  Removing the assurance condition from the trust rule does not fail any of the
+  20 checks. A scenario for each case is needed before a v1.
+- **An empty report is neither accountable nor "failing accountability".**
+  `a report fails accountability` needs an unaccountable material claim, and an
+  empty report has no claims. Whether that is the intended reading is an open
+  design question.
+- **`has been superseded` has no rule and no fact in the 10 base scenarios.**
+  LE2 warns that the predicate is undefined when the base file is loaded alone.
+  It is exercised only by one counterfactual.
 
 ## What this does not prove
 
@@ -125,24 +155,33 @@ The Logical English run has been reproduced in two environments.
   working position is that a claim wraps one or more reporting facts and is not
   the fact itself.
 - That the JSON Schemas validate real payloads.
-- Anything about later engine versions. The engine commit tested is
+- Anything about later engine versions. The commits tested are LE2
+  `a3c2da760d0f319edca802622c46350816ca374f` and the original engine
   `1b31805c917d2e857e95ad66352d1465658fa3e6`.
 
-## Two things to know before editing the `.le` file
+## Things to know before editing the `.le` file
 
-Both were found the hard way with this engine version.
+**On both engines: template wording must be unique.** The engines ignore the
+type words between asterisks. `*a claim* is accountable` and `*a report* is
+accountable` become the same predicate, so a query about reports also returns
+claims. That is why this file says `is an accountable claim` and `is an
+accountable report`. LE2 now warns about this when it loads the file; the
+original engine does not.
 
-1. **Template wording must be unique.** The engine ignores the type words
-   between asterisks. `*a claim* is accountable` and `*a report* is accountable`
-   become the same predicate. That is why this file says `is an accountable
-   claim` and `is an accountable report`.
-2. **Do not use underscores in names inside scenarios.** `claim_c1` is read
-   differently depending on where it sits in the sentence, so facts about it do
-   not join. Write `claim c1`. The comparison with the mirror treats a space and
-   an underscore in a name as the same.
+**On LE2: avoid the wording of built-in templates.** v0.2 said `is superseded`,
+which LE2 also defines itself. v0.3 says `has been superseded`.
 
-Also: write one condition per line, put the body of `it is not the case that`
-on its own indented line, and keep Unix (LF) line endings.
+**On the original engine only:**
+
+- Do not use underscores in names inside scenarios. `claim_c1` is read
+  differently depending on where it sits in the sentence, so facts about it do
+  not join. Write `claim c1`. LE2 handles both forms correctly.
+- Write one condition per line, and put the body of `it is not the case that`
+  on its own indented line.
+- Keep Unix (LF) line endings.
+
+This file follows all of these so that it runs on both engines. The comparison
+with the mirror treats a space and an underscore in a name as the same.
 
 ## Licence
 

@@ -1,6 +1,7 @@
-% LE-native harness: loads a Logical English file and prints every scenario x query answer.
-% Run from the LogicalEnglish engine folder:
-%   swipl -q -l harness.pl -g "run('<file.le>')" -t halt
+% Harness for the original Logical English engine (github.com/LogicalContracts/LogicalEnglish).
+% Loads a Logical English file and prints every scenario x query answer.
+% Run from the engine folder:
+%   swipl -q -l harness_classic.pl -g "run('<file.le>')" -t halt
 :- set_prolog_flag(encoding, utf8).
 :- use_module(le_cli).
 run(File) :-
