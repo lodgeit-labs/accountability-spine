@@ -1,4 +1,4 @@
-﻿name: RDF SHACL check
+name: RDF SHACL check
 
 on:
   pull_request:
