@@ -1,37 +1,42 @@
 {
   "status": "matched",
-  "mirror_report": "mirror_expected_results.json",
+  "engine": "le2",
+  "engine_commit": "a3c2da760d0f319edca802622c46350816ca374f",
+  "le_file": "accountability_spine_v0_3.le",
   "matched": 20,
   "total": 20,
+  "engine_warnings": [],
   "checks": [
     {
       "id": "tc1_happy_path",
       "kind": "scenario",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [
           "report_r1"
         ],
         "trustworthy": [
           "report_r1"
         ],
-        "failures": []
+        "failures": [],
+        "failed_reports": []
       },
-      "mirror": {
+      "expected": {
         "accountable": [
           "report_r1"
         ],
         "trustworthy": [
           "report_r1"
         ],
-        "failures": []
+        "failures": [],
+        "failed_reports": []
       }
     },
     {
       "id": "tc2_missing_evidence",
       "kind": "scenario",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -40,9 +45,12 @@
             "claim_c1",
             "missing_supporting_evidence"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -51,6 +59,9 @@
             "claim_c1",
             "missing_supporting_evidence"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -58,7 +69,7 @@
       "id": "tc3_missing_provenance",
       "kind": "scenario",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -67,9 +78,12 @@
             "claim_c1",
             "missing_traceable_provenance"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -78,6 +92,9 @@
             "claim_c1",
             "missing_traceable_provenance"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -85,7 +102,7 @@
       "id": "tc4_unauthorized_reviewer",
       "kind": "scenario",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -94,9 +111,12 @@
             "claim_c1",
             "unauthorized_reviewer"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -105,6 +125,9 @@
             "claim_c1",
             "unauthorized_reviewer"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -112,7 +135,7 @@
       "id": "tc5_unresolved_exception",
       "kind": "scenario",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -121,9 +144,12 @@
             "claim_c1",
             "unresolved_exception"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -132,6 +158,9 @@
             "claim_c1",
             "unresolved_exception"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -139,7 +168,7 @@
       "id": "tc6_self_review_prohibited",
       "kind": "scenario",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -148,9 +177,12 @@
             "claim_c1",
             "self_review_prohibited"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -159,6 +191,9 @@
             "claim_c1",
             "self_review_prohibited"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -166,22 +201,24 @@
       "id": "tc7_empty_report_anti_vacuity",
       "kind": "scenario",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
-        "failures": []
+        "failures": [],
+        "failed_reports": []
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
-        "failures": []
+        "failures": [],
+        "failed_reports": []
       }
     },
     {
       "id": "tc8_missing_responsible_actor",
       "kind": "scenario",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -190,9 +227,12 @@
             "claim_c1",
             "missing_responsible_actor"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -201,6 +241,9 @@
             "claim_c1",
             "missing_responsible_actor"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -208,7 +251,7 @@
       "id": "tc9_missing_review",
       "kind": "scenario",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -217,9 +260,12 @@
             "claim_c1",
             "missing_review"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -228,6 +274,9 @@
             "claim_c1",
             "missing_review"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -235,7 +284,7 @@
       "id": "tc10_reviewer_conflict_of_interest",
       "kind": "scenario",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -244,9 +293,12 @@
             "claim_c1",
             "reviewer_conflict_of_interest"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -255,6 +307,9 @@
             "claim_c1",
             "reviewer_conflict_of_interest"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -262,7 +317,7 @@
       "id": "cf_01_drop_evidence_link",
       "kind": "counterfactual",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -271,9 +326,12 @@
             "claim_c1",
             "missing_supporting_evidence"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -282,6 +340,9 @@
             "claim_c1",
             "missing_supporting_evidence"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -289,7 +350,7 @@
       "id": "cf_02_supersede_evidence",
       "kind": "counterfactual",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -298,9 +359,12 @@
             "claim_c1",
             "missing_supporting_evidence"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -309,6 +373,9 @@
             "claim_c1",
             "missing_supporting_evidence"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -316,7 +383,7 @@
       "id": "cf_03_drop_provenance_timestamp",
       "kind": "counterfactual",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -325,9 +392,12 @@
             "claim_c1",
             "missing_traceable_provenance"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -336,6 +406,9 @@
             "claim_c1",
             "missing_traceable_provenance"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -343,7 +416,7 @@
       "id": "cf_04_revoke_reviewer_authority",
       "kind": "counterfactual",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -352,9 +425,12 @@
             "claim_c1",
             "unauthorized_reviewer"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -363,6 +439,9 @@
             "claim_c1",
             "unauthorized_reviewer"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -370,7 +449,7 @@
       "id": "cf_05_preparer_reviews_own_claim",
       "kind": "counterfactual",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -379,9 +458,12 @@
             "claim_c1",
             "self_review_prohibited"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -390,6 +472,9 @@
             "claim_c1",
             "self_review_prohibited"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -397,7 +482,7 @@
       "id": "cf_06_inject_unresolved_exception",
       "kind": "counterfactual",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -406,9 +491,12 @@
             "claim_c1",
             "unresolved_exception"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -417,6 +505,9 @@
             "claim_c1",
             "unresolved_exception"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -424,22 +515,24 @@
       "id": "cf_07_drop_all_claims_anti_vacuity",
       "kind": "counterfactual",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
-        "failures": []
+        "failures": [],
+        "failed_reports": []
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
-        "failures": []
+        "failures": [],
+        "failed_reports": []
       }
     },
     {
       "id": "cf_08_drop_responsible_actor",
       "kind": "counterfactual",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -448,9 +541,12 @@
             "claim_c1",
             "missing_responsible_actor"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -459,6 +555,9 @@
             "claim_c1",
             "missing_responsible_actor"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -466,7 +565,7 @@
       "id": "cf_09_drop_review",
       "kind": "counterfactual",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -475,9 +574,12 @@
             "claim_c1",
             "missing_review"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -486,6 +588,9 @@
             "claim_c1",
             "missing_review"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     },
@@ -493,7 +598,7 @@
       "id": "cf_10_add_reviewer_conflict",
       "kind": "counterfactual",
       "match": true,
-      "le_native": {
+      "le": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -502,9 +607,12 @@
             "claim_c1",
             "reviewer_conflict_of_interest"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       },
-      "mirror": {
+      "expected": {
         "accountable": [],
         "trustworthy": [],
         "failures": [
@@ -513,6 +621,9 @@
             "claim_c1",
             "reviewer_conflict_of_interest"
           ]
+        ],
+        "failed_reports": [
+          "report_r1"
         ]
       }
     }

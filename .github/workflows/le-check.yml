@@ -1,10 +1,10 @@
 name: LE check
 
-# Runs the two runners in tests/ and compares the Logical English engine's
+# Runs the runners in tests/ and compares each Logical English engine's
 # answers with the independent SWI-Prolog mirror.
 #
-# The Logical English engine is pinned to the commit the kit was verified
-# against. Bumping ENGINE_COMMIT is a deliberate act: re-run both runners
+# Both Logical English engines are pinned to the commits the kit was verified
+# against. Bumping LE2_COMMIT or CLASSIC_COMMIT is a deliberate act: re-run both runners
 # locally, record the result in README.md under "What has been verified", and
 # only then change the pin here.
 
@@ -21,7 +21,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      ENGINE_COMMIT: 1b31805c917d2e857e95ad66352d1465658fa3e6
+      LE2_COMMIT: a3c2da760d0f319edca802622c46350816ca374f
+      CLASSIC_COMMIT: 1b31805c917d2e857e95ad66352d1465658fa3e6
     steps:
       - name: Check out this repository
         uses: actions/checkout@v4
@@ -32,16 +33,26 @@ jobs:
           sudo apt-get install -y --no-install-recommends swi-prolog-nox
           swipl --version
 
-      - name: Check out the Logical English engine at the pinned commit
+      - name: Check out Logical English 2 at the pinned commit
         run: |
-          git clone --quiet https://github.com/LogicalContracts/LogicalEnglish engine
-          git -C engine checkout --quiet "$ENGINE_COMMIT"
-          git -C engine log --oneline -1
+          git clone --quiet https://github.com/LogicalContractsOrg/LogicalEnglish2 le2
+          git -C le2 checkout --quiet "$LE2_COMMIT"
+          git -C le2 log --oneline -1
+
+      - name: Check out the original Logical English engine at the pinned commit
+        run: |
+          git clone --quiet https://github.com/LogicalContracts/LogicalEnglish classic
+          git -C classic checkout --quiet "$CLASSIC_COMMIT"
+          git -C classic log --oneline -1
 
       - name: Prolog mirror
         working-directory: tests
         run: python3 run_accountability_counterfactuals.py --json
 
-      - name: Logical English against the mirror
+      - name: Logical English 2 against the expected results
         working-directory: tests
-        run: python3 run_le_native_v0_2.py --engine ../engine --json
+        run: python3 run_le_tests.py --engine ../le2 --json
+
+      - name: Original Logical English engine against the expected results
+        working-directory: tests
+        run: python3 run_le_tests.py --engine ../classic --json
