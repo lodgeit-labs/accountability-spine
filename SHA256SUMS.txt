@@ -2,7 +2,8 @@
 1e253ef275eec7fc43addba416a2a7e8e9beaf506910b1840f4d88e15dea7642  ./.github/workflows/rdf-shacl-check.yml
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 287721fa05226eb8c966da2cba4c6fc40edac83ed23e80d9f9166ef91d0f9079  ./NOTICE
-96d87bc2e90e608e49566dd960b24cd266a1004e0b7772be77e9bfebe77a8650  ./README.md
+e7b7852e53c78e9d197821a2b65172e11f6cd193ceb69ebeb11e6664c887d67f  ./README.md
+73aa62fd01a07bd4d99ecfaa5c846919e661834ad930c6f3fa8960185b8c5766  ./docs/web-brain-operating-note.md
 7f85c17bc00411d43ca0dde0ad369bf6a452fb07f78cd014e27de249157d7cd7  ./le/accountability_spine_v0_3.le
 e57e28c85a28bef5cf70043f36f9ce0db3a9b463c00a92f8d5e6e3d21d1763ae  ./rdf/README.md
 d40487ccf9dc8a363ae4b4e3aa662627c6b357b880605cab3388cb1daf04d5c6  ./rdf/SHA256SUMS.txt

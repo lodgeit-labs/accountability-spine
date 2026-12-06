@@ -203,6 +203,14 @@ Expected validation results:
 
 Recorded local outputs are in rdf/results/.
 
+## Web Brain operating note
+
+The public TheBrain map at <https://bra.in/4j3BPE> mirrors this repository's status. It is a
+publication and status map, not canon: where the map and the repository disagree, the repository
+is right. The rules for updating it — single-writer discipline, snapshot before sync, the public
+safety red lines, and the promotion gate — are in
+[`docs/web-brain-operating-note.md`](docs/web-brain-operating-note.md).
+
 ## Licence
 
 See `LICENSE`.
