@@ -2,69 +2,123 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-acct:MaterialClaimShape
+# Accountability Spine v0.4: SHACL data gate. Candidate; not LodgeiT canon.
+#
+# Job of this layer: check that the input data is complete and well formed
+# BEFORE the rules run. It does not decide accountability. Whether a claim or
+# a report is accountable is decided only by the Logical English rules.
+#
+# The two checks that the rules also make (materiality stated, preparer
+# recorded) apply to claims that are in a report, exactly as the rules do.
+#
+# Every shape carries acct:violationCode. The codes are listed in
+# tests/cases.json under vocabulary.data_violations.
+
+# --- Materiality must be stated, exactly once (decision D3) ---
+
+acct:ClaimMaterialityStatedShape
     a sh:NodeShape ;
-    sh:targetClass acct:MaterialClaim ;
-    sh:message "A material claim must have a responsible actor, valid traceable evidence, an independent authorized review, and no unresolved exception." ;
-    sh:property [ sh:path acct:responsibleActor ; sh:class acct:Actor ; sh:minCount 1 ; sh:message "Missing responsible actor." ] ;
-    sh:property [ sh:path acct:evidence ; sh:class acct:EvidenceItem ; sh:minCount 1 ; sh:node acct:EvidenceItemShape ; sh:message "Missing valid traceable supporting evidence." ] ;
-    sh:property [ sh:path acct:reviewedBy ; sh:class acct:Actor ; sh:minCount 1 ; sh:message "Missing recorded review." ] ;
-    sh:property [ sh:path acct:unresolvedExceptionItem ; sh:maxCount 0 ; sh:message "Unresolved exception blocks claim accountability." ] ;
+    acct:violationCode "materiality_not_stated" ;
+    sh:targetObjectsOf acct:containsClaim ;
     sh:sparql [
-        sh:message "Every reviewer must be explicitly authorized for the claim." ;
+        sh:message "materiality_not_stated: the claim is not marked material or immaterial." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
-            SELECT $this ?reviewer
-            WHERE { $this acct:reviewedBy ?reviewer . FILTER NOT EXISTS { $this acct:authorizedReviewer ?reviewer . } }
-        """
-    ] ;
-    sh:sparql [
-        sh:message "Self-review is prohibited: a preparer cannot be the independent reviewer." ;
-        sh:select """
-            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
-            SELECT $this ?actor
-            WHERE { $this acct:preparedBy ?actor ; acct:reviewedBy ?actor . }
-        """
-    ] ;
-    sh:sparql [
-        sh:message "Reviewer has a recorded conflict of interest on the claim." ;
-        sh:select """
-            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
-            SELECT $this ?reviewer
-            WHERE { $this acct:reviewedBy ?reviewer ; acct:reviewerConflict ?reviewer . }
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this a acct:MaterialClaim . }
+                FILTER NOT EXISTS { $this a acct:ImmaterialClaim . }
+            }
         """
     ] .
 
-acct:EvidenceItemShape
+acct:ClaimMaterialityConsistentShape
     a sh:NodeShape ;
-    sh:targetClass acct:EvidenceItem ;
-    sh:property [ sh:path acct:valid ; sh:hasValue true ; sh:message "Evidence must be explicitly valid." ] ;
-    sh:property [ sh:path acct:source ; sh:class acct:Source ; sh:minCount 1 ; sh:message "Evidence must have a source." ] ;
-    sh:property [ sh:path acct:generatedAtTime ; sh:datatype xsd:dateTime ; sh:minCount 1 ; sh:message "Evidence must have a timestamp." ] ;
-    sh:property [ sh:path acct:generatedBy ; sh:class acct:Actor ; sh:minCount 1 ; sh:message "Evidence must have a generating system or actor." ] ;
+    acct:violationCode "materiality_contradictory" ;
+    sh:targetClass acct:Claim ;
     sh:sparql [
-        sh:message "Superseded evidence cannot provide valid support." ;
+        sh:message "materiality_contradictory: the claim is marked both material and immaterial." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
-            SELECT $this WHERE { $this acct:superseded true . }
+            SELECT $this WHERE { $this a acct:MaterialClaim , acct:ImmaterialClaim . }
         """
     ] .
 
-acct:ReportShape
+# --- The preparer of a material claim must be recorded (decision D1) ---
+
+acct:MaterialClaimPreparerShape
     a sh:NodeShape ;
+    acct:violationCode "missing_preparer" ;
+    sh:targetObjectsOf acct:containsClaim ;
+    sh:sparql [
+        sh:message "missing_preparer: nobody is recorded as preparing this material claim." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this a acct:MaterialClaim .
+                FILTER NOT EXISTS { $this acct:preparedBy ?actor . }
+            }
+        """
+    ] .
+
+# --- Derived facts must not be asserted in the input ---
+
+acct:NoDerivedTypeOnReportShape
+    a sh:NodeShape ;
+    acct:violationCode "derived_fact_asserted" ;
     sh:targetClass acct:Report ;
-    sh:message "A report must contain at least one material claim." ;
-    sh:property [ sh:path acct:containsClaim ; sh:class acct:MaterialClaim ; sh:minCount 1 ; sh:message "Report has no material claim; anti-vacuity gate failed." ] .
-
-acct:TrustworthyReportCandidateShape
-    a sh:NodeShape ;
-    sh:targetClass acct:TrustworthyReport ;
-    sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:hasValue true ; sh:message "Trustworthy report requires completed assurance procedures." ] ;
     sh:sparql [
-        sh:message "Trust must be derived: a TrustworthyReport cannot contain material claims with unresolved exceptions." ;
+        sh:message "derived_fact_asserted: the input calls the report accountable or trustworthy. These are derived by the rules and must not be asserted." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
-            SELECT $this ?claim
-            WHERE { $this acct:containsClaim ?claim . ?claim acct:unresolvedExceptionItem ?exception . }
+            SELECT DISTINCT $this WHERE {
+                { $this a acct:AccountableReport . } UNION { $this a acct:TrustworthyReport . }
+                UNION { $this acct:rejectedWithReason ?x . }
+            }
         """
     ] .
+
+acct:NoDerivedTypeOnClaimShape
+    a sh:NodeShape ;
+    acct:violationCode "derived_fact_asserted" ;
+    sh:targetClass acct:Claim ;
+    sh:sparql [
+        sh:message "derived_fact_asserted: the input calls the claim accountable, or gives it a failure reason or notice. These are derived by the rules and must not be asserted." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT DISTINCT $this WHERE {
+                { $this a acct:AccountableClaim . } UNION { $this acct:failsWithReason ?x . }
+                UNION { $this acct:carriesNotice ?y . }
+            }
+        """
+    ] .
+
+# --- Values that are present must be well formed ---
+
+acct:ReportWellFormedShape
+    a sh:NodeShape ;
+    acct:violationCode "malformed_value" ;
+    sh:targetClass acct:Report ;
+    sh:property [ sh:path acct:containsClaim ; sh:class acct:Claim ; sh:message "malformed_value: containsClaim must point to a Claim." ] ;
+    sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: assuranceProceduresCompleted must be a single boolean." ] .
+
+acct:ClaimWellFormedShape
+    a sh:NodeShape ;
+    acct:violationCode "malformed_value" ;
+    sh:targetClass acct:Claim ;
+    sh:property [ sh:path acct:preparedBy ; sh:class acct:Actor ; sh:message "malformed_value: preparedBy must point to an Actor." ] ;
+    sh:property [ sh:path acct:responsibleActor ; sh:class acct:Actor ; sh:message "malformed_value: responsibleActor must point to an Actor." ] ;
+    sh:property [ sh:path acct:reviewedBy ; sh:class acct:Actor ; sh:message "malformed_value: reviewedBy must point to an Actor." ] ;
+    sh:property [ sh:path acct:authorizedReviewer ; sh:class acct:Actor ; sh:message "malformed_value: authorizedReviewer must point to an Actor." ] ;
+    sh:property [ sh:path acct:reviewerConflict ; sh:class acct:Actor ; sh:message "malformed_value: reviewerConflict must point to an Actor." ] ;
+    sh:property [ sh:path acct:evidence ; sh:class acct:EvidenceItem ; sh:message "malformed_value: evidence must point to an EvidenceItem." ] ;
+    sh:property [ sh:path acct:unresolvedExceptionItem ; sh:class acct:Exception ; sh:message "malformed_value: unresolvedExceptionItem must point to an Exception." ] .
+
+acct:EvidenceItemWellFormedShape
+    a sh:NodeShape ;
+    acct:violationCode "malformed_value" ;
+    sh:targetClass acct:EvidenceItem ;
+    sh:property [ sh:path acct:valid ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: valid must be a single boolean." ] ;
+    sh:property [ sh:path acct:superseded ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: superseded must be a single boolean." ] ;
+    sh:property [ sh:path acct:generatedAtTime ; sh:datatype xsd:dateTime ; sh:message "malformed_value: generatedAtTime must be an xsd:dateTime." ] ;
+    sh:property [ sh:path acct:source ; sh:class acct:Source ; sh:message "malformed_value: source must point to a Source." ] ;
+    sh:property [ sh:path acct:generatedBy ; sh:class acct:Actor ; sh:message "malformed_value: generatedBy must point to an Actor." ] .

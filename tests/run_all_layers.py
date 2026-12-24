@@ -1,0 +1,521 @@
+#!/usr/bin/env python3
+"""
+Run the one set of test cases (cases.json) through every layer of the
+Accountability Spine and fail on any disagreement.
+
+Layers
+------
+  rules   Logical English rules, run in a Logical English engine.
+          --le2 <folder>      Logical English 2 (primary)
+          --classic <folder>  the original Logical English engine
+  mirror  tests/mirror_v0_4.pl, the same rules restated in plain Prolog.
+          It catches engine faults. It is not independent proof of the rules.
+  data    rdf/shapes, the SHACL data gate. It checks that the input is
+          complete and well formed. It does not decide accountability.
+
+For each case the expected results are written by hand in cases.json. No layer
+generates them.
+
+What is checked
+---------------
+1. Every rules layer (each engine, and the mirror) gives exactly the expected
+   accountable reports, trustworthy reports, claim failure reasons, report
+   failure reasons, failed reports and notices.
+2. The data gate gives exactly the expected data violations.
+3. Where the data gate and the rules share a check (see
+   vocabulary.data_violations_shared_with_rules), both must report it for the
+   same claims.
+4. In every rules layer, each report under assessment is either accountable or
+   has at least one failure reason, never both and never neither.
+5. The reason and notice names used in the .le file, the mirror, the RDF
+   vocabulary and the SHACL shapes are exactly those listed in cases.json.
+6. With --check-generated: the generated files committed to the repository
+   (le/..._with_cases.le, rdf/examples/*.ttl) are up to date.
+
+Usage
+-----
+  python run_all_layers.py --le2 <LogicalEnglish2 folder> [--classic <LogicalEnglish folder>]
+  python run_all_layers.py                 # mirror and data gate only
+  python run_all_layers.py --write-generated   # refresh the generated files
+
+Options: --json, --require-engines (fail if no engine was given),
+--check-generated, --only <case id>.
+
+Exit codes: 0 = everything agrees, 1 = a disagreement, 2 = tooling problem.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+CASES = HERE / "cases.json"
+LE_RULES = ROOT / "le" / "accountability_spine_v0_4.le"
+LE_WITH_CASES = ROOT / "le" / "accountability_spine_v0_4_with_cases.le"
+MIRROR = HERE / "mirror_v0_4.pl"
+SHAPES = ROOT / "rdf" / "shapes" / "accountability-spine.shacl.ttl"
+ONTOLOGY = ROOT / "rdf" / "ontology" / "accountability-spine.ttl"
+EXAMPLES = ROOT / "rdf" / "examples"
+NS = "https://lodgeit.org/ns/accountability-spine#"
+EX = "https://lodgeit.org/examples/accountability-spine/"
+
+QUERIES = ["check_accountable", "check_trustworthy", "check_failure_reasons",
+           "check_report_failure_reasons", "check_failed_reports", "check_notices"]
+# Words of each query's template. In an LE2 answer, the other items are the arguments.
+TEMPLATE_WORDS = {
+    "check_accountable": {"is", "an", "accountable", "report"},
+    "check_trustworthy": {"is", "trustworthy"},
+    "check_failure_reasons": {"fails", "accountability", "on", "with", "reason"},
+    "check_report_failure_reasons": {"is", "rejected", "as", "a", "whole", "with", "reason"},
+    "check_failed_reports": {"fails", "accountability"},
+    "check_notices": {"carries", "notice", "on", "with"},
+}
+ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z$")
+
+LE_SENTENCES = {
+    "under_assessment": "{0} is under assessment.",
+    "assurance_completed": "{0} has completed required assurance procedures.",
+    "contains": "{0} contains {1}.",
+    "material": "{0} is material.",
+    "immaterial": "{0} is immaterial.",
+    "prepared": "{0} prepared {1}.",
+    "responsible": "{0} is responsible for {1}.",
+    "linked": "{0} is linked to {1}.",
+    "valid": "{0} is valid.",
+    "superseded": "{0} has been superseded.",
+    "source": "{0} has source {1}.",
+    "timestamp": "{0} has timestamp {1}.",
+    "generated_by": "{0} has system or actor {1}.",
+    "reviewed": "{0} reviewed {1}.",
+    "authorized": "{0} is authorized to review {1}.",
+    "conflict": "{0} has a conflict of interest on {1}.",
+    "unresolved_exception": "{0} has unresolved exception {1}.",
+}
+RDF_ONLY = {"asserted_derived_type"}
+
+
+class Tooling(Exception):
+    pass
+
+
+# ---------------------------------------------------------------- rendering
+
+def le_name(value: str) -> str:
+    m = ISO.match(value)
+    if m:
+        return "timestamp %s%s%s %s%s%s z" % m.groups()
+    return value.replace("_", " ")
+
+
+def le_scenario(case: dict) -> str:
+    lines = [LE_SENTENCES[f[0]].format(*[le_name(a) for a in f[1:]])
+             for f in case["facts"] if f[0] not in RDF_ONLY]
+    return "scenario %s is:\n%s" % (case["id"], "".join("    %s\n" % ln for ln in lines))
+
+
+def le_with_cases(rules: str, cases: list[dict]) -> str:
+    marker = "% =====================================================================\n% QUERIES"
+    if rules.count(marker) != 1:
+        raise Tooling("QUERIES banner not found exactly once in the rules file")
+    head = ("% =====================================================================\n"
+            "% SCENARIOS. GENERATED from tests/cases.json by tests/run_all_layers.py.\n"
+            "% Do not edit by hand; edit cases.json and run --write-generated.\n"
+            "% =====================================================================\n\n")
+    return rules.replace(marker, head + "\n".join(le_scenario(c) for c in cases) + "\n" + marker)
+
+
+def pl_atom(value: str) -> str:
+    return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
+
+
+def mirror_cases(cases: list[dict]) -> str:
+    out = []
+    for c in cases:
+        facts = ["%s(%s)" % (f[0], ",".join(pl_atom(a) for a in f[1:]))
+                 for f in c["facts"] if f[0] not in RDF_ONLY]
+        out.append("case(%s, [%s])." % (pl_atom(c["id"]), ", ".join(facts)))
+    return "\n".join(out) + "\n"
+
+
+def turtle(case: dict) -> str:
+    """The case's facts as RDF input data. Follows rdf/mappings/le-to-rdf-crosswalk.md."""
+    types: dict[str, set] = {}
+    triples: list[tuple[str, str, str]] = []
+
+    def node(n): return "ex:" + n
+    def typ(n, cls): types.setdefault(n, set()).add(cls)
+
+    for f in case["facts"]:
+        k, a = f[0], f[1:]
+        if k == "under_assessment":
+            typ(a[0], "Report")
+        elif k == "assurance_completed":
+            typ(a[0], "Report"); triples.append((a[0], "acct:assuranceProceduresCompleted", "true"))
+        elif k == "contains":
+            typ(a[1], "Claim"); triples.append((a[0], "acct:containsClaim", node(a[1])))
+        elif k == "material":
+            typ(a[0], "Claim"); typ(a[0], "MaterialClaim")
+        elif k == "immaterial":
+            typ(a[0], "Claim"); typ(a[0], "ImmaterialClaim")
+        elif k in ("prepared", "responsible", "reviewed", "authorized", "conflict"):
+            prop = {"prepared": "preparedBy", "responsible": "responsibleActor", "reviewed": "reviewedBy",
+                    "authorized": "authorizedReviewer", "conflict": "reviewerConflict"}[k]
+            typ(a[0], "Actor"); typ(a[1], "Claim"); triples.append((a[1], "acct:" + prop, node(a[0])))
+        elif k == "linked":
+            typ(a[0], "EvidenceItem"); typ(a[1], "Claim"); triples.append((a[1], "acct:evidence", node(a[0])))
+        elif k == "valid":
+            typ(a[0], "EvidenceItem"); triples.append((a[0], "acct:valid", "true"))
+        elif k == "superseded":
+            typ(a[0], "EvidenceItem"); triples.append((a[0], "acct:superseded", "true"))
+        elif k == "source":
+            typ(a[0], "EvidenceItem"); typ(a[1], "Source"); triples.append((a[0], "acct:source", node(a[1])))
+        elif k == "timestamp":
+            typ(a[0], "EvidenceItem"); triples.append((a[0], "acct:generatedAtTime", '"%s"^^xsd:dateTime' % a[1]))
+        elif k == "generated_by":
+            typ(a[0], "EvidenceItem"); typ(a[1], "Actor"); triples.append((a[0], "acct:generatedBy", node(a[1])))
+        elif k == "unresolved_exception":
+            typ(a[0], "Claim"); typ(a[1], "Exception"); triples.append((a[0], "acct:unresolvedExceptionItem", node(a[1])))
+        elif k == "asserted_derived_type":
+            typ(a[0], a[1])
+        else:
+            raise Tooling("unknown fact form %r in case %s" % (k, case["id"]))
+    lines = ["# GENERATED from tests/cases.json (case %s) by tests/run_all_layers.py. Do not edit by hand." % case["id"],
+             "# %s" % case["title"],
+             "@prefix acct: <%s> ." % NS, "@prefix ex: <%s> ." % EX,
+             "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .", ""]
+    for n in sorted(types):
+        lines.append("%s a %s ." % (node(n), ", ".join("acct:" + t for t in sorted(types[n]))))
+    for s, p, o in triples:
+        lines.append("%s %s %s ." % (node(s), p, o))
+    return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------- layers
+
+def norm(atom: str) -> str:
+    return atom.strip().strip("'").replace(" ", "_")
+
+
+def parse_terms(term: str, query: str) -> list[list[str]]:
+    """[pred('report r1','claim c1',reason), ...] from the original engine."""
+    return [[norm(a) for a in args.split(",")] for args in re.findall(r"\w+\(([^()]*)\)", term)]
+
+
+def parse_le2(term: str, query: str) -> list[list[str]]:
+    """[['report r1',fails,accountability,...]-[unknowns], ...] from LE2."""
+    rows = []
+    for answer, unknowns in re.findall(r"\[([^\[\]]*)\]-\[(.*?)\](?=,\[|\]$)", term):
+        if unknowns.strip():
+            raise Tooling("%s: an answer depends on unknowns: %s" % (query, unknowns))
+        items = [norm(x) for x in answer.split(",")]
+        rows.append([x for x in items if x not in TEMPLATE_WORDS[query]])
+    return rows
+
+
+def parse_lists(term: str, query: str) -> list[list[str]]:
+    """[[report_r1,claim_c1,reason], ...] from the mirror."""
+    return [[norm(a) for a in row.split(",")] for row in re.findall(r"\[([^\[\]]+)\]", term)]
+
+
+def collect(text: str, parse, label: str) -> dict:
+    out: dict = {}
+    for line in text.splitlines():
+        if line.startswith("ANS\t"):
+            _, case_id, q, term = line.split("\t", 3)
+            if term.startswith("error(") or term == "QUERY_FAILED":
+                raise Tooling("%s: query error in %s/%s: %s" % (label, case_id, q, term))
+            # An engine can return the same answer once per way of proving it; answers are compared as sets.
+            out.setdefault(case_id, {})[q] = [list(r) for r in sorted({tuple(r) for r in parse(term, q)})]
+    return out
+
+
+def commit_of(folder) -> str:
+    try:
+        return subprocess.run(["git", "-C", str(folder), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def swipl_version() -> str:
+    try:
+        return subprocess.run([swipl(), "--version"], capture_output=True, text=True).stdout.strip()
+    except Tooling:
+        return "unknown"
+
+
+def swipl() -> str:
+    exe = shutil.which("swipl")
+    if not exe:
+        raise Tooling("swipl not found on PATH")
+    return exe
+
+
+def run_le2(engine: Path, le_file: Path, ids: list[str]) -> tuple[dict, list[str]]:
+    if not (engine / "le_kbs.pl").exists():
+        raise Tooling("%s is not a LogicalEnglish2 clone (le_kbs.pl missing)" % engine)
+    env = dict(os.environ)
+    if os.name != "nt":
+        env["LANG"] = env["LC_ALL"] = "C.UTF-8"   # LE2's sources are UTF-8
+    goal = "run('%s',[%s],[%s])" % (le_file.as_posix(), ",".join(ids), ",".join(QUERIES))
+    done = subprocess.run([swipl(), "-q", "-p", "le2=" + engine.as_posix(), "-l", str(HERE / "harness_le2.pl"),
+                           "-g", goal, "-t", "halt"], cwd=engine, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace", env=env)
+    text = done.stdout + "\n" + done.stderr
+    if "LOAD OK" not in text:
+        raise Tooling("LE2 did not load the file\n" + text[-3000:])
+    warnings = sorted({ln.strip() for ln in text.splitlines() if ln.startswith("Warning: LE ")})
+    return collect(text, parse_le2, "le2"), warnings
+
+
+def run_classic(engine: Path, le_file: Path) -> dict:
+    if not (engine / "le_cli.pl").exists():
+        raise Tooling("%s is not a LogicalEnglish clone (le_cli.pl missing)" % engine)
+    goal = "run('%s')" % le_file.as_posix()
+    done = subprocess.run([swipl(), "-q", "-l", str(HERE / "harness_classic.pl"), "-g", goal, "-t", "halt"],
+                          cwd=engine, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    text = done.stdout + "\n" + done.stderr
+    if "LOAD OK" not in text:
+        raise Tooling("the original engine did not load the file\n" + text[-3000:])
+    return collect(text, parse_terms, "classic")
+
+
+def run_mirror(cases_pl: Path) -> dict:
+    goal = "run('%s')" % cases_pl.as_posix()
+    done = subprocess.run([swipl(), "-q", "-l", str(MIRROR), "-g", goal, "-t", "halt"],
+                          capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if done.returncode != 0 or "ANS\t" not in done.stdout:
+        raise Tooling("mirror failed\nSTDOUT:\n%s\nSTDERR:\n%s" % (done.stdout[-2000:], done.stderr[-2000:]))
+    if done.stderr.strip():
+        raise Tooling("mirror printed warnings or errors:\n" + done.stderr[-2000:])
+    return collect(done.stdout, parse_lists, "mirror")
+
+
+def run_shacl(cases: list[dict]) -> dict:
+    try:
+        import rdflib
+        from pyshacl import validate
+    except ImportError as e:
+        raise Tooling("the data gate needs rdflib and pyshacl (pip install -r requirements-rdf.txt): %s" % e)
+    import logging
+    logging.getLogger("rdflib.term").setLevel(logging.ERROR)   # a malformed literal is a test case, not noise
+    SH = rdflib.Namespace("http://www.w3.org/ns/shacl#")
+    ACCT = rdflib.Namespace(NS)
+    shapes = rdflib.Graph().parse(str(SHAPES), format="turtle")
+    ontology = rdflib.Graph().parse(str(ONTOLOGY), format="turtle")
+    # a property shape's code is the code of the node shape that owns it
+    owner = {}
+    for node_shape, code in shapes.subject_objects(ACCT.violationCode):
+        owner[node_shape] = str(code)
+        for prop_shape in shapes.objects(node_shape, SH.property):
+            owner[prop_shape] = str(code)
+    out = {}
+    for c in cases:
+        data = rdflib.Graph().parse(data=turtle(c), format="turtle")
+        conforms, report, _ = validate(data, shacl_graph=shapes, ont_graph=ontology, inference="none",
+                                       advanced=True, meta_shacl=False)
+        found = set()
+        for result in report.subjects(rdflib.RDF.type, SH.ValidationResult):
+            focus = report.value(result, SH.focusNode)
+            shape = report.value(result, SH.sourceShape)
+            code = owner.get(shape)
+            if code is None:
+                # pyshacl copies a blank-node property shape into the report; match it by its message
+                msg = str(report.value(result, SH.resultMessage) or "")
+                code = msg.split(":", 1)[0] if ":" in msg else None
+            if code is None:
+                raise Tooling("data gate: a violation has no code (case %s, shape %s)" % (c["id"], shape))
+            found.add((str(focus).replace(EX, ""), code))
+        if conforms != (not found):
+            raise Tooling("data gate: conforms flag and violation list disagree in case %s" % c["id"])
+        out[c["id"]] = sorted([list(x) for x in found])
+    return out
+
+
+# ---------------------------------------------------------------- checks
+
+def expected_rules(case: dict) -> dict:
+    e = case["expected"]
+    failed = sorted({f[0] for f in e["failures"]} | {f[0] for f in e["report_failures"]})
+    return {"check_accountable": sorted([r] for r in e["accountable"]),
+            "check_trustworthy": sorted([r] for r in e["trustworthy"]),
+            "check_failure_reasons": sorted(e["failures"]),
+            "check_report_failure_reasons": sorted(e["report_failures"]),
+            "check_failed_reports": [[r] for r in failed],
+            "check_notices": sorted(e["notices"])}
+
+
+def vocabulary_problems(doc: dict) -> list[str]:
+    v = doc["vocabulary"]
+    problems = []
+
+    def same(label, found, wanted):
+        if set(found) != set(wanted):
+            problems.append("%s: has %s, vocabulary says %s" % (label, sorted(found), sorted(wanted)))
+
+    le = LE_RULES.read_text(encoding="utf-8")
+    same(".le claim failure reasons", re.findall(r"^a claim fails accountability with reason (\w+) if", le, re.M), v["claim_failure_reasons"])
+    same(".le report failure reasons", re.findall(r"^a report is rejected as a whole with reason (\w+) if", le, re.M), v["report_failure_reasons"])
+    same(".le notices", re.findall(r"^a claim carries notice (\w+) if", le, re.M), v["notices"])
+    mirror = MIRROR.read_text(encoding="utf-8")
+    same("mirror claim failure reasons", re.findall(r"^claim_fails\(C, (\w+)\)", mirror, re.M), v["claim_failure_reasons"])
+    same("mirror report failure reasons", re.findall(r"^report_rejected\(R, (\w+)\)", mirror, re.M), v["report_failure_reasons"])
+    same("mirror notices", re.findall(r"^claim_notice\(C, (\w+)\)", mirror, re.M), v["notices"])
+
+    def camel(name):
+        head, *rest = name.split("_")
+        return head + "".join(w.capitalize() for w in rest)
+
+    onto = ONTOLOGY.read_text(encoding="utf-8")
+    same("RDF vocabulary FailureReason terms", re.findall(r"^acct:(\w+) a acct:FailureReason ", onto, re.M), [camel(x) for x in v["claim_failure_reasons"]])
+    same("RDF vocabulary ReportFailureReason terms", re.findall(r"^acct:(\w+) a acct:ReportFailureReason ", onto, re.M), [camel(x) for x in v["report_failure_reasons"]])
+    same("RDF vocabulary Notice terms", re.findall(r"^acct:(\w+) a acct:Notice ", onto, re.M), [camel(x) for x in v["notices"]])
+    shapes = SHAPES.read_text(encoding="utf-8")
+    same("SHACL violation codes", re.findall(r'acct:violationCode "(\w+)"', shapes), v["data_violations"])
+    for msg_code in re.findall(r'sh:message "(\w+):', shapes):
+        if msg_code not in v["data_violations"]:
+            problems.append("SHACL message uses a code that is not in the vocabulary: %s" % msg_code)
+    used = {"claim_failure_reasons": set(), "report_failure_reasons": set(), "notices": set(), "data_violations": set()}
+    for c in doc["cases"]:
+        e = c["expected"]
+        used["claim_failure_reasons"] |= {f[2] for f in e["failures"]}
+        used["report_failure_reasons"] |= {f[1] for f in e["report_failures"]}
+        used["notices"] |= {f[2] for f in e["notices"]}
+        used["data_violations"] |= {f[1] for f in e["data_violations"]}
+        for f in c["facts"]:
+            if f[0] not in doc["fact_forms"] or len(f) - 1 != len(doc["fact_forms"][f[0]]):
+                problems.append("case %s: malformed fact %s" % (c["id"], f))
+    for key, names in used.items():
+        if names - set(v[key]):
+            problems.append("cases use %s not in the vocabulary: %s" % (key, sorted(names - set(v[key]))))
+        if set(v[key]) - names:
+            problems.append("no case exercises these %s: %s" % (key, sorted(set(v[key]) - names)))
+    return problems
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--le2", help="folder holding a LogicalEnglish2 clone")
+    ap.add_argument("--classic", help="folder holding an original LogicalEnglish clone")
+    ap.add_argument("--require-engines", action="store_true", help="fail if --le2 was not given")
+    ap.add_argument("--only", help="run a single case id")
+    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--write-generated", action="store_true", help="rewrite the generated .le and .ttl files, then run")
+    ap.add_argument("--check-generated", action="store_true", help="fail if the committed generated files are out of date")
+    a = ap.parse_args()
+    problems: list[str] = []
+    try:
+        doc = json.loads(CASES.read_text(encoding="utf-8"))
+        all_cases = doc["cases"]
+        cases = [c for c in all_cases if not a.only or c["id"] == a.only]
+        if not cases:
+            raise Tooling("no case with id %r" % a.only)
+        if a.require_engines and not a.le2:
+            raise Tooling("--require-engines was given but --le2 was not")
+        rules = LE_RULES.read_text(encoding="utf-8").replace("\r", "")
+        generated = {LE_WITH_CASES: le_with_cases(rules, all_cases)}
+        for c in all_cases:
+            generated[EXAMPLES / (c["id"] + ".ttl")] = turtle(c)
+        if a.write_generated:
+            for stale in EXAMPLES.glob("*.ttl"):
+                stale.unlink()
+            for path, text in generated.items():
+                path.write_text(text, encoding="utf-8", newline="\n")
+        if a.check_generated:
+            for path, text in generated.items():
+                if not path.exists() or path.read_text(encoding="utf-8").replace("\r", "") != text:
+                    problems.append("generated file is missing or out of date: %s (run --write-generated)" % path.relative_to(ROOT))
+            for extra in set(EXAMPLES.glob("*.ttl")) - set(generated):
+                problems.append("unexpected file in rdf/examples: %s" % extra.name)
+        problems += vocabulary_problems(doc)
+
+        layers: dict[str, dict] = {}
+        warnings: list[str] = []
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            le_file = tmp / "cases.le"
+            le_file.write_text(le_with_cases(rules, cases), encoding="utf-8", newline="\n")
+            cases_pl = tmp / "cases.pl"
+            cases_pl.write_text(mirror_cases(cases), encoding="utf-8", newline="\n")
+            layers["mirror"] = run_mirror(cases_pl)
+            if a.le2:
+                layers["le2"], warnings = run_le2(Path(a.le2).resolve(), le_file, [c["id"] for c in cases])
+            if a.classic:
+                layers["classic"] = run_classic(Path(a.classic).resolve(), le_file)
+        data = run_shacl(cases)
+    except Tooling as e:
+        print("TOOLING ERROR: %s" % e, file=sys.stderr)
+        return 2
+
+    shared = set(doc["vocabulary"]["data_violations_shared_with_rules"])
+    rows = []
+    for c in cases:
+        want = expected_rules(c)
+        row = {"id": c["id"], "title": c["title"], "layers": {}, "problems": []}
+        for name, results in layers.items():
+            got = results.get(c["id"])
+            if got is None or any(q not in got for q in QUERIES):
+                row["problems"].append("%s: case or query missing from the run" % name)
+                row["layers"][name] = False
+                continue
+            diffs = [q for q in QUERIES if got[q] != want[q]]
+            row["layers"][name] = not diffs
+            for q in diffs:
+                row["problems"].append("%s %s: got %s, expected %s" % (name, q, got[q], want[q]))
+            # check 4: accountable or failed, never both, never neither
+            under = sorted({f[1] for f in c["facts"] if f[0] == "under_assessment"})
+            acc = {r[0] for r in got["check_accountable"]}
+            failed = {r[0] for r in got["check_failed_reports"]}
+            for r in under:
+                if (r in acc) == (r in failed):
+                    row["problems"].append("%s: %s is %s" % (name, r, "both accountable and failed" if r in acc else "neither accountable nor failed"))
+            # check 3: shared checks agree with the data gate
+            rule_side = {(f[1], f[2]) for f in got["check_failure_reasons"] if f[2] in shared}
+            data_side = {(f[0], f[1]) for f in data[c["id"]] if f[1] in shared}
+            if rule_side != data_side:
+                row["problems"].append("%s and the data gate disagree on shared checks: rules %s, data gate %s"
+                                       % (name, sorted(rule_side), sorted(data_side)))
+        want_data = sorted(c["expected"]["data_violations"])
+        row["layers"]["data"] = data[c["id"]] == want_data
+        if not row["layers"]["data"]:
+            row["problems"].append("data gate: got %s, expected %s" % (data[c["id"]], want_data))
+        row["data_complete"] = not want_data
+        row["gate"] = "pass" if (not want_data and c["expected"]["accountable"] and not c["expected"]["failures"]
+                                 and not c["expected"]["report_failures"]) else "fail"
+        rows.append(row)
+
+    ok = not problems and all(not r["problems"] for r in rows)
+    order = [n for n in ("le2", "classic", "mirror") if n in layers] + ["data"]
+    report = {"status": "agreed" if ok else "disagreement", "version": doc["version"], "layers_run": order,
+              "swipl": swipl_version(), "le2_commit": commit_of(a.le2) if a.le2 else None,
+              "classic_commit": commit_of(a.classic) if a.classic else None,
+              "cases": len(rows), "agreed": sum(not r["problems"] for r in rows),
+              "le2_warnings": warnings, "problems": problems, "rows": rows}
+    if a.json:
+        print(json.dumps(report, indent=1))
+    else:
+        width = max(len(r["id"]) for r in rows)
+        print("%-*s  %s  gate" % (width, "case", "  ".join("%-7s" % n for n in order)))
+        for r in rows:
+            print("%-*s  %s  %s" % (width, r["id"], "  ".join("%-7s" % ("ok" if r["layers"][n] else "DIFFER") for n in order), r["gate"]))
+            for p in r["problems"]:
+                print("    ! " + p)
+        for w in warnings:
+            print(w)
+        for p in problems:
+            print("! " + p)
+        print("%d of %d cases agree across %s" % (report["agreed"], len(rows), ", ".join(order)))
+        if not a.le2:
+            print("NOTE: no Logical English engine was run (give --le2). Only the mirror and the data gate were checked.")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

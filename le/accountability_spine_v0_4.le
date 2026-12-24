@@ -1,8 +1,14 @@
 the target language is: prolog.
 
+% Accountability Spine v0.4. Experimental constraint candidate; not LodgeiT canon.
+% Rules and queries only. The test scenarios are generated from tests/cases.json;
+% see accountability_spine_v0_4_with_cases.le for a loadable file that has them.
+
 the templates are:
+    *a report* is under assessment,
     *a report* contains *a claim*,
     *a claim* is material,
+    *a claim* is immaterial,
     *an actor* prepared *a claim*,
     *an actor* is responsible for *a claim*,
     *an evidence item* is linked to *a claim*,
@@ -14,6 +20,8 @@ the templates are:
     *an evidence item* has traceable provenance,
     *an evidence item* provides valid support for *a claim*,
     *an evidence item* provides traceable support for *a claim*,
+    *a claim* has stated materiality,
+    *a claim* has a recorded preparer,
     *a claim* has a responsible actor,
     *a claim* has valid supporting evidence,
     *a claim* has traceable supporting evidence,
@@ -27,18 +35,21 @@ the templates are:
     *a claim* has an unresolved exception,
     *a claim* is an accountable claim,
     *a claim* fails accountability with reason *a reason*,
+    *a claim* carries notice *a notice*,
     *a report* has a material claim,
     *a report* has an unaccountable material claim,
+    *a report* has a claim without stated materiality,
     *a report* is an accountable report,
-    *a report* fails accountability,
     *a report* fails accountability on *a claim* with reason *a reason*,
+    *a report* is rejected as a whole with reason *a reason*,
+    *a report* fails accountability,
+    *a report* carries notice on *a claim* with notice *a notice*,
     *a report* has completed required assurance procedures,
-    *a report* has an unresolved material exception,
     *a report* is trustworthy.
 
 the knowledge base accountability_spine includes:
 
-% --- 1. Evidence & Provenance Layer ---
+% --- 1. Evidence and provenance ---
 
 an evidence item has traceable provenance if
     the evidence item has source a source
@@ -55,21 +66,34 @@ an evidence item provides traceable support for a claim if
     the evidence item provides valid support for the claim
     and the evidence item has traceable provenance.
 
-a claim has a responsible actor if
-    an actor is responsible for the claim.
-
 a claim has valid supporting evidence if
     an evidence item provides valid support for the claim.
 
 a claim has traceable supporting evidence if
     an evidence item provides traceable support for the claim.
 
-% --- 2. Governance, Authority & Separation of Duties ---
+% --- 2. Facts that must be recorded (decisions D1 and D3) ---
+
+a claim has stated materiality if
+    the claim is material.
+
+a claim has stated materiality if
+    the claim is immaterial.
+
+a claim has a recorded preparer if
+    an actor prepared the claim.
+
+a claim has a responsible actor if
+    an actor is responsible for the claim.
+
+% --- 3. Review, authority and separation of duties (decision D2) ---
 
 an actor may review a claim if
     the actor is authorized to review the claim
     and it is not the case that
         the actor prepared the claim
+    and it is not the case that
+        the actor is responsible for the claim
     and it is not the case that
         the actor has a conflict of interest on the claim.
 
@@ -83,17 +107,29 @@ a claim has a valid independent review if
 a claim has an unresolved exception if
     the claim has unresolved exception an exception.
 
-% --- 3. Claim-Level Accountability (Constructive Pass) ---
+% --- 4. Claim-level accountability ---
 
 a claim is an accountable claim if
     a report contains the claim
+    and the claim has a recorded preparer
     and the claim has a responsible actor
     and the claim has traceable supporting evidence
     and the claim has a valid independent review
     and it is not the case that
         the claim has an unresolved exception.
 
-% --- 4. Explicit Failure Witnesses (Audit / Explanation Trace) ---
+% --- 5. Failure reasons: why a claim is not accountable ---
+
+a claim fails accountability with reason materiality_not_stated if
+    a report contains the claim
+    and it is not the case that
+        the claim has stated materiality.
+
+a claim fails accountability with reason missing_preparer if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim has a recorded preparer.
 
 a claim fails accountability with reason missing_responsible_actor if
     a report contains the claim
@@ -137,6 +173,14 @@ a claim fails accountability with reason self_review_prohibited if
     and it is not the case that
         the claim has a valid independent review.
 
+a claim fails accountability with reason responsible_actor_review_prohibited if
+    a report contains the claim
+    and the claim is material
+    and an actor reviewed the claim
+    and the actor is responsible for the claim
+    and it is not the case that
+        the claim has a valid independent review.
+
 a claim fails accountability with reason reviewer_conflict_of_interest if
     a report contains the claim
     and the claim is material
@@ -150,7 +194,32 @@ a claim fails accountability with reason unresolved_exception if
     and the claim is material
     and the claim has an unresolved exception.
 
-% --- 5. Report-Level Accountability (Anti-Vacuous Closure) ---
+% --- 6. Notices: reported, but they do not fail the claim (decision D4) ---
+
+a claim carries notice unusable_evidence_item if
+    a report contains the claim
+    and the claim is material
+    and an evidence item is linked to the claim
+    and it is not the case that
+        the evidence item provides valid support for the claim
+    and the claim has valid supporting evidence.
+
+a claim carries notice ineligible_reviewer if
+    a report contains the claim
+    and the claim is material
+    and an actor reviewed the claim
+    and it is not the case that
+        the actor may review the claim
+    and the claim has a valid independent review.
+
+a claim carries notice unresolved_exception_on_immaterial_claim if
+    a report contains the claim
+    and the claim is immaterial
+    and it is not the case that
+        the claim is material
+    and the claim has an unresolved exception.
+
+% --- 7. Report-level accountability (decision D5) ---
 
 a report has a material claim if
     the report contains a claim
@@ -162,145 +231,45 @@ a report has an unaccountable material claim if
     and it is not the case that
         the claim is an accountable claim.
 
-a report is an accountable report if
-    the report has a material claim
+a report has a claim without stated materiality if
+    the report contains a claim
     and it is not the case that
-        the report has an unaccountable material claim.
+        the claim has stated materiality.
+
+a report is an accountable report if
+    the report is under assessment
+    and the report has a material claim
+    and it is not the case that
+        the report has an unaccountable material claim
+    and it is not the case that
+        the report has a claim without stated materiality.
 
 a report fails accountability on a claim with reason a reason if
-    the report contains the claim
+    the report is under assessment
+    and the report contains the claim
     and the claim fails accountability with reason the reason.
 
+a report is rejected as a whole with reason missing_material_claim if
+    the report is under assessment
+    and it is not the case that
+        the report has a material claim.
+
 a report fails accountability if
-    the report has an unaccountable material claim.
+    the report fails accountability on a claim with reason a reason.
 
-% --- 6. Derived Trust Extension (Never Asserted Directly) ---
+a report fails accountability if
+    the report is rejected as a whole with reason a reason.
 
-a report has an unresolved material exception if
-    the report contains a claim
-    and the claim is material
-    and the claim has an unresolved exception.
+a report carries notice on a claim with notice a notice if
+    the report is under assessment
+    and the report contains the claim
+    and the claim carries notice the notice.
+
+% --- 8. Trust: derived, never asserted ---
 
 a report is trustworthy if
     the report is an accountable report
-    and the report has completed required assurance procedures
-    and it is not the case that
-        the report has an unresolved material exception.
-
-% =====================================================================
-% ACCEPTANCE TEST FIXTURES (SCENARIOS 1 TO 10)
-% =====================================================================
-
-scenario tc1_happy_path is:
-    report r1 contains claim c1.
-    claim c1 is material.
-    alice prepared claim c1.
-    alice is responsible for claim c1.
-    evidence e1 is linked to claim c1.
-    evidence e1 is valid.
-    evidence e1 has source xero gl export batch 44.
-    evidence e1 has timestamp timestamp 20261204 090000 z.
-    evidence e1 has system or actor clawdog ingestor v1.
-    bob reviewed claim c1.
-    bob is authorized to review claim c1.
-    report r1 has completed required assurance procedures.
-
-scenario tc2_missing_evidence is:
-    report r1 contains claim c1.
-    claim c1 is material.
-    alice prepared claim c1.
-    alice is responsible for claim c1.
-    bob reviewed claim c1.
-    bob is authorized to review claim c1.
-
-scenario tc3_missing_provenance is:
-    report r1 contains claim c1.
-    claim c1 is material.
-    alice prepared claim c1.
-    alice is responsible for claim c1.
-    evidence e1 is linked to claim c1.
-    evidence e1 is valid.
-    bob reviewed claim c1.
-    bob is authorized to review claim c1.
-
-scenario tc4_unauthorized_reviewer is:
-    report r1 contains claim c1.
-    claim c1 is material.
-    alice prepared claim c1.
-    alice is responsible for claim c1.
-    evidence e1 is linked to claim c1.
-    evidence e1 is valid.
-    evidence e1 has source xero gl export batch 44.
-    evidence e1 has timestamp timestamp 20261204 090000 z.
-    evidence e1 has system or actor clawdog ingestor v1.
-    bob reviewed claim c1.
-
-scenario tc5_unresolved_exception is:
-    report r1 contains claim c1.
-    claim c1 is material.
-    alice prepared claim c1.
-    alice is responsible for claim c1.
-    evidence e1 is linked to claim c1.
-    evidence e1 is valid.
-    evidence e1 has source xero gl export batch 44.
-    evidence e1 has timestamp timestamp 20261204 090000 z.
-    evidence e1 has system or actor clawdog ingestor v1.
-    bob reviewed claim c1.
-    bob is authorized to review claim c1.
-    claim c1 has unresolved exception variance over threshold 01.
-
-scenario tc6_self_review_prohibited is:
-    report r1 contains claim c1.
-    claim c1 is material.
-    alice prepared claim c1.
-    alice is responsible for claim c1.
-    evidence e1 is linked to claim c1.
-    evidence e1 is valid.
-    evidence e1 has source xero gl export batch 44.
-    evidence e1 has timestamp timestamp 20261204 090000 z.
-    evidence e1 has system or actor clawdog ingestor v1.
-    alice reviewed claim c1.
-    alice is authorized to review claim c1.
-
-scenario tc7_empty_report_anti_vacuity is:
-    alice is authorized to review claim c1.
-
-scenario tc8_missing_responsible_actor is:
-    report r1 contains claim c1.
-    claim c1 is material.
-    alice prepared claim c1.
-    evidence e1 is linked to claim c1.
-    evidence e1 is valid.
-    evidence e1 has source xero gl export batch 44.
-    evidence e1 has timestamp timestamp 20261204 090000 z.
-    evidence e1 has system or actor clawdog ingestor v1.
-    bob reviewed claim c1.
-    bob is authorized to review claim c1.
-
-scenario tc9_missing_review is:
-    report r1 contains claim c1.
-    claim c1 is material.
-    alice prepared claim c1.
-    alice is responsible for claim c1.
-    evidence e1 is linked to claim c1.
-    evidence e1 is valid.
-    evidence e1 has source xero gl export batch 44.
-    evidence e1 has timestamp timestamp 20261204 090000 z.
-    evidence e1 has system or actor clawdog ingestor v1.
-
-scenario tc10_reviewer_conflict_of_interest is:
-    report r1 contains claim c1.
-    claim c1 is material.
-    alice prepared claim c1.
-    alice is responsible for claim c1.
-    evidence e1 is linked to claim c1.
-    evidence e1 is valid.
-    evidence e1 has source xero gl export batch 44.
-    evidence e1 has timestamp timestamp 20261204 090000 z.
-    evidence e1 has system or actor clawdog ingestor v1.
-    bob reviewed claim c1.
-    bob is authorized to review claim c1.
-    bob has a conflict of interest on claim c1.
+    and the report has completed required assurance procedures.
 
 % =====================================================================
 % QUERIES
@@ -315,5 +284,11 @@ query check_trustworthy is:
 query check_failure_reasons is:
     which report fails accountability on which claim with reason which reason.
 
+query check_report_failure_reasons is:
+    which report is rejected as a whole with reason which reason.
+
 query check_failed_reports is:
     which report fails accountability.
+
+query check_notices is:
+    which report carries notice on which claim with notice which notice.
