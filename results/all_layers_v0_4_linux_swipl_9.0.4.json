@@ -10,8 +10,8 @@
  "swipl": "SWI-Prolog version 9.0.4 for x86_64-linux",
  "le2_commit": "a3c2da760d0f319edca802622c46350816ca374f",
  "classic_commit": "1b31805c917d2e857e95ad66352d1465658fa3e6",
- "cases": 45,
- "agreed": 45,
+ "cases": 69,
+ "agreed": 69,
  "le2_warnings": [],
  "problems": [],
  "rows": [
@@ -598,6 +598,318 @@
    },
    "problems": [],
    "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_claim_accepted_exception",
+   "title": "An accepted exception on the material claim: lodged, not trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_report_accepted_exception",
+   "title": "An accepted exception for the whole report: lodged, not trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_accepted_and_unresolved",
+   "title": "A claim with both an accepted exception and an unresolved exception: it still fails.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_accepted_with_missing_review",
+   "title": "An accepted exception does not rescue a claim that has no review.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_immaterial_claim_accepted_exception",
+   "title": "An accepted exception on an immaterial claim does not lodge the report.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ev_ledger_only_not_trustworthy",
+   "title": "Evidence level ledger only: accountable, but not trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ev_client_confirmed_trustworthy",
+   "title": "Evidence level client confirmed: trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ev_connected_system_trustworthy",
+   "title": "Evidence level connected system: trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ev_missing_evidence_level",
+   "title": "A material claim with no evidence level fails, and the data gate rejects it.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_sole_practitioner_no_review",
+   "title": "A sole practitioner's job with no review: prepared, not independently reviewed.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_sole_practitioner_self_review",
+   "title": "A sole practitioner who reviewed their own claim: prepared, not independently reviewed, not a failure.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_sole_practitioner_missing_evidence",
+   "title": "A sole practitioner's job with no evidence still fails.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_sole_practitioner_independent_review",
+   "title": "A sole practitioner's claim reviewed independently by another person is accountable.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ak_agent_signoff",
+   "title": "An agent signed off: accountable, but not trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ak_no_signoff",
+   "title": "No sign-off at all: accountable, but not trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ak_actor_kind_not_stated",
+   "title": "An actor with no kind: the data gate rejects it, and no person sign-off.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "ak_actor_kind_contradictory",
+   "title": "An actor marked both a person and an agent: the data gate rejects it, and the sign-off is not a person sign-off.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "ak_agent_reviewer_person_signoff",
+   "title": "An agent reviewed, a person signed off: accountable and trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ev_immaterial_ledger_only_trustworthy",
+   "title": "An immaterial claim with evidence level ledger only does not block trust.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "sp_immaterial_sole_claim_in_lodged_report",
+   "title": "An immaterial claim prepared by a sole practitioner does not change a lodged report.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_sole_practitioner_unauthorised_reviewer",
+   "title": "A sole practitioner's claim reviewed by someone not authorised is prepared, not independently reviewed, not a failure.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_sole_practitioner_conflicted_reviewer",
+   "title": "A sole practitioner's claim reviewed by someone with a conflict is prepared, not independently reviewed, not a failure.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "t2_assurance_not_completed_with_signoff",
+   "title": "Accountable, signed off by a person, but the assurance procedures are not complete: not trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ae_report_accepted_exception_no_material_claim",
+   "title": "A report-level accepted exception in a report with no material claim: the report is still rejected as a whole.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
    "gate": "fail"
   }
  ]

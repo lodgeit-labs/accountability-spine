@@ -26,6 +26,13 @@ Turtle. If the table and the runner disagree, the runner is what was tested.
 | an actor has a conflict of interest on a claim | `?claim acct:reviewerConflict ?actor` |
 | a claim has unresolved exception an exception | `?claim acct:unresolvedExceptionItem ?exception` |
 | a report has completed required assurance procedures | `?report acct:assuranceProceduresCompleted true` |
+| a claim has accepted exception E | `?claim acct:acceptedExceptionItem ?exception` |
+| a report has accepted exception for the whole report E | `?report acct:acceptedExceptionItem ?exception` |
+| a claim has evidence level L | `?claim acct:evidenceLevel acct:<L in camelCase>` (ledgerOnly, clientConfirmed, documentHeld, connectedSystem) |
+| an actor is a sole practitioner | `?actor acct:solePractitioner true` |
+| an actor is a person | `?actor a acct:Person` |
+| an actor is an agent | `?actor a acct:Agent` |
+| an actor signed off a report | `?report acct:signedOffBy ?actor` |
 
 A fact that is absent in Logical English is absent in RDF. For example, an
 evidence item that is not valid has no `acct:valid` triple.
@@ -40,6 +47,8 @@ evidence item that is not valid has no `acct:valid` triple.
 | a claim fails accountability with reason R | `?claim acct:failsWithReason acct:<R in camelCase>` |
 | a report is rejected as a whole with reason R | `?report acct:rejectedWithReason acct:<R in camelCase>` |
 | a claim carries notice N | `?claim acct:carriesNotice acct:<N in camelCase>` |
+| a report is lodged with accepted exceptions | `?report a acct:LodgedWithAcceptedExceptionsReport` |
+| a report is prepared but not independently reviewed | `?report a acct:PreparedNotReviewedReport` |
 
 Example: `missing_preparer` is `acct:missingPreparer`.
 

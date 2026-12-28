@@ -6,7 +6,9 @@ Streamace; revised for v0.4 on 2026-12-24.
 ## What this layer does
 
 - `ontology/accountability-spine.ttl` names the facts the rules read and the
-  results they derive.
+  results they derive, including the four evidence levels, the report states
+  "Lodged, with accepted exceptions" and "Prepared, not independently reviewed",
+  and the Person and Agent classes.
 - `shapes/accountability-spine.shacl.ttl` is a **data gate**. It checks that
   input data is complete and well formed before the rules run.
 - `mappings/le-to-rdf-crosswalk.md` maps each Logical English sentence form to
@@ -33,11 +35,15 @@ that asserts them (`derived_fact_asserted`).
 | `materiality_not_stated` | Every claim in a report is marked material or immaterial. |
 | `materiality_contradictory` | No claim is marked both. |
 | `missing_preparer` | Every material claim in a report has a recorded preparer. |
+| `evidence_level_not_stated` | Every material claim has an evidence level (decided 28 December 2026). |
+| `actor_kind_not_stated` | Every actor is marked as a person or an agent (decided 28 December 2026). |
+| `actor_kind_contradictory` | No actor is marked both a person and an agent. |
 | `derived_fact_asserted` | The input does not assert a result. |
 | `malformed_value` | Values that are present have the right type. |
 
-The first and third are also checked by the rules. The test runner fails if the
-two layers report them for different claims.
+The materiality and preparer checks, and `evidence_level_not_stated`, are also
+checked by the rules. The test runner fails if the two layers report them for
+different claims.
 
 ## Run it
 

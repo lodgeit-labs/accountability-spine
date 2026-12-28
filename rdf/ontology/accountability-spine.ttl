@@ -23,8 +23,17 @@ acct:MaterialClaim a owl:Class ; rdfs:subClassOf acct:Claim ; rdfs:label "Materi
 acct:ImmaterialClaim a owl:Class ; rdfs:subClassOf acct:Claim ; rdfs:label "Immaterial claim" ; rdfs:comment "A claim explicitly marked as not material. Every claim must be marked material or immaterial." .
 acct:AccountableClaim a owl:Class ; rdfs:subClassOf acct:MaterialClaim ; rdfs:label "Accountable claim" ; rdfs:comment "Derived class (output only): a claim in a report with a recorded preparer, a responsible actor, valid traceable evidence, an independent authorized review, and no unresolved exception." .
 acct:AccountableReport a owl:Class ; rdfs:subClassOf acct:Report ; rdfs:label "Accountable report" ; rdfs:comment "Derived class (output only): a report with at least one material claim, no unaccountable material claim, and no claim whose materiality is not stated." .
-acct:TrustworthyReport a owl:Class ; rdfs:subClassOf acct:AccountableReport ; rdfs:label "Trustworthy report" ; rdfs:comment "Derived class (output only): an accountable report with completed required assurance procedures. Trust must be derived, not asserted." .
-acct:Actor a owl:Class ; rdfs:subClassOf prov:Agent ; rdfs:label "Actor" ; rdfs:comment "A person, system, or organization that prepares, owns, reviews, or generates evidence for a claim." .
+acct:TrustworthyReport a owl:Class ; rdfs:subClassOf acct:AccountableReport ; rdfs:label "Trustworthy report" ; rdfs:comment "Derived class (output only): an accountable report with completed required assurance procedures, a person sign-off, and no material claim whose evidence level is ledger only. Trust must be derived, not asserted." .
+acct:LodgedWithAcceptedExceptionsReport a owl:Class ; rdfs:subClassOf acct:Report ; rdfs:label "Lodged, with accepted exceptions" ; rdfs:comment "Derived class (output only): a report that is otherwise accountable but has an accepted exception on a material claim or for the whole report. It is never trustworthy." .
+acct:PreparedNotReviewedReport a owl:Class ; rdfs:subClassOf acct:Report ; rdfs:label "Prepared, not independently reviewed" ; rdfs:comment "Derived class (output only): a sole practitioner's report that is otherwise sound but has no independent review. It is not a failure." .
+acct:Actor a owl:Class ; rdfs:subClassOf prov:Agent ; rdfs:label "Actor" ; rdfs:comment "A person, system, or organization that prepares, owns, reviews, or generates evidence for a claim. Every actor is marked as a Person or an Agent." .
+acct:Person a owl:Class ; rdfs:subClassOf acct:Actor ; rdfs:label "Person" ; rdfs:comment "A human actor. A person must sign off a report before it can be trustworthy." .
+acct:Agent a owl:Class ; rdfs:subClassOf acct:Actor ; rdfs:label "Agent" ; rdfs:comment "A software or AI actor. An agent may prepare or review, but an agent sign-off does not count as a person sign-off." .
+acct:EvidenceLevel a owl:Class ; rdfs:label "Evidence level" ; rdfs:comment "The strength of the evidence supporting a claim: ledgerOnly, clientConfirmed, documentHeld or connectedSystem." .
+acct:ledgerOnly a acct:EvidenceLevel ; rdfs:label "ledger only" ; rdfs:comment "A ledger export alone. It cannot support a trustworthy report." .
+acct:clientConfirmed a acct:EvidenceLevel ; rdfs:label "client confirmed" .
+acct:documentHeld a acct:EvidenceLevel ; rdfs:label "document held" .
+acct:connectedSystem a acct:EvidenceLevel ; rdfs:label "connected system" .
 acct:EvidenceItem a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Evidence item" ; rdfs:comment "Evidence linked to a claim. It must be valid, not superseded, and traceably sourced to provide accountability support." .
 acct:Source a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Source" ; rdfs:comment "A source artifact or system record from which evidence was derived." .
 acct:Exception a owl:Class ; rdfs:label "Exception" ; rdfs:comment "An unresolved issue, variance, breach, or exception. On a material claim it blocks accountability." .
@@ -43,6 +52,7 @@ acct:selfReviewProhibited a acct:FailureReason ; rdfs:label "self-review prohibi
 acct:responsibleActorReviewProhibited a acct:FailureReason ; rdfs:label "responsible actor review prohibited" .
 acct:reviewerConflictOfInterest a acct:FailureReason ; rdfs:label "reviewer conflict of interest" .
 acct:unresolvedException a acct:FailureReason ; rdfs:label "unresolved exception" .
+acct:evidenceLevelNotStated a acct:FailureReason ; rdfs:label "evidence level not stated" .
 
 acct:missingMaterialClaim a acct:ReportFailureReason ; rdfs:label "missing material claim" .
 
@@ -61,6 +71,10 @@ acct:reviewedBy a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:
 acct:authorizedReviewer a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:Actor ; rdfs:label "authorized reviewer" .
 acct:reviewerConflict a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:Actor ; rdfs:label "reviewer conflict" .
 acct:unresolvedExceptionItem a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:Exception ; rdfs:label "unresolved exception item" .
+acct:acceptedExceptionItem a owl:ObjectProperty ; rdfs:range acct:Exception ; rdfs:label "accepted exception item" ; rdfs:comment "An accepted exception on a claim, or for the whole report." .
+acct:evidenceLevel a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:EvidenceLevel ; rdfs:label "evidence level" .
+acct:signedOffBy a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:Actor ; rdfs:label "signed off by" .
+acct:solePractitioner a owl:DatatypeProperty ; rdfs:domain acct:Actor ; rdfs:range xsd:boolean ; rdfs:label "sole practitioner" .
 acct:failsWithReason a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:FailureReason ; rdfs:label "fails with reason" ; rdfs:comment "Derived (output only)." .
 acct:rejectedWithReason a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:ReportFailureReason ; rdfs:label "rejected with reason" ; rdfs:comment "Derived (output only)." .
 acct:carriesNotice a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:Notice ; rdfs:label "carries notice" ; rdfs:comment "Derived (output only)." .

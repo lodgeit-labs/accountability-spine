@@ -33,6 +33,23 @@ the templates are:
     *a claim* has a valid independent review,
     *a claim* has unresolved exception *an exception*,
     *a claim* has an unresolved exception,
+    *a claim* has accepted exception *an exception*,
+    *a report* has accepted exception for the whole report *an exception*,
+    *a report* has an accepted exception,
+    *a claim* has evidence level ledger only,
+    *a claim* has evidence level client confirmed,
+    *a claim* has evidence level document held,
+    *a claim* has evidence level connected system,
+    *a claim* has an evidence level,
+    *an actor* is a sole practitioner,
+    *a claim* is prepared by a sole practitioner,
+    *an actor* is a person,
+    *an actor* is an agent,
+    *an actor* signed off *a report*,
+    *a report* has been signed off by a person,
+    *a report* has a claim with ledger only evidence,
+    *a report* is lodged with accepted exceptions,
+    *a report* is prepared but not independently reviewed,
     *a claim* is an accountable claim,
     *a claim* fails accountability with reason *a reason*,
     *a claim* carries notice *a notice*,
@@ -72,6 +89,25 @@ a claim has valid supporting evidence if
 a claim has traceable supporting evidence if
     an evidence item provides traceable support for the claim.
 
+% --- 1a. Evidence level (decided 28 December 2026) ---
+
+a claim has an evidence level if
+    the claim has evidence level ledger only.
+
+a claim has an evidence level if
+    the claim has evidence level client confirmed.
+
+a claim has an evidence level if
+    the claim has evidence level document held.
+
+a claim has an evidence level if
+    the claim has evidence level connected system.
+
+a report has a claim with ledger only evidence if
+    the report contains a claim
+    and the claim is material
+    and the claim has evidence level ledger only.
+
 % --- 2. Facts that must be recorded (decisions D1 and D3) ---
 
 a claim has stated materiality if
@@ -85,6 +121,16 @@ a claim has a recorded preparer if
 
 a claim has a responsible actor if
     an actor is responsible for the claim.
+
+% --- 2a. Accepted exceptions (decided 28 December 2026) ---
+
+a report has an accepted exception if
+    the report has accepted exception for the whole report an exception.
+
+a report has an accepted exception if
+    the report contains a claim
+    and the claim is material
+    and the claim has accepted exception an exception.
 
 % --- 3. Review, authority and separation of duties (decision D2) ---
 
@@ -107,12 +153,27 @@ a claim has a valid independent review if
 a claim has an unresolved exception if
     the claim has unresolved exception an exception.
 
+% --- 3a. Sole practitioners (decided 28 December 2026) ---
+
+a claim is prepared by a sole practitioner if
+    an actor prepared the claim
+    and the actor is a sole practitioner.
+
+% --- 3b. People, agents and sign-off (decided 28 December 2026) ---
+
+a report has been signed off by a person if
+    an actor signed off the report
+    and the actor is a person
+    and it is not the case that
+        the actor is an agent.
+
 % --- 4. Claim-level accountability ---
 
 a claim is an accountable claim if
     a report contains the claim
     and the claim has a recorded preparer
     and the claim has a responsible actor
+    and the claim has an evidence level
     and the claim has traceable supporting evidence
     and the claim has a valid independent review
     and it is not the case that
@@ -124,6 +185,12 @@ a claim fails accountability with reason materiality_not_stated if
     a report contains the claim
     and it is not the case that
         the claim has stated materiality.
+
+a claim fails accountability with reason evidence_level_not_stated if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim has an evidence level.
 
 a claim fails accountability with reason missing_preparer if
     a report contains the claim
@@ -154,11 +221,15 @@ a claim fails accountability with reason missing_review if
     a report contains the claim
     and the claim is material
     and it is not the case that
+        the claim is prepared by a sole practitioner
+    and it is not the case that
         the claim has a recorded review.
 
 a claim fails accountability with reason unauthorized_reviewer if
     a report contains the claim
     and the claim is material
+    and it is not the case that
+        the claim is prepared by a sole practitioner
     and an actor reviewed the claim
     and it is not the case that
         the actor is authorized to review the claim
@@ -168,6 +239,8 @@ a claim fails accountability with reason unauthorized_reviewer if
 a claim fails accountability with reason self_review_prohibited if
     a report contains the claim
     and the claim is material
+    and it is not the case that
+        the claim is prepared by a sole practitioner
     and an actor reviewed the claim
     and the actor prepared the claim
     and it is not the case that
@@ -176,6 +249,8 @@ a claim fails accountability with reason self_review_prohibited if
 a claim fails accountability with reason responsible_actor_review_prohibited if
     a report contains the claim
     and the claim is material
+    and it is not the case that
+        the claim is prepared by a sole practitioner
     and an actor reviewed the claim
     and the actor is responsible for the claim
     and it is not the case that
@@ -184,6 +259,8 @@ a claim fails accountability with reason responsible_actor_review_prohibited if
 a claim fails accountability with reason reviewer_conflict_of_interest if
     a report contains the claim
     and the claim is material
+    and it is not the case that
+        the claim is prepared by a sole practitioner
     and an actor reviewed the claim
     and the actor has a conflict of interest on the claim
     and it is not the case that
@@ -242,7 +319,32 @@ a report is an accountable report if
     and it is not the case that
         the report has an unaccountable material claim
     and it is not the case that
+        the report has a claim without stated materiality
+    and it is not the case that
+        the report has an accepted exception.
+
+a report is lodged with accepted exceptions if
+    the report is under assessment
+    and the report has a material claim
+    and the report has an accepted exception
+    and it is not the case that
+        the report has an unaccountable material claim
+    and it is not the case that
         the report has a claim without stated materiality.
+
+% A report is "prepared, not independently reviewed" when it is under assessment
+% and falls in none of the other three states. Given the rules above, that gap
+% is exactly the sole practitioner's report: the only failure reasons removed
+% for a sole practitioner are the review ones (decided 28 December 2026).
+
+a report is prepared but not independently reviewed if
+    the report is under assessment
+    and it is not the case that
+        the report is an accountable report
+    and it is not the case that
+        the report is lodged with accepted exceptions
+    and it is not the case that
+        the report fails accountability.
 
 a report fails accountability on a claim with reason a reason if
     the report is under assessment
@@ -269,7 +371,10 @@ a report carries notice on a claim with notice a notice if
 
 a report is trustworthy if
     the report is an accountable report
-    and the report has completed required assurance procedures.
+    and the report has completed required assurance procedures
+    and the report has been signed off by a person
+    and it is not the case that
+        the report has a claim with ledger only evidence.
 
 % =====================================================================
 % QUERIES
@@ -292,3 +397,9 @@ query check_failed_reports is:
 
 query check_notices is:
     which report carries notice on which claim with notice which notice.
+
+query check_lodged is:
+    which report is lodged with accepted exceptions.
+
+query check_prepared_not_reviewed is:
+    which report is prepared but not independently reviewed.

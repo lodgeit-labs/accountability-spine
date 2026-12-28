@@ -4,8 +4,9 @@
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:alice a acct:Actor .
+ex:alice a acct:Actor, acct:Person .
 ex:claim_c1 a acct:Claim, acct:MaterialClaim .
 ex:report_r1 a acct:Report .
 ex:report_r1 acct:containsClaim ex:claim_c1 .
 ex:claim_c1 acct:preparedBy ex:alice .
+ex:claim_c1 acct:evidenceLevel acct:documentHeld .

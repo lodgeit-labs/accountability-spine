@@ -60,6 +60,52 @@ acct:MaterialClaimPreparerShape
         """
     ] .
 
+# --- Every material claim must state an evidence level (decided 28 December 2026) ---
+
+acct:ClaimEvidenceLevelStatedShape
+    a sh:NodeShape ;
+    acct:violationCode "evidence_level_not_stated" ;
+    sh:targetObjectsOf acct:containsClaim ;
+    sh:sparql [
+        sh:message "evidence_level_not_stated: the material claim has no evidence level." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this a acct:MaterialClaim .
+                FILTER NOT EXISTS { $this acct:evidenceLevel ?level . }
+            }
+        """
+    ] .
+
+# --- Every actor must be marked a person or an agent (decided 28 December 2026) ---
+
+acct:ActorKindStatedShape
+    a sh:NodeShape ;
+    acct:violationCode "actor_kind_not_stated" ;
+    sh:targetClass acct:Actor ;
+    sh:sparql [
+        sh:message "actor_kind_not_stated: the actor is not marked as a person or an agent." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this a acct:Person . }
+                FILTER NOT EXISTS { $this a acct:Agent . }
+            }
+        """
+    ] .
+
+acct:ActorKindConsistentShape
+    a sh:NodeShape ;
+    acct:violationCode "actor_kind_contradictory" ;
+    sh:targetClass acct:Actor ;
+    sh:sparql [
+        sh:message "actor_kind_contradictory: the actor is marked both a person and an agent." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE { $this a acct:Person , acct:Agent . }
+        """
+    ] .
+
 # --- Derived facts must not be asserted in the input ---
 
 acct:NoDerivedTypeOnReportShape
@@ -99,7 +145,15 @@ acct:ReportWellFormedShape
     acct:violationCode "malformed_value" ;
     sh:targetClass acct:Report ;
     sh:property [ sh:path acct:containsClaim ; sh:class acct:Claim ; sh:message "malformed_value: containsClaim must point to a Claim." ] ;
-    sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: assuranceProceduresCompleted must be a single boolean." ] .
+    sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: assuranceProceduresCompleted must be a single boolean." ] ;
+    sh:property [ sh:path acct:acceptedExceptionItem ; sh:class acct:Exception ; sh:message "malformed_value: acceptedExceptionItem must point to an Exception." ] ;
+    sh:property [ sh:path acct:signedOffBy ; sh:class acct:Actor ; sh:message "malformed_value: signedOffBy must point to an Actor." ] .
+
+acct:ActorWellFormedShape
+    a sh:NodeShape ;
+    acct:violationCode "malformed_value" ;
+    sh:targetClass acct:Actor ;
+    sh:property [ sh:path acct:solePractitioner ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: solePractitioner must be a single boolean." ] .
 
 acct:ClaimWellFormedShape
     a sh:NodeShape ;
@@ -111,7 +165,9 @@ acct:ClaimWellFormedShape
     sh:property [ sh:path acct:authorizedReviewer ; sh:class acct:Actor ; sh:message "malformed_value: authorizedReviewer must point to an Actor." ] ;
     sh:property [ sh:path acct:reviewerConflict ; sh:class acct:Actor ; sh:message "malformed_value: reviewerConflict must point to an Actor." ] ;
     sh:property [ sh:path acct:evidence ; sh:class acct:EvidenceItem ; sh:message "malformed_value: evidence must point to an EvidenceItem." ] ;
-    sh:property [ sh:path acct:unresolvedExceptionItem ; sh:class acct:Exception ; sh:message "malformed_value: unresolvedExceptionItem must point to an Exception." ] .
+    sh:property [ sh:path acct:unresolvedExceptionItem ; sh:class acct:Exception ; sh:message "malformed_value: unresolvedExceptionItem must point to an Exception." ] ;
+    sh:property [ sh:path acct:acceptedExceptionItem ; sh:class acct:Exception ; sh:message "malformed_value: acceptedExceptionItem must point to an Exception." ] ;
+    sh:property [ sh:path acct:evidenceLevel ; sh:in ( acct:ledgerOnly acct:clientConfirmed acct:documentHeld acct:connectedSystem ) ; sh:maxCount 1 ; sh:message "malformed_value: evidenceLevel must be one of the four levels." ] .
 
 acct:EvidenceItemWellFormedShape
     a sh:NodeShape ;

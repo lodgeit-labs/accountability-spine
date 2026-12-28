@@ -1,0 +1,12 @@
+# GENERATED from tests/cases.json (case ae_report_accepted_exception_no_material_claim) by tests/run_all_layers.py. Do not edit by hand.
+# A report-level accepted exception in a report with no material claim: the report is still rejected as a whole.
+@prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
+@prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:claim_c1 a acct:Claim, acct:ImmaterialClaim .
+ex:ex_1 a acct:Exception .
+ex:report_r1 a acct:Report .
+ex:report_r1 acct:containsClaim ex:claim_c1 .
+ex:report_r1 acct:acceptedExceptionItem ex:ex_1 .
+ex:report_r1 acct:assuranceProceduresCompleted true .

@@ -6,3 +6,4 @@
 
 ex:claim_c1 a acct:Claim, acct:MaterialClaim .
 ex:report_r1 a acct:Report .
+ex:claim_c1 acct:evidenceLevel acct:documentHeld .

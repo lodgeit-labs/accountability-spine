@@ -4,10 +4,10 @@
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-ex:alice a acct:Actor .
-ex:bob a acct:Actor .
+ex:alice a acct:Actor, acct:Person .
+ex:bob a acct:Actor, acct:Person .
 ex:claim_c1 a acct:Claim .
-ex:clawdog_ingestor_v1 a acct:Actor .
+ex:clawdog_ingestor_v1 a acct:Actor, acct:Agent .
 ex:evidence_e1 a acct:EvidenceItem .
 ex:report_r1 a acct:Report .
 ex:xero_gl_export_batch_44 a acct:Source .

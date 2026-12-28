@@ -13,7 +13,8 @@
     "evidence_items",
     "provenance_chain",
     "audit_events",
-    "assurance_gate"
+    "assurance_gate",
+    "actors"
   ],
   "properties": {
     "schema_version": {
@@ -212,6 +213,32 @@
             "$ref": "#/$defs/exception"
           },
           "default": []
+        },
+        "evidence_level": {
+          "type": "string",
+          "enum": [
+            "ledger_only",
+            "client_confirmed",
+            "document_held",
+            "connected_system"
+          ],
+          "description": "Evidence level of the claim (decided 28 December 2026). Required for a material claim. A ledger export alone cannot support a trustworthy report."
+        },
+        "accepted_exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exception"
+          },
+          "default": [],
+          "description": "Accepted exceptions on this claim (decided 28 December 2026). A claim with an accepted exception makes the report lodged, with accepted exceptions; it is never trustworthy."
+        },
+        "report_accepted_exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exception"
+          },
+          "default": [],
+          "description": "Accepted exceptions for the whole report (decided 28 December 2026)."
         }
       }
     },
@@ -254,6 +281,8 @@
           "enum": [
             "not_run",
             "passed",
+            "lodged_with_accepted_exceptions",
+            "prepared_not_independently_reviewed",
             "failed"
           ],
           "readOnly": true,
@@ -264,7 +293,8 @@
           "enum": [
             "not_run",
             "derived_trustworthy",
-            "not_trustworthy"
+            "not_trustworthy",
+            "lodged_with_accepted_exceptions"
           ],
           "readOnly": true,
           "description": "Derived output from the accountability spine or harness; not a source assertion."
@@ -281,7 +311,11 @@
               "unauthorized_reviewer",
               "self_review_prohibited",
               "reviewer_conflict_of_interest",
-              "unresolved_exception"
+              "unresolved_exception",
+              "materiality_not_stated",
+              "missing_preparer",
+              "responsible_actor_review_prohibited",
+              "evidence_level_not_stated"
             ]
           },
           "default": [],
@@ -292,9 +326,24 @@
           "type": "boolean",
           "readOnly": true,
           "description": "Harness-level result for payloads with no bound material claim. This is not a claim-level LE failure reason."
+        },
+        "person_signoff_actor_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The actor who signed off the report (decided 28 December 2026). It must be an actor whose kind is person; an agent sign-off does not count."
         }
       },
       "description": "Output/readback section. These fields are derived by the accountability spine or harness and must not be accepted as source facts."
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/actor"
+      },
+      "minItems": 1,
+      "description": "Every actor named in the envelope, each marked as a person or an agent (decided 28 December 2026). A person must sign off before a report is trustworthy."
     }
   },
   "$defs": {
@@ -514,6 +563,35 @@
         },
         "description": {
           "type": "string"
+        }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "kind"
+      ],
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "person",
+            "agent"
+          ]
+        },
+        "sole_practitioner": {
+          "type": "boolean",
+          "description": "True for a sole practitioner. A sole practitioner's report with no independent review is prepared, not independently reviewed; not a failure."
+        },
+        "signed_off_report": {
+          "type": "boolean",
+          "description": "True if this actor signed off the report. Only a person sign-off counts for trust."
         }
       }
     }

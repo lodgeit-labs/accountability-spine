@@ -25,8 +25,9 @@ What is checked
 3. Where the data gate and the rules share a check (see
    vocabulary.data_violations_shared_with_rules), both must report it for the
    same claims.
-4. In every rules layer, each report under assessment is either accountable or
-   has at least one failure reason, never both and never neither.
+4. In every rules layer, each report under assessment is in exactly one state:
+   accountable, lodged with accepted exceptions, prepared but not independently
+   reviewed, or failed. Never two, never none.
 5. The reason and notice names used in the .le file, the mirror, the RDF
    vocabulary and the SHACL shapes are exactly those listed in cases.json.
 6. With --check-generated: the generated files committed to the repository
@@ -68,7 +69,8 @@ NS = "https://lodgeit.org/ns/accountability-spine#"
 EX = "https://lodgeit.org/examples/accountability-spine/"
 
 QUERIES = ["check_accountable", "check_trustworthy", "check_failure_reasons",
-           "check_report_failure_reasons", "check_failed_reports", "check_notices"]
+           "check_report_failure_reasons", "check_failed_reports", "check_notices",
+           "check_lodged", "check_prepared_not_reviewed"]
 # Words of each query's template. In an LE2 answer, the other items are the arguments.
 TEMPLATE_WORDS = {
     "check_accountable": {"is", "an", "accountable", "report"},
@@ -77,6 +79,8 @@ TEMPLATE_WORDS = {
     "check_report_failure_reasons": {"is", "rejected", "as", "a", "whole", "with", "reason"},
     "check_failed_reports": {"fails", "accountability"},
     "check_notices": {"carries", "notice", "on", "with"},
+    "check_lodged": {"is", "lodged", "with", "accepted", "exceptions"},
+    "check_prepared_not_reviewed": {"is", "prepared", "but", "not", "independently", "reviewed"},
 }
 ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z$")
 
@@ -98,7 +102,16 @@ LE_SENTENCES = {
     "authorized": "{0} is authorized to review {1}.",
     "conflict": "{0} has a conflict of interest on {1}.",
     "unresolved_exception": "{0} has unresolved exception {1}.",
+    "accepted_exception": "{0} has accepted exception {1}.",
+    "report_accepted_exception": "{0} has accepted exception for the whole report {1}.",
+    "evidence_level": "{0} has evidence level {1}.",
+    "sole_practitioner": "{0} is a sole practitioner.",
+    "person": "{0} is a person.",
+    "agent": "{0} is an agent.",
+    "signed_off": "{0} signed off {1}.",
 }
+EVIDENCE_LEVELS = {"ledger_only": "acct:ledgerOnly", "client_confirmed": "acct:clientConfirmed",
+                   "document_held": "acct:documentHeld", "connected_system": "acct:connectedSystem"}
 RDF_ONLY = {"asserted_derived_type"}
 
 
@@ -183,6 +196,20 @@ def turtle(case: dict) -> str:
             typ(a[0], "EvidenceItem"); typ(a[1], "Actor"); triples.append((a[0], "acct:generatedBy", node(a[1])))
         elif k == "unresolved_exception":
             typ(a[0], "Claim"); typ(a[1], "Exception"); triples.append((a[0], "acct:unresolvedExceptionItem", node(a[1])))
+        elif k == "accepted_exception":
+            typ(a[0], "Claim"); typ(a[1], "Exception"); triples.append((a[0], "acct:acceptedExceptionItem", node(a[1])))
+        elif k == "report_accepted_exception":
+            typ(a[0], "Report"); typ(a[1], "Exception"); triples.append((a[0], "acct:acceptedExceptionItem", node(a[1])))
+        elif k == "evidence_level":
+            typ(a[0], "Claim"); triples.append((a[0], "acct:evidenceLevel", EVIDENCE_LEVELS[a[1]]))
+        elif k == "sole_practitioner":
+            typ(a[0], "Actor"); triples.append((a[0], "acct:solePractitioner", "true"))
+        elif k == "person":
+            typ(a[0], "Actor"); typ(a[0], "Person")
+        elif k == "agent":
+            typ(a[0], "Actor"); typ(a[0], "Agent")
+        elif k == "signed_off":
+            typ(a[0], "Actor"); typ(a[1], "Report"); triples.append((a[1], "acct:signedOffBy", node(a[0])))
         elif k == "asserted_derived_type":
             typ(a[0], a[1])
         else:
@@ -346,6 +373,8 @@ def expected_rules(case: dict) -> dict:
     failed = sorted({f[0] for f in e["failures"]} | {f[0] for f in e["report_failures"]})
     return {"check_accountable": sorted([r] for r in e["accountable"]),
             "check_trustworthy": sorted([r] for r in e["trustworthy"]),
+            "check_lodged": sorted([r] for r in e.get("lodged", [])),
+            "check_prepared_not_reviewed": sorted([r] for r in e.get("prepared_not_reviewed", [])),
             "check_failure_reasons": sorted(e["failures"]),
             "check_report_failure_reasons": sorted(e["report_failures"]),
             "check_failed_reports": [[r] for r in failed],
@@ -469,13 +498,19 @@ def main() -> int:
             row["layers"][name] = not diffs
             for q in diffs:
                 row["problems"].append("%s %s: got %s, expected %s" % (name, q, got[q], want[q]))
-            # check 4: accountable or failed, never both, never neither
+            # check 4: every report under assessment is in exactly one state
             under = sorted({f[1] for f in c["facts"] if f[0] == "under_assessment"})
             acc = {r[0] for r in got["check_accountable"]}
+            lodged = {r[0] for r in got["check_lodged"]}
+            pnr = {r[0] for r in got["check_prepared_not_reviewed"]}
             failed = {r[0] for r in got["check_failed_reports"]}
             for r in under:
-                if (r in acc) == (r in failed):
-                    row["problems"].append("%s: %s is %s" % (name, r, "both accountable and failed" if r in acc else "neither accountable nor failed"))
+                states = [n for n, st in (("accountable", acc), ("lodged", lodged),
+                                          ("prepared-not-reviewed", pnr), ("failed", failed)) if r in st]
+                if len(states) != 1:
+                    row["problems"].append("%s: %s is %s" % (name, r,
+                        "in states " + ", ".join(states) if states else
+                        "neither accountable, lodged, prepared-not-reviewed nor failed"))
             # check 3: shared checks agree with the data gate
             rule_side = {(f[1], f[2]) for f in got["check_failure_reasons"] if f[2] in shared}
             data_side = {(f[0], f[1]) for f in data[c["id"]] if f[1] in shared}

@@ -22,6 +22,22 @@ this repository at commit `b0090da`.
 | D4 | Does an extra bad reviewer, or an extra superseded evidence item, spoil an otherwise good claim? | **No, but report it.** The claim stays accountable and carries a notice. | Rules: notices `ineligible_reviewer`, `unusable_evidence_item`. | `d4_*`, `m5_notice_belongs_to_its_report` |
 | D5 | Is an empty report a named failure? | **Yes:** `missing_material_claim`. It applies to any report with no material claim. | Rules: report-level reason `missing_material_claim`. | `tc7_*`, `cf_07_*`, `d3_only_immaterial_claims`, `d5_claim_outside_report` |
 
+### Decided by Andrew Noble on 28 December 2026
+
+Four further changes were approved on 28 December 2026 and applied by ClawDog
+to the same v0.4 branch.
+
+| # | Question | Decision | Where it is enforced | Cases |
+|---|---|---|---|---|
+| D6 | An accepted exception, for a single claim or the whole report. | The job shows **"Lodged, with accepted exceptions"**, never "Trustworthy". An accepted exception on a material claim or for the whole report makes the report lodged. It is not a failure and it is not accountable. | Rules: `check_lodged`, report state `lodged with accepted exceptions`. | `ae_*` |
+| D7 | An evidence level on each claim. | Four levels: **ledger only, client confirmed, document held, connected system**. A ledger export alone cannot support "Trustworthy". A material claim with no stated level fails (`evidence_level_not_stated`). | Rules: `evidence_level_not_stated`, trust rule. Data gate: `evidence_level_not_stated`. | `ev_*` |
+| D8 | A sole practitioner's job. | Shows **"Prepared, not independently reviewed"**, not a failure. The review-related failure reasons do not apply to a claim prepared by a sole practitioner. | Rules: `check_prepared_not_reviewed`. | `sp_*` |
+| D9 | Each actor is marked as a person or an agent. | A person must sign off. A report is trustworthy only if a person signed it off. | Rules: trust rule `signed off by a person`. Data gate: `actor_kind_not_stated`, `actor_kind_contradictory`. | `ak_*`, `t2_*` |
+
+The states are exclusive: a report under assessment is in exactly one of
+accountable, lodged with accepted exceptions, prepared but not independently
+reviewed, or failed.
+
 ## Proposed, not yet decided
 
 Each of these changes or fixes what the rules do. Each is implemented in v0.4
@@ -44,7 +60,8 @@ One list of names is used by every layer. It is in `tests/cases.json` under
 `vocabulary`, and `tests/run_all_layers.py` fails if the rules, the mirror, the
 RDF vocabulary or the SHACL shapes use a different set.
 
-- **Claim failure reasons (11):** `materiality_not_stated`, `missing_preparer`,
+- **Claim failure reasons (12):** `materiality_not_stated`,
+  `evidence_level_not_stated`, `missing_preparer`,
   `missing_responsible_actor`, `missing_supporting_evidence`,
   `missing_traceable_provenance`, `missing_review`, `unauthorized_reviewer`,
   `self_review_prohibited`, `responsible_actor_review_prohibited`,
@@ -52,8 +69,13 @@ RDF vocabulary or the SHACL shapes use a different set.
 - **Report failure reasons (1):** `missing_material_claim`.
 - **Notices (3):** `unusable_evidence_item`, `ineligible_reviewer`,
   `unresolved_exception_on_immaterial_claim`.
-- **Data violations (5):** `materiality_not_stated`, `materiality_contradictory`,
-  `missing_preparer`, `derived_fact_asserted`, `malformed_value`.
+- **Data violations (8):** `materiality_not_stated`, `materiality_contradictory`,
+  `missing_preparer`, `evidence_level_not_stated`, `actor_kind_not_stated`,
+  `actor_kind_contradictory`, `derived_fact_asserted`, `malformed_value`.
+- **Report states (4):** accountable, lodged with accepted exceptions,
+  prepared but not independently reviewed, failed.
+- **Evidence levels (4):** `ledger_only`, `client_confirmed`, `document_held`,
+  `connected_system`.
 
 ## Not covered by this file
 

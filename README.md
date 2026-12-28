@@ -24,14 +24,32 @@ claim in it is marked material or immaterial, and every material claim has:
   responsible for it, and has no conflict of interest;
 - no unresolved exception.
 
-A report is **trustworthy** only if it is accountable and its required
-assurance procedures are complete.
+Every material claim also carries an **evidence level**: ledger only, client
+confirmed, document held, or connected system. A ledger export alone cannot
+support a trustworthy report.
+
+A report is **trustworthy** only if it is accountable, its required assurance
+procedures are complete, a person signed it off, and no material claim rests on
+ledger-only evidence. Every actor is marked as a person or an agent; an agent
+sign-off does not count.
 **Trust is derived from these conditions. It is never asserted as a fact.**
+
+Two further states, neither of them a failure:
+
+- **Lodged, with accepted exceptions**: the report is otherwise sound but a
+  material claim, or the report as a whole, has an accepted exception. It is
+  never trustworthy.
+- **Prepared, not independently reviewed**: a sole practitioner's report that is
+  otherwise sound but has no independent review.
+
+A report under assessment is always in exactly one of four states: accountable,
+lodged with accepted exceptions, prepared but not independently reviewed, or
+failed.
 
 When a report fails, the rules say why:
 
-- eleven reasons a claim can fail, for example `missing_preparer` or
-  `responsible_actor_review_prohibited`;
+- twelve reasons a claim can fail, for example `missing_preparer`,
+  `evidence_level_not_stated` or `responsible_actor_review_prohibited`;
 - one reason a report can be rejected as a whole: `missing_material_claim`;
 - three notices, which are reported but do not fail the claim, for example an
   extra evidence item that has been superseded.
@@ -96,7 +114,7 @@ python tests/run_all_layers.py --le2 ../LogicalEnglish2
 Expected last line, with exit code 0:
 
 ```
-45 of 45 cases agree across le2, mirror, data
+69 of 69 cases agree across le2, mirror, data
 ```
 
 Options:
@@ -114,39 +132,44 @@ Exit codes: `0` everything agrees, `1` a disagreement, `2` a tooling problem
 
 ## What the tests check
 
-There are 45 cases. Each one lists its facts and the expected results. For each
+There are 69 cases. Each one lists its facts and the expected results. For each
 case:
 
 1. Every rules layer (each engine, and the mirror) must give exactly the
-   expected accountable reports, trustworthy reports, claim failure reasons,
-   report failure reasons, failed reports and notices.
+   expected accountable reports, trustworthy reports, lodged reports,
+   prepared-not-reviewed reports, claim failure reasons, report failure
+   reasons, failed reports and notices.
 2. The data gate must give exactly the expected data violations.
 3. Where the data gate and the rules make the same check (materiality stated,
-   preparer recorded), they must report it for the same claims.
-4. Every report under assessment must be either accountable or have at least
-   one failure reason: never both, never neither.
+   preparer recorded, evidence level stated), they must report it for the same
+   claims.
+4. Every report under assessment must be in exactly one of the four states:
+   never two, never none.
 5. The reason and notice names in the rules, the mirror, the RDF vocabulary and
    the SHACL shapes must be exactly the one list in `cases.json`.
 
-Separately, `tests/check_rule_coverage.py` removes each of the 68 "and"
+Separately, `tests/check_rule_coverage.py` removes each of the 93 "and"
 conditions in the rules, one at a time, and checks that at least one case then
-disagrees. All 68 removals are noticed.
+disagrees. All 93 removals are noticed.
 
 ## What has been verified
 
 | Run | Environment | Result |
 |---|---|---|
-| All 45 cases, LE2 + original engine + mirror + data gate | Linux, SWI-Prolog 9.0.4, LE2 `a3c2da76`, original engine `1b31805c`, pyshacl 0.40.2 | 45 of 45 agree |
-| Rule coverage on LE2 | same | 68 of 68 condition removals noticed |
+| All 69 cases, LE2 + original engine + mirror + data gate | Linux, SWI-Prolog 9.0.4, LE2 `a3c2da76`, original engine `1b31805c`, pyshacl 0.40.2 | 69 of 69 agree |
+| Rule coverage on LE2 | same | 93 of 93 condition removals noticed |
 
-v0.4 has been run on Linux only, by its author. It has not been run on Windows,
-and it has not yet been reviewed by anyone other than its author.
+v0.4 has been run on Linux only. It has not been run on Windows. It was written
+by Fable and reviewed independently on 28 December 2026; the four changes
+approved on 28 December 2026 were written by ClawDog and are waiting for an
+independent review.
 
 ## What this does not prove, and what is still open
 
 - **That the rules are the right rules.** Five rule questions were decided on
-  24 December 2026. Eight more choices were made by the author to write v0.4 and
-  are waiting for a decision. Both lists are in `docs/DECISIONS.md`.
+  24 December 2026, and four changes were approved on 28 December 2026. Eight
+  more choices were made by the author to write v0.4 and are waiting for a
+  decision. All three lists are in `docs/DECISIONS.md`.
 - **That this is a profile of the external ontology.** It is not yet. See
   "Where it comes from".
 - **That it works on real data.** Every case is a small made-up example. No
