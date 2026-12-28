@@ -113,11 +113,13 @@ acct:NoDerivedTypeOnReportShape
     acct:violationCode "derived_fact_asserted" ;
     sh:targetClass acct:Report ;
     sh:sparql [
-        sh:message "derived_fact_asserted: the input calls the report accountable or trustworthy. These are derived by the rules and must not be asserted." ;
+        sh:message "derived_fact_asserted: the input calls the report accountable, trustworthy, lodged or prepared-not-reviewed. These are derived by the rules and must not be asserted." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
             SELECT DISTINCT $this WHERE {
                 { $this a acct:AccountableReport . } UNION { $this a acct:TrustworthyReport . }
+                UNION { $this a acct:LodgedWithAcceptedExceptionsReport . }
+                UNION { $this a acct:PreparedNotReviewedReport . }
                 UNION { $this acct:rejectedWithReason ?x . }
             }
         """

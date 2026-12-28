@@ -97,7 +97,7 @@ in this repository are original work; no ontology files are copied.
 | `rdf/` | RDF vocabulary, SHACL data gate, crosswalk, and one generated Turtle file per case. |
 | `docs/DECISIONS.md` | The rule decisions, who made them, and what is still open. |
 | `results/` | Raw output of the runs recorded below. |
-| `schemas/` | Draft JSON Schemas for wrapping a calculator output as an accountable claim. Experimental; not validated against real payloads and not updated for v0.4. |
+| `schemas/` | Draft JSON Schemas for wrapping a calculator output as an accountable claim. Experimental; not validated against real payloads. Extended on 28 December 2026 for the evidence level, accepted exceptions and actor kind; the four v0.4 decisions of 24 December (preparer, materiality, notices) are not yet in them. |
 
 ## Run the tests
 
@@ -159,10 +159,12 @@ disagrees. All 93 removals are noticed.
 | All 69 cases, LE2 + original engine + mirror + data gate | Linux, SWI-Prolog 9.0.4, LE2 `a3c2da76`, original engine `1b31805c`, pyshacl 0.40.2 | 69 of 69 agree |
 | Rule coverage on LE2 | same | 93 of 93 condition removals noticed |
 
-v0.4 has been run on Linux only. It has not been run on Windows. It was written
-by Fable and reviewed independently on 28 December 2026; the four changes
-approved on 28 December 2026 were written by ClawDog and are waiting for an
-independent review.
+v0.4 has been run on Linux only. It has not been run on Windows. The first
+commit (the five decisions of 24 December) was written by Fable and reviewed
+independently on 28 December 2026. The four changes approved on 28 December
+2026 were written by ClawDog and have been reviewed independently by a reviewer
+other than their author; the review is in
+[`docs/reviews/2026-12-28-v0.4-changes-independent-review.md`](docs/reviews/2026-12-28-v0.4-changes-independent-review.md).
 
 ## What this does not prove, and what is still open
 
@@ -174,8 +176,9 @@ independent review.
   "Where it comes from".
 - **That it works on real data.** Every case is a small made-up example. No
   real calculator output has been put through the gate.
-- **That the JSON Schemas match v0.4.** They do not; they predate the preparer
-  and materiality requirements.
+- **That the JSON Schemas match v0.4.** They only partly do: they were extended
+  for the 28 December changes, but they predate the preparer and materiality
+  requirements of 24 December.
 - **That the mapping to SBRM or XBRL (Project Tavi) is settled.** The working
   position is that a claim wraps one or more reporting facts and is not the
   fact itself.

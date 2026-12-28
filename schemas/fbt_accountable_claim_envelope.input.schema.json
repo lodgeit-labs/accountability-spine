@@ -90,6 +90,14 @@
               "$ref": "#/$defs/sha256"
             }
           }
+        },
+        "report_accepted_exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exception"
+          },
+          "default": [],
+          "description": "Accepted exceptions for the whole report (decided 28 December 2026). A report with an accepted exception is lodged with accepted exceptions; it is never trustworthy."
         }
       }
     },
@@ -211,14 +219,6 @@
           },
           "default": [],
           "description": "Accepted exceptions on this claim (decided 28 December 2026). A claim with an accepted exception makes the report lodged, with accepted exceptions; it is never trustworthy."
-        },
-        "report_accepted_exceptions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/exception"
-          },
-          "default": [],
-          "description": "Accepted exceptions for the whole report (decided 28 December 2026)."
         }
       }
     },
