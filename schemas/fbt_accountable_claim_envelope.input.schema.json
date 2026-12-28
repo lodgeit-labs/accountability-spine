@@ -13,7 +13,8 @@
     "evidence_items",
     "provenance_chain",
     "audit_events",
-    "assurance_gate"
+    "assurance_gate",
+    "actors"
   ],
   "properties": {
     "schema_version": {
@@ -89,6 +90,14 @@
               "$ref": "#/$defs/sha256"
             }
           }
+        },
+        "report_accepted_exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exception"
+          },
+          "default": [],
+          "description": "Accepted exceptions for the whole report (decided 28 December 2026). A report with an accepted exception is lodged with accepted exceptions; it is never trustworthy."
         }
       }
     },
@@ -192,6 +201,24 @@
             "$ref": "#/$defs/exception"
           },
           "default": []
+        },
+        "evidence_level": {
+          "type": "string",
+          "enum": [
+            "ledger_only",
+            "client_confirmed",
+            "document_held",
+            "connected_system"
+          ],
+          "description": "Evidence level of the claim (decided 28 December 2026). Required for a material claim. A ledger export alone cannot support a trustworthy report."
+        },
+        "accepted_exceptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exception"
+          },
+          "default": [],
+          "description": "Accepted exceptions on this claim (decided 28 December 2026). A claim with an accepted exception makes the report lodged, with accepted exceptions; it is never trustworthy."
         }
       }
     },
@@ -226,10 +253,25 @@
         "required_procedures_completed": {
           "type": "boolean",
           "description": "Input fact saying required assurance procedures have been completed."
+        },
+        "person_signoff_actor_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The actor who signed off the report (decided 28 December 2026). It must be an actor whose kind is person; an agent sign-off does not count."
         }
       },
       "description": "Source assurance facts only. Derived accountability/trust/failure fields are forbidden in this input schema.",
       "title": "Assurance input facts"
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/actor"
+      },
+      "minItems": 1,
+      "description": "Every actor named in the envelope, each marked as a person or an agent (decided 28 December 2026). A person must sign off before a report is trustworthy."
     }
   },
   "$defs": {
@@ -449,6 +491,35 @@
         },
         "description": {
           "type": "string"
+        }
+      }
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "actor_id",
+        "kind"
+      ],
+      "properties": {
+        "actor_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.:-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "person",
+            "agent"
+          ]
+        },
+        "sole_practitioner": {
+          "type": "boolean",
+          "description": "True for a sole practitioner. A sole practitioner's report with no independent review is prepared, not independently reviewed; not a failure."
+        },
+        "signed_off_report": {
+          "type": "boolean",
+          "description": "True if this actor signed off the report. Only a person sign-off counts for trust."
         }
       }
     }

@@ -1,0 +1,1749 @@
+the target language is: prolog.
+
+% Accountability Spine v0.4. Experimental constraint candidate; not LodgeiT canon.
+% Rules and queries only. The test scenarios are generated from tests/cases.json;
+% see accountability_spine_v0_4_with_cases.le for a loadable file that has them.
+
+the templates are:
+    *a report* is under assessment,
+    *a report* contains *a claim*,
+    *a claim* is material,
+    *a claim* is immaterial,
+    *an actor* prepared *a claim*,
+    *an actor* is responsible for *a claim*,
+    *an evidence item* is linked to *a claim*,
+    *an evidence item* is valid,
+    *an evidence item* has been superseded,
+    *an evidence item* has source *a source*,
+    *an evidence item* has timestamp *a timestamp*,
+    *an evidence item* has system or actor *an actor*,
+    *an evidence item* has traceable provenance,
+    *an evidence item* provides valid support for *a claim*,
+    *an evidence item* provides traceable support for *a claim*,
+    *a claim* has stated materiality,
+    *a claim* has a recorded preparer,
+    *a claim* has a responsible actor,
+    *a claim* has valid supporting evidence,
+    *a claim* has traceable supporting evidence,
+    *an actor* reviewed *a claim*,
+    *an actor* is authorized to review *a claim*,
+    *an actor* has a conflict of interest on *a claim*,
+    *an actor* may review *a claim*,
+    *a claim* has a recorded review,
+    *a claim* has a valid independent review,
+    *a claim* has unresolved exception *an exception*,
+    *a claim* has an unresolved exception,
+    *a claim* has accepted exception *an exception*,
+    *a report* has accepted exception for the whole report *an exception*,
+    *a report* has an accepted exception,
+    *a claim* has evidence level ledger only,
+    *a claim* has evidence level client confirmed,
+    *a claim* has evidence level document held,
+    *a claim* has evidence level connected system,
+    *a claim* has an evidence level,
+    *an actor* is a sole practitioner,
+    *a claim* is prepared by a sole practitioner,
+    *an actor* is a person,
+    *an actor* is an agent,
+    *an actor* signed off *a report*,
+    *a report* has been signed off by a person,
+    *a report* has a claim with ledger only evidence,
+    *a report* is lodged with accepted exceptions,
+    *a report* is prepared but not independently reviewed,
+    *a claim* is an accountable claim,
+    *a claim* fails accountability with reason *a reason*,
+    *a claim* carries notice *a notice*,
+    *a report* has a material claim,
+    *a report* has an unaccountable material claim,
+    *a report* has a claim without stated materiality,
+    *a report* is an accountable report,
+    *a report* fails accountability on *a claim* with reason *a reason*,
+    *a report* is rejected as a whole with reason *a reason*,
+    *a report* fails accountability,
+    *a report* carries notice on *a claim* with notice *a notice*,
+    *a report* has completed required assurance procedures,
+    *a report* is trustworthy.
+
+the knowledge base accountability_spine includes:
+
+% --- 1. Evidence and provenance ---
+
+an evidence item has traceable provenance if
+    the evidence item has source a source
+    and the evidence item has timestamp a timestamp
+    and the evidence item has system or actor an actor.
+
+an evidence item provides valid support for a claim if
+    the evidence item is linked to the claim
+    and the evidence item is valid
+    and it is not the case that
+        the evidence item has been superseded.
+
+an evidence item provides traceable support for a claim if
+    the evidence item provides valid support for the claim
+    and the evidence item has traceable provenance.
+
+a claim has valid supporting evidence if
+    an evidence item provides valid support for the claim.
+
+a claim has traceable supporting evidence if
+    an evidence item provides traceable support for the claim.
+
+% --- 1a. Evidence level (decided 28 December 2026) ---
+
+a claim has an evidence level if
+    the claim has evidence level ledger only.
+
+a claim has an evidence level if
+    the claim has evidence level client confirmed.
+
+a claim has an evidence level if
+    the claim has evidence level document held.
+
+a claim has an evidence level if
+    the claim has evidence level connected system.
+
+a report has a claim with ledger only evidence if
+    the report contains a claim
+    and the claim is material
+    and the claim has evidence level ledger only.
+
+% --- 2. Facts that must be recorded (decisions D1 and D3) ---
+
+a claim has stated materiality if
+    the claim is material.
+
+a claim has stated materiality if
+    the claim is immaterial.
+
+a claim has a recorded preparer if
+    an actor prepared the claim.
+
+a claim has a responsible actor if
+    an actor is responsible for the claim.
+
+% --- 2a. Accepted exceptions (decided 28 December 2026) ---
+
+a report has an accepted exception if
+    the report has accepted exception for the whole report an exception.
+
+a report has an accepted exception if
+    the report contains a claim
+    and the claim is material
+    and the claim has accepted exception an exception.
+
+% --- 3. Review, authority and separation of duties (decision D2) ---
+
+an actor may review a claim if
+    the actor is authorized to review the claim
+    and it is not the case that
+        the actor prepared the claim
+    and it is not the case that
+        the actor is responsible for the claim
+    and it is not the case that
+        the actor has a conflict of interest on the claim.
+
+a claim has a recorded review if
+    an actor reviewed the claim.
+
+a claim has a valid independent review if
+    an actor reviewed the claim
+    and the actor may review the claim.
+
+a claim has an unresolved exception if
+    the claim has unresolved exception an exception.
+
+% --- 3a. Sole practitioners (decided 28 December 2026) ---
+
+a claim is prepared by a sole practitioner if
+    an actor prepared the claim
+    and the actor is a sole practitioner.
+
+% --- 3b. People, agents and sign-off (decided 28 December 2026) ---
+
+a report has been signed off by a person if
+    an actor signed off the report
+    and the actor is a person
+    and it is not the case that
+        the actor is an agent.
+
+% --- 4. Claim-level accountability ---
+
+a claim is an accountable claim if
+    a report contains the claim
+    and the claim has a recorded preparer
+    and the claim has a responsible actor
+    and the claim has an evidence level
+    and the claim has traceable supporting evidence
+    and the claim has a valid independent review
+    and it is not the case that
+        the claim has an unresolved exception.
+
+% --- 5. Failure reasons: why a claim is not accountable ---
+
+a claim fails accountability with reason materiality_not_stated if
+    a report contains the claim
+    and it is not the case that
+        the claim has stated materiality.
+
+a claim fails accountability with reason evidence_level_not_stated if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim has an evidence level.
+
+a claim fails accountability with reason missing_preparer if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim has a recorded preparer.
+
+a claim fails accountability with reason missing_responsible_actor if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim has a responsible actor.
+
+a claim fails accountability with reason missing_supporting_evidence if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim has valid supporting evidence.
+
+a claim fails accountability with reason missing_traceable_provenance if
+    a report contains the claim
+    and the claim is material
+    and the claim has valid supporting evidence
+    and it is not the case that
+        the claim has traceable supporting evidence.
+
+a claim fails accountability with reason missing_review if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim is prepared by a sole practitioner
+    and it is not the case that
+        the claim has a recorded review.
+
+a claim fails accountability with reason unauthorized_reviewer if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim is prepared by a sole practitioner
+    and an actor reviewed the claim
+    and it is not the case that
+        the actor is authorized to review the claim
+    and it is not the case that
+        the claim has a valid independent review.
+
+a claim fails accountability with reason self_review_prohibited if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim is prepared by a sole practitioner
+    and an actor reviewed the claim
+    and the actor prepared the claim
+    and it is not the case that
+        the claim has a valid independent review.
+
+a claim fails accountability with reason responsible_actor_review_prohibited if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim is prepared by a sole practitioner
+    and an actor reviewed the claim
+    and the actor is responsible for the claim
+    and it is not the case that
+        the claim has a valid independent review.
+
+a claim fails accountability with reason reviewer_conflict_of_interest if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim is prepared by a sole practitioner
+    and an actor reviewed the claim
+    and the actor has a conflict of interest on the claim
+    and it is not the case that
+        the claim has a valid independent review.
+
+a claim fails accountability with reason unresolved_exception if
+    a report contains the claim
+    and the claim is material
+    and the claim has an unresolved exception.
+
+% --- 6. Notices: reported, but they do not fail the claim (decision D4) ---
+
+a claim carries notice unusable_evidence_item if
+    a report contains the claim
+    and the claim is material
+    and an evidence item is linked to the claim
+    and it is not the case that
+        the evidence item provides valid support for the claim
+    and the claim has valid supporting evidence.
+
+a claim carries notice ineligible_reviewer if
+    a report contains the claim
+    and the claim is material
+    and an actor reviewed the claim
+    and it is not the case that
+        the actor may review the claim
+    and the claim has a valid independent review.
+
+a claim carries notice unresolved_exception_on_immaterial_claim if
+    a report contains the claim
+    and the claim is immaterial
+    and it is not the case that
+        the claim is material
+    and the claim has an unresolved exception.
+
+% --- 7. Report-level accountability (decision D5) ---
+
+a report has a material claim if
+    the report contains a claim
+    and the claim is material.
+
+a report has an unaccountable material claim if
+    the report contains a claim
+    and the claim is material
+    and it is not the case that
+        the claim is an accountable claim.
+
+a report has a claim without stated materiality if
+    the report contains a claim
+    and it is not the case that
+        the claim has stated materiality.
+
+a report is an accountable report if
+    the report is under assessment
+    and the report has a material claim
+    and it is not the case that
+        the report has an unaccountable material claim
+    and it is not the case that
+        the report has a claim without stated materiality
+    and it is not the case that
+        the report has an accepted exception.
+
+a report is lodged with accepted exceptions if
+    the report is under assessment
+    and the report has a material claim
+    and the report has an accepted exception
+    and it is not the case that
+        the report has an unaccountable material claim
+    and it is not the case that
+        the report has a claim without stated materiality.
+
+% A report is "prepared, not independently reviewed" when it is under assessment
+% and falls in none of the other three states. Given the rules above, that gap
+% is exactly the sole practitioner's report: the only failure reasons removed
+% for a sole practitioner are the review ones (decided 28 December 2026).
+
+a report is prepared but not independently reviewed if
+    the report is under assessment
+    and it is not the case that
+        the report is an accountable report
+    and it is not the case that
+        the report is lodged with accepted exceptions
+    and it is not the case that
+        the report fails accountability.
+
+a report fails accountability on a claim with reason a reason if
+    the report is under assessment
+    and the report contains the claim
+    and the claim fails accountability with reason the reason.
+
+a report is rejected as a whole with reason missing_material_claim if
+    the report is under assessment
+    and it is not the case that
+        the report has a material claim.
+
+a report fails accountability if
+    the report fails accountability on a claim with reason a reason.
+
+a report fails accountability if
+    the report is rejected as a whole with reason a reason.
+
+a report carries notice on a claim with notice a notice if
+    the report is under assessment
+    and the report contains the claim
+    and the claim carries notice the notice.
+
+% --- 8. Trust: derived, never asserted ---
+
+a report is trustworthy if
+    the report is an accountable report
+    and the report has completed required assurance procedures
+    and the report has been signed off by a person
+    and it is not the case that
+        the report has a claim with ledger only evidence.
+
+% =====================================================================
+% SCENARIOS. GENERATED from tests/cases.json by tests/run_all_layers.py.
+% Do not edit by hand; edit cases.json and run --write-generated.
+% =====================================================================
+
+scenario tc1_happy_path is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario tc2_missing_evidence is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    alice is a person.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario tc3_missing_provenance is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    alice is a person.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario tc4_unauthorized_reviewer is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario tc5_unresolved_exception is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    claim c1 has unresolved exception variance over threshold 01.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario tc6_self_review_prohibited is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    alice reviewed claim c1.
+    alice is authorized to review claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+
+scenario tc7_empty_report_anti_vacuity is:
+    report r1 is under assessment.
+
+scenario tc8_missing_responsible_actor is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario tc9_missing_review is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+
+scenario tc10_reviewer_conflict_of_interest is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    bob has a conflict of interest on claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario cf_01_drop_evidence_link is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario cf_02_supersede_evidence is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    evidence e1 has been superseded.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario cf_03_drop_provenance_timestamp is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario cf_04_revoke_reviewer_authority is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario cf_05_preparer_reviews_own_claim is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice reviewed claim c1.
+    alice is authorized to review claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario cf_06_inject_unresolved_exception is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    claim c1 has unresolved exception recon mismatch 99.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario cf_07_drop_all_claims_anti_vacuity is:
+    report r1 is under assessment.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario cf_08_drop_responsible_actor is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario cf_09_drop_review is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario cf_10_add_reviewer_conflict is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    bob has a conflict of interest on claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario d1_missing_preparer is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario d1_unrecorded_preparer_reviews is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    carol reviewed claim c1.
+    carol is authorized to review claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    carol is a person.
+    claim c1 has evidence level document held.
+
+scenario d2_responsible_actor_reviews is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    dave prepared claim c1.
+    alice reviewed claim c1.
+    alice is authorized to review claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    dave is a person.
+    claim c1 has evidence level document held.
+
+scenario d3_materiality_not_stated is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+
+scenario d3_second_claim_unmarked is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c2.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario d3_unmarked_claim_with_exception is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c2.
+    claim c2 has unresolved exception late adjustment 07.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario d3_immaterial_claim_alongside is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario d3_immaterial_claim_with_exception is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    claim c2 has unresolved exception late adjustment 07.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario d3_only_immaterial_claims is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is immaterial.
+    report r1 has completed required assurance procedures.
+
+scenario d4_extra_superseded_evidence is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    evidence e2 is linked to claim c1.
+    evidence e2 is valid.
+    evidence e2 has source xero gl export batch 44.
+    evidence e2 has timestamp timestamp 20261204 090000 z.
+    evidence e2 has system or actor clawdog ingestor v1.
+    evidence e2 has been superseded.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario d4_extra_unauthorised_reviewer is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    carol reviewed claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    carol is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario d5_claim_outside_report is:
+    report r1 is under assessment.
+    claim c1 is material.
+    claim c1 has evidence level document held.
+
+scenario t1_assurance_not_completed is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario m1_two_material_claims_one_bad is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c2.
+    claim c2 is material.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    evidence e2 is linked to claim c2.
+    evidence e2 is valid.
+    evidence e2 has source xero gl export batch 44.
+    evidence e2 has timestamp timestamp 20261204 090000 z.
+    evidence e2 has system or actor clawdog ingestor v1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    claim c2 has evidence level document held.
+
+scenario m2_two_reports is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    report r2 is under assessment.
+    report r2 contains claim c2.
+    claim c2 is material.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    evidence e2 is linked to claim c2.
+    evidence e2 is valid.
+    evidence e2 has source xero gl export batch 44.
+    evidence e2 has timestamp timestamp 20261204 090000 z.
+    evidence e2 has system or actor clawdog ingestor v1.
+    bob reviewed claim c2.
+    bob is authorized to review claim c2.
+    claim c2 has unresolved exception recon mismatch 99.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    claim c2 has evidence level document held.
+    bob signed off report r1.
+
+scenario m3_reviewer_wrong_three_ways is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    alice reviewed claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+
+scenario m4_several_things_missing is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is a person.
+    claim c1 has evidence level document held.
+
+scenario e1_evidence_not_marked_valid is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario d2_preparer_reviews_other_responsible is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    dave is responsible for claim c1.
+    alice reviewed claim c1.
+    alice is authorized to review claim c1.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    dave is a person.
+    claim c1 has evidence level document held.
+
+scenario d3_immaterial_claims_are_not_assessed is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    evidence e2 is linked to claim c2.
+    evidence e2 is valid.
+    alice reviewed claim c2.
+    alice has a conflict of interest on claim c2.
+    report r1 contains claim c3.
+    claim c3 is immaterial.
+    alice prepared claim c3.
+    alice is responsible for claim c3.
+    evidence e3 is linked to claim c3.
+    evidence e3 is valid.
+    evidence e3 has source xero gl export batch 44.
+    evidence e3 has timestamp timestamp 20261204 090000 z.
+    evidence e3 has system or actor clawdog ingestor v1.
+    evidence e4 is linked to claim c3.
+    evidence e4 has been superseded.
+    bob reviewed claim c3.
+    bob is authorized to review claim c3.
+    carol reviewed claim c3.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    carol is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario m5_notice_belongs_to_its_report is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    report r2 is under assessment.
+    report r2 contains claim c2.
+    claim c2 is material.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    evidence e2 is linked to claim c2.
+    evidence e2 is valid.
+    evidence e2 has source xero gl export batch 44.
+    evidence e2 has timestamp timestamp 20261204 090000 z.
+    evidence e2 has system or actor clawdog ingestor v1.
+    bob reviewed claim c2.
+    bob is authorized to review claim c2.
+    carol reviewed claim c2.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    carol is a person.
+    claim c1 has evidence level document held.
+    claim c2 has evidence level document held.
+    bob signed off report r1.
+
+scenario g1_materiality_contradictory is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    claim c1 is immaterial.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario g1b_contradictory_with_exception is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    claim c1 is immaterial.
+    claim c1 has unresolved exception recon mismatch 99.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+
+scenario g2_derived_fact_asserted is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario g3_malformed_timestamp is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    evidence e1 has timestamp sometime last week.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario ae_claim_accepted_exception is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    claim c1 has accepted exception ex 1.
+
+scenario ae_report_accepted_exception is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    report r1 has accepted exception for the whole report ex 1.
+
+scenario ae_accepted_and_unresolved is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    claim c1 has accepted exception ex 1.
+    claim c1 has unresolved exception ex 2.
+
+scenario ae_accepted_with_missing_review is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    claim c1 has accepted exception ex 1.
+
+scenario ae_immaterial_claim_accepted_exception is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    claim c2 has accepted exception ex 1.
+
+scenario ev_ledger_only_not_trustworthy is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    bob signed off report r1.
+    claim c1 has evidence level ledger only.
+
+scenario ev_client_confirmed_trustworthy is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    bob signed off report r1.
+    claim c1 has evidence level client confirmed.
+
+scenario ev_connected_system_trustworthy is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    bob signed off report r1.
+    claim c1 has evidence level connected system.
+
+scenario ev_missing_evidence_level is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    bob signed off report r1.
+
+scenario sp_sole_practitioner_no_review is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    alice is a sole practitioner.
+
+scenario sp_sole_practitioner_self_review is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    alice reviewed claim c1.
+    alice is authorized to review claim c1.
+    alice is a sole practitioner.
+
+scenario sp_sole_practitioner_missing_evidence is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    alice is a sole practitioner.
+
+scenario sp_sole_practitioner_independent_review is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    alice is a sole practitioner.
+
+scenario ak_agent_signoff is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    carol is an agent.
+    carol signed off report r1.
+
+scenario ak_no_signoff is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+
+scenario ak_actor_kind_not_stated is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    alice is a person.
+
+scenario ak_actor_kind_contradictory is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    bob is an agent.
+
+scenario ak_agent_reviewer_person_signoff is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    carol reviewed claim c1.
+    carol is authorized to review claim c1.
+    carol is an agent.
+
+scenario ev_immaterial_ledger_only_trustworthy is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    claim c2 has evidence level ledger only.
+
+scenario sp_immaterial_sole_claim_in_lodged_report is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    claim c1 has accepted exception ex 1.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    alice prepared claim c2.
+    alice is a sole practitioner.
+
+scenario sp_sole_practitioner_unauthorised_reviewer is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    carol reviewed claim c1.
+    alice is a sole practitioner.
+    carol is a person.
+
+scenario sp_sole_practitioner_conflicted_reviewer is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    bob has a conflict of interest on claim c1.
+    alice is a sole practitioner.
+
+scenario t2_assurance_not_completed_with_signoff is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario ae_report_accepted_exception_no_material_claim is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is immaterial.
+    report r1 has accepted exception for the whole report ex 1.
+    report r1 has completed required assurance procedures.
+
+% =====================================================================
+% QUERIES
+% =====================================================================
+
+query check_accountable is:
+    which report is an accountable report.
+
+query check_trustworthy is:
+    which report is trustworthy.
+
+query check_failure_reasons is:
+    which report fails accountability on which claim with reason which reason.
+
+query check_report_failure_reasons is:
+    which report is rejected as a whole with reason which reason.
+
+query check_failed_reports is:
+    which report fails accountability.
+
+query check_notices is:
+    which report carries notice on which claim with notice which notice.
+
+query check_lodged is:
+    which report is lodged with accepted exceptions.
+
+query check_prepared_not_reviewed is:
+    which report is prepared but not independently reviewed.

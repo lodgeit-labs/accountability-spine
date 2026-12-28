@@ -1,45 +1,58 @@
-# Accountability Spine RDF Bundle
+# RDF vocabulary and SHACL data gate
 
-Status: **candidate / non-canon**.
+Status: **candidate; not LodgeiT canon.** First generated on 2026-12-05 by
+Streamace; revised for v0.4 on 2026-12-24.
 
-Generated: 2026-12-05 by Streamace from the verified Accountability Spine v0.2 Logical English bundle.
+## What this layer does
 
-## Files
+- `ontology/accountability-spine.ttl` names the facts the rules read and the
+  results they derive, including the four evidence levels, the report states
+  "Lodged, with accepted exceptions" and "Prepared, not independently reviewed",
+  and the Person and Agent classes.
+- `shapes/accountability-spine.shacl.ttl` is a **data gate**. It checks that
+  input data is complete and well formed before the rules run.
+- `mappings/le-to-rdf-crosswalk.md` maps each Logical English sentence form to
+  its RDF form.
+- `examples/` holds one Turtle file per test case. They are **generated** from
+  `tests/cases.json`. Do not edit them by hand.
 
-- ontology/accountability-spine.ttl — candidate RDF/OWL vocabulary.
-- shapes/accountability-spine.shacl.ttl — SHACL validation shapes for the structural accountability gate.
-- examples/passing-report.ttl — happy-path report graph.
-- examples/failing-unresolved-exception.ttl — report graph expected to fail because trust/accountability is blocked by an unresolved exception.
-- mappings/le-to-rdf-crosswalk.md — mapping from Logical English templates to RDF predicates/classes.
+## What this layer does not do
 
-## Intended architecture
+It does not decide whether a claim or a report is accountable. Only the Logical
+English rules decide that. In v0.3 the shapes also rejected reports for
+accountability reasons, and they disagreed with the rules on ordinary cases.
+Those checks have been removed from the shapes.
 
-Accountability / ISO / SBRM concepts -> RDF vocabulary and instance graph -> SHACL structural validation -> Logical English proof and explanation -> Counterfactual tests / public Brain status.
+The classes `AccountableClaim`, `AccountableReport` and `TrustworthyReport`,
+and the properties `failsWithReason`, `rejectedWithReason` and `carriesNotice`,
+are results. They must not appear in input data, and the data gate rejects input
+that asserts them (`derived_fact_asserted`).
 
-## Important boundary
+## What the data gate checks
 
-This RDF bundle does **not** replace Logical English. It captures the graph vocabulary and SHACL-checkable structure. Derived conclusions such as AccountableReport and TrustworthyReport remain proof-layer outputs unless and until LodgeiT ratifies an RDF/SHACL inference profile.
-## Validation status
+| Code | Check |
+|---|---|
+| `materiality_not_stated` | Every claim in a report is marked material or immaterial. |
+| `materiality_contradictory` | No claim is marked both. |
+| `missing_preparer` | Every material claim in a report has a recorded preparer. |
+| `evidence_level_not_stated` | Every material claim has an evidence level (decided 28 December 2026). |
+| `actor_kind_not_stated` | Every actor is marked as a person or an agent (decided 28 December 2026). |
+| `actor_kind_contradictory` | No actor is marked both a person and an agent. |
+| `derived_fact_asserted` | The input does not assert a result. |
+| `malformed_value` | Values that are present have the right type. |
 
-SHACL validation was run with the local virtual environment `.venv-rdf` on 2026-12-05.
+The materiality and preparer checks, and `evidence_level_not_stated`, are also
+checked by the rules. The test runner fails if the two layers report them for
+different claims.
 
-Expected results were confirmed:
+## Run it
 
-- `examples/passing-report.ttl` -> `Conforms: True`
-- `examples/failing-unresolved-exception.ttl` -> `Conforms: False`
+From the repository root:
 
-The failing fixture produced two intended violations:
+```
+pip install -r requirements-rdf.txt
+python tests/run_all_layers.py
+```
 
-1. `acct:unresolvedExceptionItem` violates the max-count-zero claim-accountability gate.
-2. `acct:TrustworthyReportCandidateShape` rejects derived trust where a contained material claim has an unresolved exception.
-
-Recorded outputs:
-
-- `results/passing-report-pyshacl.txt`
-- `results/failing-unresolved-exception-pyshacl.txt`
-
-## Checksums
-
-`SHA256SUMS.txt` in this directory covers the files here; the repository root
-`SHA256SUMS.txt` covers the whole tree. Regenerate both when you change anything
-in this directory.
+This runs every case through the data gate and the Prolog mirror. Add
+`--le2 <folder>` to run the Logical English rules as well. See the main README.

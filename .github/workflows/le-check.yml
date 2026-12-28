@@ -1,12 +1,13 @@
-name: LE check
+name: All layers check
 
-# Runs the runners in tests/ and compares each Logical English engine's
-# answers with the independent SWI-Prolog mirror.
+# Runs the one set of test cases (tests/cases.json) through every layer:
+# Logical English 2, the original Logical English engine, the Prolog mirror and
+# the SHACL data gate. Any disagreement fails the build.
 #
 # Both Logical English engines are pinned to the commits the kit was verified
-# against. Bumping LE2_COMMIT or CLASSIC_COMMIT is a deliberate act: re-run both runners
-# locally, record the result in README.md under "What has been verified", and
-# only then change the pin here.
+# against. Bumping LE2_COMMIT or CLASSIC_COMMIT is a deliberate act: re-run
+# tests/run_all_layers.py locally, record the result in README.md under "What
+# has been verified", and only then change the pin here.
 
 on:
   push:
@@ -27,11 +28,17 @@ jobs:
       - name: Check out this repository
         uses: actions/checkout@v4
 
-      - name: Install SWI-Prolog
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install SWI-Prolog and the RDF tools
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends swi-prolog-nox
           swipl --version
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-rdf.txt
 
       - name: Check out Logical English 2 at the pinned commit
         run: |
@@ -45,14 +52,8 @@ jobs:
           git -C classic checkout --quiet "$CLASSIC_COMMIT"
           git -C classic log --oneline -1
 
-      - name: Prolog mirror
-        working-directory: tests
-        run: python3 run_accountability_counterfactuals.py --json
+      - name: Every case through every layer
+        run: python tests/run_all_layers.py --le2 le2 --classic classic --require-engines --check-generated
 
-      - name: Logical English 2 against the expected results
-        working-directory: tests
-        run: python3 run_le_tests.py --engine ../le2 --json
-
-      - name: Original Logical English engine against the expected results
-        working-directory: tests
-        run: python3 run_le_tests.py --engine ../classic --json
+      - name: File hashes
+        run: sha256sum -c SHA256SUMS.txt
