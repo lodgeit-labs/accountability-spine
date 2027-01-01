@@ -2,7 +2,7 @@
 """
 Check that the test cases notice every rule condition.
 
-For each "and ..." condition in le/accountability_spine_v0_4.le, this removes
+For each "and ..." condition in le/accountability_spine_v0_5.le, this removes
 that one condition, runs every case through Logical English 2, and expects at
 least one case to disagree. A condition whose removal goes unnoticed is one the
 cases do not test.
@@ -28,7 +28,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RULES = Path("le") / "accountability_spine_v0_4.le"
+RULES = Path("le") / "accountability_spine_v0_5.le"
 
 
 def conditions(lines: list[str]) -> list[tuple[int, int]]:

@@ -8,7 +8,7 @@ Layers
   rules   Logical English rules, run in a Logical English engine.
           --le2 <folder>      Logical English 2 (primary)
           --classic <folder>  the original Logical English engine
-  mirror  tests/mirror_v0_4.pl, the same rules restated in plain Prolog.
+  mirror  tests/mirror_v0_5.pl, the same rules restated in plain Prolog.
           It catches engine faults. It is not independent proof of the rules.
   data    rdf/shapes, the SHACL data gate. It checks that the input is
           complete and well formed. It does not decide accountability.
@@ -25,8 +25,9 @@ What is checked
 3. Where the data gate and the rules share a check (see
    vocabulary.data_violations_shared_with_rules), both must report it for the
    same claims.
-4. In every rules layer, each report under assessment is either accountable or
-   has at least one failure reason, never both and never neither.
+4. In every rules layer, each report under assessment is in exactly one state:
+   accountable, lodged with accepted exceptions, prepared but not independently
+   reviewed, or failed. Never two, never none.
 5. The reason and notice names used in the .le file, the mirror, the RDF
    vocabulary and the SHACL shapes are exactly those listed in cases.json.
 6. With --check-generated: the generated files committed to the repository
@@ -58,9 +59,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CASES = HERE / "cases.json"
-LE_RULES = ROOT / "le" / "accountability_spine_v0_4.le"
-LE_WITH_CASES = ROOT / "le" / "accountability_spine_v0_4_with_cases.le"
-MIRROR = HERE / "mirror_v0_4.pl"
+LE_RULES = ROOT / "le" / "accountability_spine_v0_5.le"
+LE_WITH_CASES = ROOT / "le" / "accountability_spine_v0_5_with_cases.le"
+MIRROR = HERE / "mirror_v0_5.pl"
 SHAPES = ROOT / "rdf" / "shapes" / "accountability-spine.shacl.ttl"
 ONTOLOGY = ROOT / "rdf" / "ontology" / "accountability-spine.ttl"
 EXAMPLES = ROOT / "rdf" / "examples"
@@ -68,7 +69,8 @@ NS = "https://lodgeit.org/ns/accountability-spine#"
 EX = "https://lodgeit.org/examples/accountability-spine/"
 
 QUERIES = ["check_accountable", "check_trustworthy", "check_failure_reasons",
-           "check_report_failure_reasons", "check_failed_reports", "check_notices"]
+           "check_report_failure_reasons", "check_failed_reports", "check_notices",
+           "check_accepted_with_exceptions", "check_prepared_not_reviewed", "check_shown_as_lodged"]
 # Words of each query's template. In an LE2 answer, the other items are the arguments.
 TEMPLATE_WORDS = {
     "check_accountable": {"is", "an", "accountable", "report"},
@@ -77,6 +79,9 @@ TEMPLATE_WORDS = {
     "check_report_failure_reasons": {"is", "rejected", "as", "a", "whole", "with", "reason"},
     "check_failed_reports": {"fails", "accountability"},
     "check_notices": {"carries", "notice", "on", "with"},
+    "check_accepted_with_exceptions": {"is", "accepted", "with", "exceptions"},
+    "check_prepared_not_reviewed": {"is", "prepared", "but", "not", "independently", "reviewed"},
+    "check_shown_as_lodged": {"is", "shown", "as", "lodged", "with", "accepted", "exceptions"},
 }
 ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z$")
 
@@ -98,7 +103,22 @@ LE_SENTENCES = {
     "authorized": "{0} is authorized to review {1}.",
     "conflict": "{0} has a conflict of interest on {1}.",
     "unresolved_exception": "{0} has unresolved exception {1}.",
+    "accepted_exception": "{0} has accepted exception {1}.",
+    "report_accepted_exception": "{0} has accepted exception for the whole report {1}.",
+    "accepted": "{0} accepted {1}.",
+    "acceptance_reason": "{0} has acceptance reason {1}.",
+    "evidence_level": "{0} has evidence level {1}.",
+    "one_person_job": "{0} is declared a one-person job.",
+    "person": "{0} is a person.",
+    "agent": "{0} is an agent.",
+    "signed_off": "{0} signed off {1}.",
+    "rests_on": "{0} rests on {1}.",
+    "assessed_result_linked": "{0} has its assessed result linked to {1}.",
+    "at_link": "{0} is at link {1}.",
+    "individual_return_no_accounts": "{0} is an individual return with no accounts.",
 }
+EVIDENCE_LEVELS = {"ledger_only": "acct:ledgerOnly", "client_confirmed": "acct:clientConfirmed",
+                   "document_held": "acct:documentHeld", "connected_system": "acct:connectedSystem"}
 RDF_ONLY = {"asserted_derived_type"}
 
 
@@ -115,9 +135,13 @@ def le_name(value: str) -> str:
     return value.replace("_", " ")
 
 
+def rdf_only(fact) -> bool:
+    return fact[0] in RDF_ONLY or (fact[0] == "evidence_level" and fact[2] not in EVIDENCE_LEVELS)
+
+
 def le_scenario(case: dict) -> str:
     lines = [LE_SENTENCES[f[0]].format(*[le_name(a) for a in f[1:]])
-             for f in case["facts"] if f[0] not in RDF_ONLY]
+             for f in case["facts"] if not rdf_only(f)]
     return "scenario %s is:\n%s" % (case["id"], "".join("    %s\n" % ln for ln in lines))
 
 
@@ -140,7 +164,7 @@ def mirror_cases(cases: list[dict]) -> str:
     out = []
     for c in cases:
         facts = ["%s(%s)" % (f[0], ",".join(pl_atom(a) for a in f[1:]))
-                 for f in c["facts"] if f[0] not in RDF_ONLY]
+                 for f in c["facts"] if not rdf_only(f)]
         out.append("case(%s, [%s])." % (pl_atom(c["id"]), ", ".join(facts)))
     return "\n".join(out) + "\n"
 
@@ -183,6 +207,32 @@ def turtle(case: dict) -> str:
             typ(a[0], "EvidenceItem"); typ(a[1], "Actor"); triples.append((a[0], "acct:generatedBy", node(a[1])))
         elif k == "unresolved_exception":
             typ(a[0], "Claim"); typ(a[1], "Exception"); triples.append((a[0], "acct:unresolvedExceptionItem", node(a[1])))
+        elif k == "accepted_exception":
+            typ(a[0], "Claim"); typ(a[1], "Exception"); triples.append((a[0], "acct:acceptedExceptionItem", node(a[1])))
+        elif k == "report_accepted_exception":
+            typ(a[0], "Report"); typ(a[1], "Exception"); triples.append((a[0], "acct:acceptedExceptionItem", node(a[1])))
+        elif k == "evidence_level":
+            typ(a[0], "Claim"); triples.append((a[0], "acct:evidenceLevel", EVIDENCE_LEVELS.get(a[1], "acct:" + a[1])))
+        elif k == "accepted":
+            typ(a[0], "Actor"); typ(a[1], "Exception"); triples.append((a[1], "acct:acceptedBy", node(a[0])))
+        elif k == "acceptance_reason":
+            typ(a[0], "Exception"); triples.append((a[0], "acct:acceptanceReason", node(a[1])))
+        elif k == "one_person_job":
+            typ(a[0], "Report"); triples.append((a[0], "acct:onePersonDeclaration", "true"))
+        elif k == "rests_on":
+            typ(a[0], "Report"); typ(a[1], "Report"); triples.append((a[0], "acct:restsOn", node(a[1])))
+        elif k == "assessed_result_linked":
+            typ(a[0], "Report"); typ(a[1], "Claim"); triples.append((a[1], "acct:citesAssessedResult", node(a[0])))
+        elif k == "at_link":
+            typ(a[0], "Report"); triples.append((a[0], "acct:atLink", '"%s"' % a[1]))
+        elif k == "individual_return_no_accounts":
+            typ(a[0], "Report"); triples.append((a[0], "acct:individualReturnNoAccounts", "true"))
+        elif k == "person":
+            typ(a[0], "Actor"); typ(a[0], "Person")
+        elif k == "agent":
+            typ(a[0], "Actor"); typ(a[0], "Agent")
+        elif k == "signed_off":
+            typ(a[0], "Actor"); typ(a[1], "Report"); triples.append((a[1], "acct:signedOffBy", node(a[0])))
         elif k == "asserted_derived_type":
             typ(a[0], a[1])
         else:
@@ -346,6 +396,9 @@ def expected_rules(case: dict) -> dict:
     failed = sorted({f[0] for f in e["failures"]} | {f[0] for f in e["report_failures"]})
     return {"check_accountable": sorted([r] for r in e["accountable"]),
             "check_trustworthy": sorted([r] for r in e["trustworthy"]),
+            "check_accepted_with_exceptions": sorted([r] for r in e.get("accepted_with_exceptions", [])),
+            "check_prepared_not_reviewed": sorted([r] for r in e.get("prepared_not_reviewed", [])),
+            "check_shown_as_lodged": sorted([r] for r in e.get("shown_as_lodged", [])),
             "check_failure_reasons": sorted(e["failures"]),
             "check_report_failure_reasons": sorted(e["report_failures"]),
             "check_failed_reports": [[r] for r in failed],
@@ -469,13 +522,19 @@ def main() -> int:
             row["layers"][name] = not diffs
             for q in diffs:
                 row["problems"].append("%s %s: got %s, expected %s" % (name, q, got[q], want[q]))
-            # check 4: accountable or failed, never both, never neither
+            # check 4: every report under assessment is in exactly one state
             under = sorted({f[1] for f in c["facts"] if f[0] == "under_assessment"})
             acc = {r[0] for r in got["check_accountable"]}
+            accx = {r[0] for r in got["check_accepted_with_exceptions"]}
+            pnr = {r[0] for r in got["check_prepared_not_reviewed"]}
             failed = {r[0] for r in got["check_failed_reports"]}
             for r in under:
-                if (r in acc) == (r in failed):
-                    row["problems"].append("%s: %s is %s" % (name, r, "both accountable and failed" if r in acc else "neither accountable nor failed"))
+                states = [n for n, st in (("accountable", acc), ("accepted-with-exceptions", accx),
+                                          ("prepared-not-reviewed", pnr), ("failed", failed)) if r in st]
+                if len(states) != 1:
+                    row["problems"].append("%s: %s is %s" % (name, r,
+                        "in states " + ", ".join(states) if states else
+                        "neither accountable, accepted-with-exceptions, prepared-not-reviewed nor failed"))
             # check 3: shared checks agree with the data gate
             rule_side = {(f[1], f[2]) for f in got["check_failure_reasons"] if f[2] in shared}
             data_side = {(f[0], f[1]) for f in data[c["id"]] if f[1] in shared}

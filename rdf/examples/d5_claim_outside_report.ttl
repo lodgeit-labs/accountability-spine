@@ -1,8 +1,0 @@
-# GENERATED from tests/cases.json (case d5_claim_outside_report) by tests/run_all_layers.py. Do not edit by hand.
-# D5. A material claim exists, but it is not in the report.
-@prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
-@prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-
-ex:claim_c1 a acct:Claim, acct:MaterialClaim .
-ex:report_r1 a acct:Report .

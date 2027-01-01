@@ -9,12 +9,12 @@
 acct:Ontology
     a owl:Ontology ;
     dcterms:title "Accountability Spine candidate RDF ontology" ;
-    dcterms:description "Candidate RDF vocabulary for the LodgeiT Accountability Spine v0.4. It names the facts the Logical English rules read and the results they derive. It is not LodgeiT canon." ;
+    dcterms:description "Candidate RDF vocabulary for the LodgeiT Accountability Spine v0.5. It names the facts the Logical English rules read and the results they derive. It is not LodgeiT canon." ;
     dcterms:created "2026-12-05"^^xsd:date ;
     dcterms:creator "Streamace for LodgeiT Labs" ;
-    dcterms:modified "2026-12-24"^^xsd:date ;
-    dcterms:contributor "Fable (v0.4 revision)" ;
-    owl:versionInfo "0.2-candidate" ;
+    dcterms:modified "2027-01-01"^^xsd:date ;
+    dcterms:contributor "Fable (v0.5 revision)" ;
+    owl:versionInfo "0.5-candidate" ;
     rdfs:comment "Status: candidate. The classes AccountableClaim, AccountableReport and TrustworthyReport, and the properties failsWithReason, rejectedWithReason and carriesNotice, are DERIVED by the rules. They are output vocabulary and must not appear in input data; the SHACL data gate rejects input that asserts them." .
 
 acct:Report a owl:Class ; rdfs:label "Report" ; rdfs:comment "A report under assessment." .
@@ -43,8 +43,14 @@ acct:selfReviewProhibited a acct:FailureReason ; rdfs:label "self-review prohibi
 acct:responsibleActorReviewProhibited a acct:FailureReason ; rdfs:label "responsible actor review prohibited" .
 acct:reviewerConflictOfInterest a acct:FailureReason ; rdfs:label "reviewer conflict of interest" .
 acct:unresolvedException a acct:FailureReason ; rdfs:label "unresolved exception" .
+acct:evidenceLevelNotStated a acct:FailureReason ; rdfs:label "evidence level not stated" .
 
 acct:missingMaterialClaim a acct:ReportFailureReason ; rdfs:label "missing material claim" .
+acct:onePersonDeclarationInconsistent a acct:ReportFailureReason ; rdfs:label "one-person declaration inconsistent" .
+acct:onePersonDeclarationWithoutAPerson a acct:ReportFailureReason ; rdfs:label "one-person declaration without a person" .
+acct:restsOnFailedLink a acct:ReportFailureReason ; rdfs:label "rests on a failed link" .
+acct:restsOnWeakerLink a acct:ReportFailureReason ; rdfs:label "rests on a weaker link" .
+acct:missingRequiredPriorLink a acct:ReportFailureReason ; rdfs:label "missing required prior link" .
 
 acct:unusableEvidenceItem a acct:Notice ; rdfs:label "unusable evidence item" .
 acct:ineligibleReviewer a acct:Notice ; rdfs:label "ineligible reviewer" .
@@ -68,4 +74,23 @@ acct:carriesNotice a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range ac
 acct:valid a owl:DatatypeProperty ; rdfs:domain acct:EvidenceItem ; rdfs:range xsd:boolean ; rdfs:label "valid" .
 acct:superseded a owl:DatatypeProperty ; rdfs:domain acct:EvidenceItem ; rdfs:range xsd:boolean ; rdfs:label "superseded" .
 acct:generatedAtTime a owl:DatatypeProperty ; rdfs:subPropertyOf prov:generatedAtTime ; rdfs:domain acct:EvidenceItem ; rdfs:range xsd:dateTime ; rdfs:label "generated at time" .
+acct:Person a owl:Class ; rdfs:subClassOf acct:Actor ; rdfs:label "Person" ; rdfs:comment "A natural person. An agent is not a person for the one-person declaration or sign-off." .
+acct:Agent a owl:Class ; rdfs:subClassOf acct:Actor ; rdfs:label "Agent" ; rdfs:comment "A system or AI actor." .
+acct:AcceptedWithExceptionsReport a owl:Class ; rdfs:subClassOf acct:Report ; rdfs:label "Accepted with exceptions" ; rdfs:comment "Derived class (output only). Stage-neutral core result; an Australian profile may show it as Lodged, with accepted exceptions at the lodgement link only." .
+acct:PreparedNotReviewedReport a owl:Class ; rdfs:subClassOf acct:Report ; rdfs:label "Prepared, not independently reviewed" ; rdfs:comment "Derived class (output only). A declared one-person job with no independent review." .
+acct:TrustworthyReport rdfs:comment "Derived class (output only): an accountable report with completed required assurance procedures, signed off by a person, no ledger-only claim, resting only on trustworthy links. Trust must be derived, not asserted." .
+acct:acceptedBy a owl:ObjectProperty ; rdfs:domain acct:Exception ; rdfs:range acct:Actor ; rdfs:label "accepted by" .
+acct:acceptanceReason a owl:ObjectProperty ; rdfs:domain acct:Exception ; rdfs:label "acceptance reason" .
+acct:acceptedExceptionItem a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:Exception ; rdfs:label "accepted exception item" .
+acct:restsOn a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:Report ; rdfs:label "rests on" ; rdfs:comment "The chain between links: this report cites the assessed result of the prior report." .
+acct:citesAssessedResult a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:Report ; rdfs:label "cites assessed result" .
+acct:atLink a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:string ; rdfs:label "at link" ; rdfs:comment "Australian profile link name." .
+acct:onePersonDeclaration a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:boolean ; rdfs:label "one-person declaration" .
+acct:individualReturnNoAccounts a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:boolean ; rdfs:label "individual return with no accounts" .
+acct:evidenceLevel a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:EvidenceLevel ; rdfs:label "evidence level" .
+acct:EvidenceLevel a owl:Class ; rdfs:label "Evidence level" .
+acct:ledgerOnly a acct:EvidenceLevel ; rdfs:label "ledger only" .
+acct:clientConfirmed a acct:EvidenceLevel ; rdfs:label "client confirmed" .
+acct:documentHeld a acct:EvidenceLevel ; rdfs:label "document held" .
+acct:connectedSystem a acct:EvidenceLevel ; rdfs:label "connected system" .
 acct:assuranceProceduresCompleted a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:boolean ; rdfs:label "assurance procedures completed" .

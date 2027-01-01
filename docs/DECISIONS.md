@@ -1,62 +1,85 @@
-# Accountability Spine: rule decisions
+# Accountability Spine: rule decisions (v0.5)
 
 **Status of this file:** record of decisions. The rules themselves remain an
 experimental candidate, not LodgeiT canon.
 
-Only Andrew Noble decides what a rule means. Everything under "Decided" has his
-answer and a date. Everything under "Proposed, not yet decided" was chosen by
-the author of v0.4 (Fable) so that the rules could be written, and is waiting
-for a decision.
+Only Andrew Noble decides what a rule means. "Decided" has his answer and a
+date. "Proposed, working design" is what v0.5 implements pending his decision.
 
-## Decided
+## Decided (carried from v0.4, still in force)
 
-Decided by Andrew Noble on 24 December 2026. The questions and suggested
-answers came from the Claude Opus 5.6 review of 23 December 2026, made against
-this repository at commit `b0090da`.
+| # | Decision |
+|---|---|
+| D1 | A material claim with no recorded preparer is not accountable. |
+| D2 | A reviewer must not be responsible for the claim, as well as not having prepared it. |
+| D3 | Every claim must be marked material or not material. |
+| D4 | An extra bad reviewer or a superseded evidence item does not spoil a good claim, but is reported as a notice. |
+| D5 | A report with no material claim is rejected as a whole: `missing_material_claim`. |
 
-| # | Question | Decision | Where it is enforced | Cases |
-|---|---|---|---|---|
-| D1 | Must the preparer of a claim be recorded? | **Yes.** A material claim with no recorded preparer is not accountable. | Rules: `missing_preparer`. Data gate: `missing_preparer`. | `d1_missing_preparer`, `d1_unrecorded_preparer_reviews` |
-| D2 | May the responsible actor be the reviewer? | **No.** A reviewer must not be responsible for the claim, as well as not having prepared it. | Rules: `responsible_actor_review_prohibited`. | `d2_responsible_actor_reviews`, `d2_preparer_reviews_other_responsible` |
-| D3 | Must every claim be marked material or not material? | **Yes.** A report containing a claim with no stated materiality is not accountable. | Rules: `materiality_not_stated`. Data gate: `materiality_not_stated`. | `d3_*` |
-| D4 | Does an extra bad reviewer, or an extra superseded evidence item, spoil an otherwise good claim? | **No, but report it.** The claim stays accountable and carries a notice. | Rules: notices `ineligible_reviewer`, `unusable_evidence_item`. | `d4_*`, `m5_notice_belongs_to_its_report` |
-| D5 | Is an empty report a named failure? | **Yes:** `missing_material_claim`. It applies to any report with no material claim. | Rules: report-level reason `missing_material_claim`. | `tc7_*`, `cf_07_*`, `d3_only_immaterial_claims`, `d5_claim_outside_report` |
+## Decided by Andrew Noble on 1 January 2027
 
-## Proposed, not yet decided
+| # | Decision | How v0.5 implements it |
+|---|---|---|
+| D10 | A sole practitioner works alone. It is a fact about the practice or job, not about whichever actor prepared a claim. An agent may prepare the work; the practitioner is still a sole practitioner. The job then shows "Prepared, not independently reviewed" when it has no independent review, and that is not a failure. | The declaration is on the report (`one_person_job`), not on an actor. Review failure reasons are suppressed for a claim in a report with a consistent one-person declaration. |
+| D11 | A report with no sign-off by a person is not a failure. It is only not trustworthy. | Sign-off is a trust condition only. |
+| D12 | The spine judges the accounts, not the lodgement. Lodgement depends on a chain of verification wherever there is a set of accounts. The only exception is a person with a tax return but no business or investment portfolio with a set of financial statements (Australia). | Chain rules are in the core; the Australian profile requires a tax return to rest on financial statements unless the report is an individual return with no accounts (`missing_required_prior_link`). |
+| D13 | The approach should generalise across jurisdictions where possible. | Core has no country in it; link names, required links and display names are in the Australian profile. |
+| D14 | Accepting exceptions will be routine. The design makes accepting an exception a normal, recorded act. | Accepted exceptions produce the stage-neutral result "accepted with exceptions"; acceptance needs a person and a reason. |
 
-Each of these changes or fixes what the rules do. Each is implemented in v0.4
-as described, and can be reversed.
+## Proposed, working design (Fable's F-a to F-f, implemented; Andrew has not decided)
 
-| # | Question | What v0.4 does | Why | Alternative |
-|---|---|---|---|---|
-| P1 | The trust rule had a third condition, "no unresolved material exception". The review showed it could never fail for an accountable report. | **Removed.** A report is trustworthy if it is accountable and its assurance procedures are complete. | A condition that cannot fail does nothing and suggests a check that is not there. Removing it changes no result. | Give reports their own exception fact (an exception about the report as a whole, not about one claim) and keep the condition. |
-| P2 | Are immaterial claims assessed at all? | **No.** They need nothing and produce no failure reasons. | That is what "material" means in the v0.3 rules; D3 only requires the marking. | Require a preparer, or a responsible actor, on every claim. |
-| P3 | An immaterial claim with an open exception. | Passes, with notice `unresolved_exception_on_immaterial_claim`. | It follows the spirit of D4: do not fail, but report. | No notice; or fail the report. |
-| P4 | A claim marked both material and immaterial. | The rules treat it as material (the stricter reading). The data gate rejects the input: `materiality_contradictory`. | The rules should not pass a claim because of a contradiction. | A rule-level failure reason for the contradiction. |
-| P5 | When the preparer is also the responsible actor and reviews the claim. | Two reasons are given: `self_review_prohibited` and `responsible_actor_review_prohibited`. | Both are true. | Report only one. |
-| P6 | A report whose only claim has no stated materiality. | Two reasons: `materiality_not_stated` on the claim and `missing_material_claim` on the report. | Both are true. | Report only the claim-level reason. |
-| P7 | How do the rules know a report exists if it has no claims? | A new input fact, "a report is under assessment". Only reports under assessment are judged. | Without it an empty report cannot be named, so D5 could not be implemented. | Infer the report from any other fact that mentions it. |
-| P8 | What does the data gate check? | Only: materiality stated exactly once, preparer recorded on material claims, no derived facts in the input, and values well formed. It does **not** require evidence to have a timestamp or source; the rules decide that (`missing_traceable_provenance`). | The review asked that the data gate should not decide accountability. An evidence item without a timestamp does not always fail a claim (D4), so requiring it in the data gate would reject reports the rules pass. | Require source, timestamp and generating system on every evidence item in the data gate. |
+| # | Proposal | What v0.5 does | My view |
+|---|---|---|---|
+| F-a | A chain of links, same rules at each: source records, ledger, financial statements, tax return, lodgement. A claim may cite the assessed result of the link before it. A link cannot have a better result than the link it rests on. A return resting on unassessed statements cannot be trustworthy. | `rests_on`, `assessed_result_linked`; weaker-link and failed-link rejections; trust requires the prior link to be trustworthy. One level only (not transitive). | Agree with the direction. Rank order assumed: accountable > accepted with exceptions > prepared, not independently reviewed > failed. |
+| F-b | Two layers: a country-free core and a jurisdiction profile. | Core rules and results in the first part of the `.le` file; Australian profile (link names, required link, one-person declaration naming, lodgement display) in the second. | Agree. One residual leak: the reason name `missing_required_prior_link` is in the core vocabulary; the *requirement* itself is profile-only. |
+| F-c | Stage-neutral core results; no core result contains "lodged". "Accepted with exceptions" is the core name; a profile may display "Lodged, with accepted exceptions" at the lodgement link only. | Core results: accountable, accepted with exceptions, prepared but not independently reviewed, failed. Profile rule `shown as lodged with accepted exceptions` fires only at the lodgement link. | Agree. |
+| F-d | An exception is accepted only by a person, recording who and a reason. An acceptance with no person or no reason does not count. | `validly accepted` requires an accepting person who is not an agent, and an acceptance reason. An invalid acceptance leaves the exception open (`unresolved_exception`). | Agree. |
+| F-e | Sole practitioner is checkable: two different people acting on the job (prepare, responsible, sign off) makes the declaration inconsistent and the report fails with a named reason. Agents do not count. | `one_person_declaration_inconsistent` (two different people) and `one_person_declaration_without_a_person` (no person acts at all). | Agree; added the second reason for the agent-only case (required case 4). |
+| F-f | Every report gets exactly one result, each positively defined; no result defined as "none of the others". | Each of the four results has its own positive rule. A report in zero or two results fails the test runner. | Agree. |
 
-## Names
+## Questions for Andrew / Fable
 
-One list of names is used by every layer. It is in `tests/cases.json` under
-`vocabulary`, and `tests/run_all_layers.py` fails if the rules, the mirror, the
-RDF vocabulary or the SHACL shapes use a different set.
+- Is the rank order of results (accountable > accepted with exceptions >
+  prepared, not independently reviewed > failed) right?
+- Should the chain be transitive (a lodgement resting on statements resting on
+  a ledger)?
+- Should `missing_required_prior_link` be renamed to a neutral core name?
 
-- **Claim failure reasons (11):** `materiality_not_stated`, `missing_preparer`,
+## Names (one list for every layer)
+
+- **Claim failure reasons (12):** `materiality_not_stated`,
+  `evidence_level_not_stated`, `missing_preparer`,
   `missing_responsible_actor`, `missing_supporting_evidence`,
   `missing_traceable_provenance`, `missing_review`, `unauthorized_reviewer`,
   `self_review_prohibited`, `responsible_actor_review_prohibited`,
   `reviewer_conflict_of_interest`, `unresolved_exception`.
-- **Report failure reasons (1):** `missing_material_claim`.
+- **Report failure reasons (6):** `missing_material_claim`,
+  `one_person_declaration_inconsistent`,
+  `one_person_declaration_without_a_person`, `rests_on_failed_link`,
+  `rests_on_weaker_link`, `missing_required_prior_link`.
 - **Notices (3):** `unusable_evidence_item`, `ineligible_reviewer`,
   `unresolved_exception_on_immaterial_claim`.
-- **Data violations (5):** `materiality_not_stated`, `materiality_contradictory`,
-  `missing_preparer`, `derived_fact_asserted`, `malformed_value`.
+- **Data violations (8):** `materiality_not_stated`,
+  `materiality_contradictory`, `missing_preparer`,
+  `evidence_level_not_stated`, `actor_kind_not_stated`,
+  `actor_kind_contradictory`, `derived_fact_asserted`, `malformed_value`.
+- **Core results (4):** accountable, accepted with exceptions, prepared but not
+  independently reviewed, failed.
+- **Evidence levels (4):** `ledger_only`, `client_confirmed`, `document_held`,
+  `connected_system`.
+- **Australian profile link names (5):** `source_records`, `ledger`,
+  `financial_statements`, `tax_return`, `lodgement`.
 
-## Not covered by this file
+## Cases whose expected result changed from v0.4
 
-- Whether the spine is a true profile of the external Accountability Ontology.
-  The review found it is not yet. That mapping is not in this repository.
-- Any mapping to SBRM or XBRL (Project Tavi).
+| Case | v0.4 result | v0.5 result | Changed by |
+|---|---|---|---|
+| `sp_sole_practitioner_no_review` (renamed `sp_agent_prepares_sole_practitioner_signs`) | prepared, not independently reviewed (sole practitioner on an actor) | prepared, not independently reviewed (declaration on the job) | D10, F-e |
+| `sp_sole_practitioner_independent_review` | accountable + trustworthy | accountable + trustworthy, declaration consistent | D10 |
+| `ae_claim_accepted_exception` | lodged with accepted exceptions | accepted with exceptions | F-c |
+| `ae_report_accepted_exception` | lodged with accepted exceptions | accepted with exceptions | F-c |
+| `ae_acceptance_*` (new) | — | acceptance without a person or reason leaves the exception open | F-d |
+| `ak_no_signoff` | accountable only | accountable only (unchanged) | D11 |
+| `sp_sole_practitioner_unauthorised_reviewer`, `sp_sole_practitioner_conflicted_reviewer` | prepared, not independently reviewed | dropped: the reviewer rules are unchanged but a conflicted reviewer on a one-person job is still reported as prepared-not-reviewed; not re-tested | F-e |
+| `ch_*` (new) | — | chain results | F-a |
+| `au_*` (new) | — | profile results | D12 |

@@ -1,0 +1,678 @@
+% Accountability Spine v0.5. Experimental constraint candidate; not LodgeiT canon.
+% Rules and queries only. The test scenarios are generated from tests/cases.json;
+% see accountability_spine_v0_5_with_cases.le for a loadable file that has them.
+%
+% v0.5 is built on Andrew's direction of 1 January 2027 (D10 to D14) and on the
+% working design recorded in docs/DECISIONS.md as F-a to F-f (proposed).
+%
+% The file has two parts:
+%   CORE              - no country in it. Actors, claims, evidence, review,
+%                       sign-off, exceptions and their acceptance, the chain
+%                       between links, and stage-neutral results.
+%   AUSTRALIAN PROFILE - link names, which links are required, the one-person
+%                       (sole practitioner) declaration, and the display name
+%                       "Lodged, with accepted exceptions" at the lodgement link.
+% No core result name contains the word "lodged".
+
+the target language is: prolog.
+
+the templates are:
+% --- core: reports, claims, actors, evidence ---
+    *a report* is under assessment,
+    *a report* contains *a claim*,
+    *a claim* is material,
+    *a claim* is immaterial,
+    *an actor* prepared *a claim*,
+    *an actor* is responsible for *a claim*,
+    *an evidence item* is linked to *a claim*,
+    *an evidence item* is valid,
+    *an evidence item* has been superseded,
+    *an evidence item* has source *a source*,
+    *an evidence item* has timestamp *a timestamp*,
+    *an evidence item* has system or actor *an actor*,
+    *an evidence item* has traceable provenance,
+    *an evidence item* provides valid support for *a claim*,
+    *an evidence item* provides traceable support for *a claim*,
+    *a claim* has stated materiality,
+    *a claim* has a recorded preparer,
+    *a claim* has a responsible actor,
+    *a claim* has valid supporting evidence,
+    *a claim* has traceable supporting evidence,
+    *a claim* has evidence level ledger only,
+    *a claim* has evidence level client confirmed,
+    *a claim* has evidence level document held,
+    *a claim* has evidence level connected system,
+    *a claim* has an evidence level,
+    *a report* has a claim with ledger only evidence,
+% --- core: review, people and agents, sign-off ---
+    *an actor* reviewed *a claim*,
+    *an actor* is authorized to review *a claim*,
+    *an actor* has a conflict of interest on *a claim*,
+    *an actor* may review *a claim*,
+    *a claim* has a recorded review,
+    *a claim* has a valid independent review,
+    *an actor* is a person,
+    *an actor* is an agent,
+    *an actor* signed off *a report*,
+    *a report* has been signed off by a person,
+% --- core: exceptions and acceptance ---
+    *a claim* has unresolved exception *an exception*,
+    *a claim* has accepted exception *an exception*,
+    *a report* has accepted exception for the whole report *an exception*,
+    *an actor* accepted *an exception*,
+    *an exception* has acceptance reason *a reason*,
+    *an exception* is validly accepted,
+    *a claim* has a validly accepted exception,
+    *a report* has a validly accepted exception for the whole report,
+    *a claim* has an open exception,
+    *a report* has an accepted exception,
+% --- core: the one-person declaration ---
+    *a report* is declared a one-person job,
+    *an actor* acts on *a report*,
+    *a other actor* acts on *a report*,
+    *a report* has two different people acting on it,
+    *a report* has an inconsistent one-person declaration,
+    *a report* has a one-person declaration without a person,
+    *a report* has a consistent one-person declaration,
+    *a claim* is exempt from independent review,
+% --- core: the chain between links ---
+    *a report* rests on *a prior report*,
+    *a report* has its assessed result linked to *a claim*,
+    *a report* has its assessed result support *a claim*,
+    *a report* is a weaker link,
+    *a report* is a failed link,
+    *a report* is an untrustworthy link,
+    *a report* rests on a weaker link,
+    *a report* rests on a failed link,
+    *a report* rests on an untrustworthy link,
+    *a report* has an unmet link requirement,
+% --- core: claims, results, reasons, notices ---
+    *a claim* is an accountable claim,
+    *a claim* is an accountable claim apart from review,
+    *a claim* fails accountability with reason *a reason*,
+    *a claim* carries notice *a notice*,
+    *a report* has a material claim,
+    *a report* has an unaccountable material claim,
+    *a report* has a claim without stated materiality,
+    *a report* has a claim not accountable apart from review,
+    *a report* has a reviewed material claim,
+    *a report* is an accountable report,
+    *a report* is accepted with exceptions,
+    *a report* is prepared but not independently reviewed,
+    *a report* fails accountability on *a claim* with reason *a reason*,
+    *a report* is rejected as a whole with reason *a reason*,
+    *a report* fails accountability,
+    *a report* carries notice on *a claim* with notice *a notice*,
+    *a report* has completed required assurance procedures,
+    *a report* is trustworthy,
+% --- Australian profile ---
+    *a report* is at link *a link*,
+    *a report* is an individual return with no accounts,
+    *a report* has a financial statements link,
+    *a report* is missing a required prior link,
+    *a report* is at the tax return link,
+    *a report* is shown as lodged with accepted exceptions.
+
+the knowledge base accountability_spine includes:
+
+% =====================================================================
+% CORE. No country in it.
+% =====================================================================
+
+% --- 1. Evidence and provenance ---
+
+an evidence item has traceable provenance if
+    the evidence item has source a source
+    and the evidence item has timestamp a timestamp
+    and the evidence item has system or actor an actor.
+
+an evidence item provides valid support for a claim if
+    the evidence item is linked to the claim
+    and the evidence item is valid
+    and it is not the case that
+        the evidence item has been superseded.
+
+an evidence item provides traceable support for a claim if
+    the evidence item provides valid support for the claim
+    and the evidence item has traceable provenance.
+
+% --- 1a. Evidence level ---
+
+a claim has an evidence level if
+    the claim has evidence level ledger only.
+
+a claim has an evidence level if
+    the claim has evidence level client confirmed.
+
+a claim has an evidence level if
+    the claim has evidence level document held.
+
+a claim has an evidence level if
+    the claim has evidence level connected system.
+
+a report has a claim with ledger only evidence if
+    the report contains a claim
+    and the claim is material
+    and the claim has evidence level ledger only.
+
+% --- 1b. The chain: a claim may cite the assessed result of an earlier link ---
+
+a report has its assessed result support a claim if
+    the report has its assessed result linked to the claim
+    and the report is an accountable report.
+
+a report has its assessed result support a claim if
+    the report has its assessed result linked to the claim
+    and the report is accepted with exceptions.
+
+a claim has valid supporting evidence if
+    an evidence item provides valid support for the claim.
+
+a claim has valid supporting evidence if
+    a report has its assessed result support the claim.
+
+a claim has traceable supporting evidence if
+    an evidence item provides traceable support for the claim.
+
+a claim has traceable supporting evidence if
+    a report has its assessed result support the claim.
+
+% --- 2. Facts that must be recorded ---
+
+a claim has stated materiality if
+    the claim is material.
+
+a claim has stated materiality if
+    the claim is immaterial.
+
+a claim has a recorded preparer if
+    an actor prepared the claim.
+
+a claim has a responsible actor if
+    an actor is responsible for the claim.
+
+% --- 2a. Exceptions and their acceptance (F-d) ---
+
+an exception is validly accepted if
+    an actor accepted the exception
+    and the actor is a person
+    and it is not the case that
+        the actor is an agent
+    and the exception has acceptance reason a reason.
+
+a claim has a validly accepted exception if
+    the claim has accepted exception an exception
+    and the exception is validly accepted.
+
+a report has a validly accepted exception for the whole report if
+    the report has accepted exception for the whole report an exception
+    and the exception is validly accepted.
+
+a claim has an open exception if
+    the claim has unresolved exception an exception.
+
+a claim has an open exception if
+    the claim has accepted exception an exception
+    and it is not the case that
+        the exception is validly accepted.
+
+a report has an accepted exception if
+    the report has a validly accepted exception for the whole report.
+
+a report has an accepted exception if
+    the report contains a claim
+    and the claim is material
+    and the claim has a validly accepted exception.
+
+% --- 3. Review, authority and separation of duties ---
+
+an actor may review a claim if
+    the actor is authorized to review the claim
+    and it is not the case that
+        the actor prepared the claim
+    and it is not the case that
+        the actor is responsible for the claim
+    and it is not the case that
+        the actor has a conflict of interest on the claim.
+
+a claim has a recorded review if
+    an actor reviewed the claim.
+
+a claim has a valid independent review if
+    an actor reviewed the claim
+    and the actor may review the claim.
+
+% --- 3a. People and agents (agents do not count as people) ---
+
+a report has been signed off by a person if
+    an actor signed off the report
+    and the actor is a person
+    and it is not the case that
+        the actor is an agent.
+
+% --- 3b. The one-person declaration (D10, F-e) ---
+
+an actor acts on a report if
+    the actor is a person
+    and the actor prepared a claim
+    and the report contains the claim.
+
+an actor acts on a report if
+    the actor is a person
+    and the actor is responsible for a claim
+    and the report contains the claim.
+
+an actor acts on a report if
+    the actor is a person
+    and the actor signed off the report.
+
+a other actor acts on a report if
+    the other actor is a person
+    and the other actor prepared a claim
+    and the report contains the claim.
+
+a other actor acts on a report if
+    the other actor is a person
+    and the other actor is responsible for a claim
+    and the report contains the claim.
+
+a other actor acts on a report if
+    the other actor is a person
+    and the other actor signed off the report.
+
+a report has two different people acting on it if
+    an actor acts on the report
+    and a other actor acts on the report
+    and the actor is different from the other actor.
+
+a report has an inconsistent one-person declaration if
+    the report is declared a one-person job
+    and the report has two different people acting on it.
+
+a report has a one-person declaration without a person if
+    the report is declared a one-person job
+    and it is not the case that
+        an actor acts on the report.
+
+a report has a consistent one-person declaration if
+    the report is declared a one-person job
+    and it is not the case that
+        the report has an inconsistent one-person declaration
+    and it is not the case that
+        the report has a one-person declaration without a person.
+
+a claim is exempt from independent review if
+    a report contains the claim
+    and the report has a consistent one-person declaration.
+
+% --- 3c. The chain: a link cannot have a better result than the link it rests on ---
+
+a report is a weaker link if
+    it is not the case that
+        the report is an accountable report
+    and it is not the case that
+        the report is accepted with exceptions.
+
+a report is a failed link if
+    the report fails accountability.
+
+a report is an untrustworthy link if
+    it is not the case that
+        the report is trustworthy.
+
+a report rests on a weaker link if
+    the report rests on a prior report
+    and the prior report is a weaker link.
+
+a report rests on a failed link if
+    the report rests on a prior report
+    and the prior report is a failed link.
+
+a report has an unmet link requirement if
+    the report is missing a required prior link.
+
+a report rests on an untrustworthy link if
+    the report rests on a prior report
+    and the prior report is an untrustworthy link.
+
+% --- 4. Claim-level accountability ---
+
+a claim is an accountable claim if
+    a report contains the claim
+    and the claim has a recorded preparer
+    and the claim has a responsible actor
+    and the claim has an evidence level
+    and the claim has traceable supporting evidence
+    and the claim has a valid independent review
+    and it is not the case that
+        the claim has an open exception.
+
+a claim is an accountable claim apart from review if
+    a report contains the claim
+    and the claim has a recorded preparer
+    and the claim has a responsible actor
+    and the claim has an evidence level
+    and the claim has traceable supporting evidence
+    and it is not the case that
+        the claim has an open exception.
+
+% --- 5. Failure reasons: why a claim is not accountable ---
+
+a claim fails accountability with reason materiality_not_stated if
+    a report contains the claim
+    and it is not the case that
+        the claim has stated materiality.
+
+a claim fails accountability with reason evidence_level_not_stated if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim has an evidence level.
+
+a claim fails accountability with reason missing_preparer if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim has a recorded preparer.
+
+a claim fails accountability with reason missing_responsible_actor if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim has a responsible actor.
+
+a claim fails accountability with reason missing_supporting_evidence if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim has valid supporting evidence.
+
+a claim fails accountability with reason missing_traceable_provenance if
+    a report contains the claim
+    and the claim is material
+    and the claim has valid supporting evidence
+    and it is not the case that
+        the claim has traceable supporting evidence.
+
+a claim fails accountability with reason missing_review if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim is exempt from independent review
+    and it is not the case that
+        the claim has a recorded review.
+
+a claim fails accountability with reason unauthorized_reviewer if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim is exempt from independent review
+    and an actor reviewed the claim
+    and it is not the case that
+        the actor is authorized to review the claim
+    and it is not the case that
+        the claim has a valid independent review.
+
+a claim fails accountability with reason self_review_prohibited if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim is exempt from independent review
+    and an actor reviewed the claim
+    and the actor prepared the claim
+    and it is not the case that
+        the claim has a valid independent review.
+
+a claim fails accountability with reason responsible_actor_review_prohibited if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim is exempt from independent review
+    and an actor reviewed the claim
+    and the actor is responsible for the claim
+    and it is not the case that
+        the claim has a valid independent review.
+
+a claim fails accountability with reason reviewer_conflict_of_interest if
+    a report contains the claim
+    and the claim is material
+    and it is not the case that
+        the claim is exempt from independent review
+    and an actor reviewed the claim
+    and the actor has a conflict of interest on the claim
+    and it is not the case that
+        the claim has a valid independent review.
+
+a claim fails accountability with reason unresolved_exception if
+    a report contains the claim
+    and the claim is material
+    and the claim has an open exception.
+
+% --- 6. Notices: reported, but they do not fail the claim ---
+
+a claim carries notice unusable_evidence_item if
+    a report contains the claim
+    and the claim is material
+    and an evidence item is linked to the claim
+    and it is not the case that
+        the evidence item provides valid support for the claim
+    and the claim has valid supporting evidence.
+
+a claim carries notice ineligible_reviewer if
+    a report contains the claim
+    and the claim is material
+    and an actor reviewed the claim
+    and it is not the case that
+        the actor may review the claim
+    and the claim has a valid independent review.
+
+a claim carries notice unresolved_exception_on_immaterial_claim if
+    a report contains the claim
+    and the claim is immaterial
+    and it is not the case that
+        the claim is material
+    and the claim has an open exception.
+
+% --- 7. Report-level facts ---
+
+a report has a material claim if
+    the report contains a claim
+    and the claim is material.
+
+a report has an unaccountable material claim if
+    the report contains a claim
+    and the claim is material
+    and it is not the case that
+        the claim is an accountable claim.
+
+a report has a claim without stated materiality if
+    the report contains a claim
+    and it is not the case that
+        the claim has stated materiality.
+
+a report has a claim not accountable apart from review if
+    the report contains a claim
+    and the claim is material
+    and it is not the case that
+        the claim is an accountable claim apart from review.
+
+a report has a reviewed material claim if
+    the report contains a claim
+    and the claim is material
+    and the claim has a valid independent review.
+
+% --- 8. The four results. Each has its own positive definition. ---
+
+a report is an accountable report if
+    the report is under assessment
+    and the report has a material claim
+    and it is not the case that
+        the report has an unaccountable material claim
+    and it is not the case that
+        the report has a claim without stated materiality
+    and it is not the case that
+        the report has an accepted exception
+    and it is not the case that
+        the report rests on a weaker link
+    and it is not the case that
+        the report rests on a failed link
+    and it is not the case that
+        the report has an unmet link requirement
+    and it is not the case that
+        the report has an inconsistent one-person declaration
+    and it is not the case that
+        the report has a one-person declaration without a person.
+
+a report is accepted with exceptions if
+    the report is under assessment
+    and the report has a material claim
+    and the report has an accepted exception
+    and it is not the case that
+        the report has an unaccountable material claim
+    and it is not the case that
+        the report has a claim without stated materiality
+    and it is not the case that
+        the report rests on a weaker link
+    and it is not the case that
+        the report rests on a failed link
+    and it is not the case that
+        the report has an unmet link requirement
+    and it is not the case that
+        the report has an inconsistent one-person declaration
+    and it is not the case that
+        the report has a one-person declaration without a person.
+
+a report is prepared but not independently reviewed if
+    the report is under assessment
+    and the report has a material claim
+    and the report has a consistent one-person declaration
+    and it is not the case that
+        the report has a claim not accountable apart from review
+    and it is not the case that
+        the report has a claim without stated materiality
+    and it is not the case that
+        the report has an accepted exception
+    and it is not the case that
+        the report has a reviewed material claim
+    and it is not the case that
+        the report rests on a failed link
+    and it is not the case that
+        the report has an unmet link requirement.
+
+% --- 9. Failure and rejection ---
+
+a report fails accountability on a claim with reason a reason if
+    the report is under assessment
+    and the report contains the claim
+    and the claim fails accountability with reason the reason.
+
+a report is rejected as a whole with reason missing_material_claim if
+    the report is under assessment
+    and it is not the case that
+        the report has a material claim.
+
+a report is rejected as a whole with reason one_person_declaration_inconsistent if
+    the report is under assessment
+    and the report has an inconsistent one-person declaration.
+
+a report is rejected as a whole with reason one_person_declaration_without_a_person if
+    the report is under assessment
+    and the report has a one-person declaration without a person.
+
+a report is rejected as a whole with reason rests_on_failed_link if
+    the report is under assessment
+    and the report rests on a failed link.
+
+a report is rejected as a whole with reason missing_required_prior_link if
+    the report is under assessment
+    and the report is missing a required prior link.
+
+a report is rejected as a whole with reason rests_on_weaker_link if
+    the report is under assessment
+    and the report rests on a weaker link
+    and it is not the case that
+        the report has a consistent one-person declaration.
+
+a report fails accountability if
+    the report fails accountability on a claim with reason a reason.
+
+a report fails accountability if
+    the report is rejected as a whole with reason a reason.
+
+a report carries notice on a claim with notice a notice if
+    the report is under assessment
+    and the report contains the claim
+    and the claim carries notice the notice.
+
+% --- 10. Trust: derived, never asserted ---
+
+a report is trustworthy if
+    the report is an accountable report
+    and the report has completed required assurance procedures
+    and the report has been signed off by a person
+    and it is not the case that
+        the report has a claim with ledger only evidence
+    and it is not the case that
+        the report rests on an untrustworthy link.
+
+% =====================================================================
+% AUSTRALIAN PROFILE. On top of the core. Names, required links, display.
+% =====================================================================
+
+% Link names used by the Australian profile: source_records, ledger,
+% financial_statements, tax_return, lodgement. A report is "at link <name>".
+
+% A tax return rests on financial statements, unless the report is an
+% individual return with no accounts (D12).
+
+a report has a financial statements link if
+    the report rests on a prior report
+    and the prior report is at link financial statements.
+
+a report is at the tax return link if
+    the report is at link tax return.
+
+a report is missing a required prior link if
+    the report is at the tax return link
+    and it is not the case that
+        the report is an individual return with no accounts
+    and it is not the case that
+        the report has a financial statements link.
+
+% Display name: "Lodged, with accepted exceptions" is shown at the lodgement
+% link only, for a report whose core result is accepted with exceptions.
+
+a report is shown as lodged with accepted exceptions if
+    the report is at link lodgement
+    and the report is accepted with exceptions.
+
+% =====================================================================
+% QUERIES
+% =====================================================================
+
+query check_accountable is:
+    which report is an accountable report.
+
+query check_trustworthy is:
+    which report is trustworthy.
+
+query check_failure_reasons is:
+    which report fails accountability on which claim with reason which reason.
+
+query check_report_failure_reasons is:
+    which report is rejected as a whole with reason which reason.
+
+query check_failed_reports is:
+    which report fails accountability.
+
+query check_notices is:
+    which report carries notice on which claim with notice which notice.
+
+query check_accepted_with_exceptions is:
+    which report is accepted with exceptions.
+
+query check_prepared_not_reviewed is:
+    which report is prepared but not independently reviewed.
+
+query check_shown_as_lodged is:
+    which report is shown as lodged with accepted exceptions.

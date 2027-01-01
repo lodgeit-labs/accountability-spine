@@ -2,14 +2,10 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Accountability Spine v0.4: SHACL data gate. Candidate; not LodgeiT canon.
+# Accountability Spine v0.5: SHACL data gate. Candidate; not LodgeiT canon.
 #
 # Job of this layer: check that the input data is complete and well formed
-# BEFORE the rules run. It does not decide accountability. Whether a claim or
-# a report is accountable is decided only by the Logical English rules.
-#
-# The two checks that the rules also make (materiality stated, preparer
-# recorded) apply to claims that are in a report, exactly as the rules do.
+# BEFORE the rules run. It does not decide accountability.
 #
 # Every shape carries acct:violationCode. The codes are listed in
 # tests/cases.json under vocabulary.data_violations.
@@ -60,6 +56,52 @@ acct:MaterialClaimPreparerShape
         """
     ] .
 
+# --- Evidence level on a material claim (decision D7, carried into v0.5) ---
+
+acct:ClaimEvidenceLevelStatedShape
+    a sh:NodeShape ;
+    acct:violationCode "evidence_level_not_stated" ;
+    sh:targetObjectsOf acct:containsClaim ;
+    sh:sparql [
+        sh:message "evidence_level_not_stated: this material claim has no evidence level." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this a acct:MaterialClaim .
+                FILTER NOT EXISTS { $this acct:evidenceLevel ?level . }
+            }
+        """
+    ] .
+
+# --- Every actor is marked as a person or an agent (decision D9) ---
+
+acct:ActorKindStatedShape
+    a sh:NodeShape ;
+    acct:violationCode "actor_kind_not_stated" ;
+    sh:targetClass acct:Actor ;
+    sh:sparql [
+        sh:message "actor_kind_not_stated: the actor is not marked as a person or an agent." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                FILTER NOT EXISTS { $this a acct:Person . }
+                FILTER NOT EXISTS { $this a acct:Agent . }
+            }
+        """
+    ] .
+
+acct:ActorKindConsistentShape
+    a sh:NodeShape ;
+    acct:violationCode "actor_kind_contradictory" ;
+    sh:targetClass acct:Actor ;
+    sh:sparql [
+        sh:message "actor_kind_contradictory: the actor is marked as both a person and an agent." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE { $this a acct:Person , acct:Agent . }
+        """
+    ] .
+
 # --- Derived facts must not be asserted in the input ---
 
 acct:NoDerivedTypeOnReportShape
@@ -67,11 +109,13 @@ acct:NoDerivedTypeOnReportShape
     acct:violationCode "derived_fact_asserted" ;
     sh:targetClass acct:Report ;
     sh:sparql [
-        sh:message "derived_fact_asserted: the input calls the report accountable or trustworthy. These are derived by the rules and must not be asserted." ;
+        sh:message "derived_fact_asserted: the input asserts a derived result on the report." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
             SELECT DISTINCT $this WHERE {
                 { $this a acct:AccountableReport . } UNION { $this a acct:TrustworthyReport . }
+                UNION { $this a acct:AcceptedWithExceptionsReport . }
+                UNION { $this a acct:PreparedNotReviewedReport . }
                 UNION { $this acct:rejectedWithReason ?x . }
             }
         """
@@ -82,7 +126,7 @@ acct:NoDerivedTypeOnClaimShape
     acct:violationCode "derived_fact_asserted" ;
     sh:targetClass acct:Claim ;
     sh:sparql [
-        sh:message "derived_fact_asserted: the input calls the claim accountable, or gives it a failure reason or notice. These are derived by the rules and must not be asserted." ;
+        sh:message "derived_fact_asserted: the input asserts a derived result on the claim." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
             SELECT DISTINCT $this WHERE {
@@ -99,7 +143,10 @@ acct:ReportWellFormedShape
     acct:violationCode "malformed_value" ;
     sh:targetClass acct:Report ;
     sh:property [ sh:path acct:containsClaim ; sh:class acct:Claim ; sh:message "malformed_value: containsClaim must point to a Claim." ] ;
-    sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: assuranceProceduresCompleted must be a single boolean." ] .
+    sh:property [ sh:path acct:restsOn ; sh:class acct:Report ; sh:message "malformed_value: restsOn must point to a Report." ] ;
+    sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: assuranceProceduresCompleted must be a single boolean." ] ;
+    sh:property [ sh:path acct:onePersonDeclaration ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: onePersonDeclaration must be a single boolean." ] ;
+    sh:property [ sh:path acct:atLink ; sh:in ( "source_records" "ledger" "financial_statements" "tax_return" "lodgement" ) ; sh:message "malformed_value: atLink must be one of the five profile link names." ] .
 
 acct:ClaimWellFormedShape
     a sh:NodeShape ;
@@ -111,7 +158,9 @@ acct:ClaimWellFormedShape
     sh:property [ sh:path acct:authorizedReviewer ; sh:class acct:Actor ; sh:message "malformed_value: authorizedReviewer must point to an Actor." ] ;
     sh:property [ sh:path acct:reviewerConflict ; sh:class acct:Actor ; sh:message "malformed_value: reviewerConflict must point to an Actor." ] ;
     sh:property [ sh:path acct:evidence ; sh:class acct:EvidenceItem ; sh:message "malformed_value: evidence must point to an EvidenceItem." ] ;
-    sh:property [ sh:path acct:unresolvedExceptionItem ; sh:class acct:Exception ; sh:message "malformed_value: unresolvedExceptionItem must point to an Exception." ] .
+    sh:property [ sh:path acct:unresolvedExceptionItem ; sh:class acct:Exception ; sh:message "malformed_value: unresolvedExceptionItem must point to an Exception." ] ;
+    sh:property [ sh:path acct:evidenceLevel ; sh:in ( acct:ledgerOnly acct:clientConfirmed acct:documentHeld acct:connectedSystem ) ; sh:maxCount 1 ; sh:message "malformed_value: evidenceLevel must be one of the four levels." ] ;
+    sh:property [ sh:path acct:citesAssessedResult ; sh:class acct:Report ; sh:message "malformed_value: citesAssessedResult must point to a Report." ] .
 
 acct:EvidenceItemWellFormedShape
     a sh:NodeShape ;
