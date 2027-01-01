@@ -2,7 +2,7 @@
 """
 Check that the test cases notice every rule condition.
 
-For each "and ..." condition in le/accountability_spine_v0_5.le, this removes
+For each "and ..." condition in le/accountability_spine_v0_6.le, this removes
 that one condition, runs every case through Logical English 2, and expects at
 least one case to disagree. A condition whose removal goes unnoticed is one the
 cases do not test.
@@ -21,6 +21,8 @@ Exit codes: 0 = every removal was noticed, 1 = some were not, 2 = tooling proble
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
+import os
 import shutil
 import subprocess
 import sys
@@ -28,7 +30,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RULES = Path("le") / "accountability_spine_v0_5.le"
+RULES = Path("le") / "accountability_spine_v0_6.le"
 
 
 def conditions(lines: list[str]) -> list[tuple[int, int]]:
@@ -46,26 +48,35 @@ def conditions(lines: list[str]) -> list[tuple[int, int]]:
     return units
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--le2", required=True, help="folder holding a LogicalEnglish2 clone")
-    a = ap.parse_args()
-    lines = (ROOT / RULES).read_text(encoding="utf-8").replace("\r", "").split("\n")
-    units = conditions(lines)
-    unnoticed = []
+def check_one(args):
+    index, first, last, le2, text = args
+    lines = text.split("\n")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "kit"
         shutil.copytree(ROOT, work, ignore=shutil.ignore_patterns(".git", "__pycache__"))
-        for first, last in units:
-            (work / RULES).write_text("\n".join(lines[:first] + lines[last + 1:]), encoding="utf-8", newline="\n")
-            run = subprocess.run([sys.executable, str(work / "tests" / "run_all_layers.py"), "--le2", a.le2, "--json"],
-                                 capture_output=True, text=True)
-            rule = next(l for l in reversed(lines[:first]) if l and not l.startswith((" ", "%")))
-            cond = " ".join(x.strip() for x in lines[first:last + 1])
-            if run.returncode == 2:
-                # a removal that stops the file loading has certainly been noticed
+        (work / RULES).write_text("\n".join(lines[:first] + lines[last + 1:]), encoding="utf-8", newline="\n")
+        run = subprocess.run([sys.executable, str(work / "tests" / "run_all_layers.py"), "--le2", le2, "--json"],
+                             capture_output=True, text=True)
+    return index, run.returncode, first, last
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--le2", required=True, help="folder holding a LogicalEnglish2 clone")
+    ap.add_argument("--jobs", type=int, default=min(8, os.cpu_count() or 1))
+    a = ap.parse_args()
+    text = (ROOT / RULES).read_text(encoding="utf-8").replace("\r", "")
+    lines = text.split("\n")
+    units = conditions(lines)
+    unnoticed = []
+    jobs = [(i, first, last, a.le2, text) for i, (first, last) in enumerate(units)]
+    with concurrent.futures.ProcessPoolExecutor(max_workers=a.jobs) as ex:
+        for index, rc, first, last in ex.map(check_one, jobs):
+            if rc == 2:
                 continue
-            if run.returncode == 0:
+            if rc == 0:
+                rule = next(l for l in reversed(lines[:first]) if l and not l.startswith((" ", "%")))
+                cond = " ".join(x.strip() for x in lines[first:last + 1])
                 unnoticed.append((rule, cond))
                 print("NOT NOTICED: %s  |  %s" % (rule, cond), flush=True)
     print("%d of %d condition removals were noticed by the cases" % (len(units) - len(unnoticed), len(units)))

@@ -1,85 +1,58 @@
-# Accountability Spine: rule decisions (v0.5)
+# Accountability Spine: rule decisions (v0.6)
 
-**Status of this file:** record of decisions. The rules themselves remain an
-experimental candidate, not LodgeiT canon.
+**Status:** record of decisions. The rules remain an experimental candidate, not LodgeiT canon.
 
-Only Andrew Noble decides what a rule means. "Decided" has his answer and a
-date. "Proposed, working design" is what v0.5 implements pending his decision.
+## Decided by Andrew
 
-## Decided (carried from v0.4, still in force)
+D1 to D5 (24 December 2026), C1 to C4 (28 December 2026, also called D6 to D9), and
+D10 to D14 (1 January 2027) stand unchanged. In particular: a sole practitioner works
+alone and that is not a failure; no sign-off by a person is not a failure, only not
+trustworthy; the spine judges the accounts and lodgement depends on the chain;
+accepting exceptions is routine and recorded. See the v0.5 record for the earlier text.
 
-| # | Decision |
-|---|---|
-| D1 | A material claim with no recorded preparer is not accountable. |
-| D2 | A reviewer must not be responsible for the claim, as well as not having prepared it. |
-| D3 | Every claim must be marked material or not material. |
-| D4 | An extra bad reviewer or a superseded evidence item does not spoil a good claim, but is reported as a notice. |
-| D5 | A report with no material claim is rejected as a whole: `missing_material_claim`. |
+## Proposed working design for v0.6 (W1 to W12). NOT ruled by Andrew.
 
-## Decided by Andrew Noble on 1 January 2027
+Implemented as described unless marked. Views are ClawDog's.
 
-| # | Decision | How v0.5 implements it |
-|---|---|---|
-| D10 | A sole practitioner works alone. It is a fact about the practice or job, not about whichever actor prepared a claim. An agent may prepare the work; the practitioner is still a sole practitioner. The job then shows "Prepared, not independently reviewed" when it has no independent review, and that is not a failure. | The declaration is on the report (`one_person_job`), not on an actor. Review failure reasons are suppressed for a claim in a report with a consistent one-person declaration. |
-| D11 | A report with no sign-off by a person is not a failure. It is only not trustworthy. | Sign-off is a trust condition only. |
-| D12 | The spine judges the accounts, not the lodgement. Lodgement depends on a chain of verification wherever there is a set of accounts. The only exception is a person with a tax return but no business or investment portfolio with a set of financial statements (Australia). | Chain rules are in the core; the Australian profile requires a tax return to rest on financial statements unless the report is an individual return with no accounts (`missing_required_prior_link`). |
-| D13 | The approach should generalise across jurisdictions where possible. | Core has no country in it; link names, required links and display names are in the Australian profile. |
-| D14 | Accepting exceptions will be routine. The design makes accepting an exception a normal, recorded act. | Accepted exceptions produce the stage-neutral result "accepted with exceptions"; acceptance needs a person and a reason. |
-
-## Proposed, working design (Fable's F-a to F-f, implemented; Andrew has not decided)
-
-| # | Proposal | What v0.5 does | My view |
+| # | Item | As built | My view |
 |---|---|---|---|
-| F-a | A chain of links, same rules at each: source records, ledger, financial statements, tax return, lodgement. A claim may cite the assessed result of the link before it. A link cannot have a better result than the link it rests on. A return resting on unassessed statements cannot be trustworthy. | `rests_on`, `assessed_result_linked`; weaker-link and failed-link rejections; trust requires the prior link to be trustworthy. One level only (not transitive). | Agree with the direction. Rank order assumed: accountable > accepted with exceptions > prepared, not independently reviewed > failed. |
-| F-b | Two layers: a country-free core and a jurisdiction profile. | Core rules and results in the first part of the `.le` file; Australian profile (link names, required link, one-person declaration naming, lodgement display) in the second. | Agree. One residual leak: the reason name `missing_required_prior_link` is in the core vocabulary; the *requirement* itself is profile-only. |
-| F-c | Stage-neutral core results; no core result contains "lodged". "Accepted with exceptions" is the core name; a profile may display "Lodged, with accepted exceptions" at the lodgement link only. | Core results: accountable, accepted with exceptions, prepared but not independently reviewed, failed. Profile rule `shown as lodged with accepted exceptions` fires only at the lodgement link. | Agree. |
-| F-d | An exception is accepted only by a person, recording who and a reason. An acceptance with no person or no reason does not count. | `validly accepted` requires an accepting person who is not an agent, and an acceptance reason. An invalid acceptance leaves the exception open (`unresolved_exception`). | Agree. |
-| F-e | Sole practitioner is checkable: two different people acting on the job (prepare, responsible, sign off) makes the declaration inconsistent and the report fails with a named reason. Agents do not count. | `one_person_declaration_inconsistent` (two different people) and `one_person_declaration_without_a_person` (no person acts at all). | Agree; added the second reason for the agent-only case (required case 4). |
-| F-f | Every report gets exactly one result, each positively defined; no result defined as "none of the others". | Each of the four results has its own positive rule. A report in zero or two results fails the test runner. | Agree. |
+| W1 | Two results: Accountability (accountable > accepted_with_exceptions > failed) and Review (independent > single_principal > unreviewed); drop "prepared but not independently reviewed". | Done. Every report under assessment has one own and one effective value on each result; the runner asserts it. | Agree. |
+| W2 | Each result has an own value and an effective value, the weakest over the whole chain. | Done with positive carry-forward rules (`has effective failure`, `has effective accepted exception`, `has effective unreviewed claim`, `has effective single-principal review signal`, `has effective ledger-only claim`). | Agree. |
+| W3 | Positive rules; negation only in the final summary. | Followed, except that the chain-citation rule negates `has effective failure` (a positive predicate) inside `has its assessed result support`, and that predicate feeds a claim failure reason that feeds own failure. LE2 therefore still warns non-stratified (predicates listed in the handoff). The gate rejects cycles, so the instance graph is acyclic. | The warning is a real loop at predicate level; acceptable only because circular input never reaches the rules (W10). |
+| W4 | Review levels per material claim; report takes weakest material claim. independent: authorised person, not preparer, not responsible, no conflict. single_principal: no independent review, but a person reviewed the claim or a responsible person signed off the report. unreviewed: neither. | Done. | Agree. |
+| W5 | Required minimum review on the report (independent or single_principal; default independent); below minimum fails with `review_below_required_minimum`; replaces the one-person declaration; two people acting is not a failure. | Done. One difference of reading: "a person responsible for the claim signed off the report" is implemented as that responsible person signing off; a sign-off by a different person does not count (W4's literal words). | Agree; flagged for Andrew. |
+| W6 | Only people count: responsible actor must be a person, review counts only if a person did it, sign-off and acceptance by a person; agent may prepare. Work with no responsible person fails. | Done; the failure reason reuses `missing_responsible_actor` and now means "no responsible person". My own wording would be a new name, but reuse avoids name churn. | Agree; Andrew has not ruled. |
+| W7 | One exception model at both levels; open unless validly accepted (person + reason); open fails the claim or the report. | Done. Claim: `unresolved_exception`. Report: `unresolved_report_exception` (new name). An invalid acceptance leaves it open. | Agree. |
+| W8 | Trustworthy: effective accountability accountable, effective review independent, person signed-off, assurance complete, no effective ledger-only claim. | Done. Note: trust does NOT require the prior link to be trustworthy, only accountable and independent in effect (no effective ledger-only). So a report resting on an accountable-but-unsigned link can be trustworthy itself. | Flag: this differs from v0.5; I think W8's words are right, but Andrew may want the stronger rule. |
+| W9 | Citation only if rests_on, prior under assessment, prior not failed; resting on failed/unassessed fails with a named reason. | Done: `rests_on_failed_link`, `rests_on_unassessed_link`. A citation without rests_on is simply not support (`missing_supporting_evidence`) - that is what stops p9. | Agree. |
+| W10 | Circular input never reaches the rules; data gate rejects with named violations; runner does not hang, reports and skips rules. | Done in the runner's graph check (`self_citation`, `circular_chain`); SHACL shapes cannot traverse. Runner prints "rules skipped for <id>" and treats the case as data-only. | Agree. |
+| W11 | Core + Australian profile. | Done: profile supplies link names, tax-return-needs-statements with the individual-return exception, and lodgement display. | Agree. |
+| W12 | Evidence level on material claims only. | Done. | Agree. |
 
-## Questions for Andrew / Fable
+## Questions for Andrew
 
-- Is the rank order of results (accountable > accepted with exceptions >
-  prepared, not independently reviewed > failed) right?
-- Should the chain be transitive (a lodgement resting on statements resting on
-  a ledger)?
-- Should `missing_required_prior_link` be renamed to a neutral core name?
+1. W6 name: keep `missing_responsible_actor` or rename to a person-specific name?
+2. W8: should trust also require the prior link to be trustworthy?
+3. Should single_principal require the responsible person themselves to sign off, or any person?
+4. The non-stratified predicate loop (W3): accept, or redesign the citation rule (e.g. assess citations against the prior's raw facts only)?
 
-## Names (one list for every layer)
+## Names (one list checked across every layer)
 
-- **Claim failure reasons (12):** `materiality_not_stated`,
-  `evidence_level_not_stated`, `missing_preparer`,
-  `missing_responsible_actor`, `missing_supporting_evidence`,
-  `missing_traceable_provenance`, `missing_review`, `unauthorized_reviewer`,
-  `self_review_prohibited`, `responsible_actor_review_prohibited`,
-  `reviewer_conflict_of_interest`, `unresolved_exception`.
-- **Report failure reasons (6):** `missing_material_claim`,
-  `one_person_declaration_inconsistent`,
-  `one_person_declaration_without_a_person`, `rests_on_failed_link`,
-  `rests_on_weaker_link`, `missing_required_prior_link`.
-- **Notices (3):** `unusable_evidence_item`, `ineligible_reviewer`,
-  `unresolved_exception_on_immaterial_claim`.
-- **Data violations (8):** `materiality_not_stated`,
-  `materiality_contradictory`, `missing_preparer`,
-  `evidence_level_not_stated`, `actor_kind_not_stated`,
-  `actor_kind_contradictory`, `derived_fact_asserted`, `malformed_value`.
-- **Core results (4):** accountable, accepted with exceptions, prepared but not
-  independently reviewed, failed.
-- **Evidence levels (4):** `ledger_only`, `client_confirmed`, `document_held`,
-  `connected_system`.
-- **Australian profile link names (5):** `source_records`, `ledger`,
-  `financial_statements`, `tax_return`, `lodgement`.
-
-## Cases whose expected result changed from v0.4
-
-| Case | v0.4 result | v0.5 result | Changed by |
-|---|---|---|---|
-| `sp_sole_practitioner_no_review` (renamed `sp_agent_prepares_sole_practitioner_signs`) | prepared, not independently reviewed (sole practitioner on an actor) | prepared, not independently reviewed (declaration on the job) | D10, F-e |
-| `sp_sole_practitioner_independent_review` | accountable + trustworthy | accountable + trustworthy, declaration consistent | D10 |
-| `ae_claim_accepted_exception` | lodged with accepted exceptions | accepted with exceptions | F-c |
-| `ae_report_accepted_exception` | lodged with accepted exceptions | accepted with exceptions | F-c |
-| `ae_acceptance_*` (new) | — | acceptance without a person or reason leaves the exception open | F-d |
-| `ak_no_signoff` | accountable only | accountable only (unchanged) | D11 |
-| `sp_sole_practitioner_unauthorised_reviewer`, `sp_sole_practitioner_conflicted_reviewer` | prepared, not independently reviewed | dropped: the reviewer rules are unchanged but a conflicted reviewer on a one-person job is still reported as prepared-not-reviewed; not re-tested | F-e |
-| `ch_*` (new) | — | chain results | F-a |
-| `au_*` (new) | — | profile results | D12 |
+- Claim failure reasons (7): materiality_not_stated, evidence_level_not_stated,
+  missing_preparer, missing_responsible_actor, missing_supporting_evidence,
+  missing_traceable_provenance, unresolved_exception.
+- Report failure reasons (6): missing_material_claim, review_below_required_minimum,
+  unresolved_report_exception, rests_on_unassessed_link, rests_on_failed_link,
+  missing_required_prior_link.
+- Notices (3): unusable_evidence_item, ineligible_reviewer,
+  unresolved_exception_on_immaterial_claim.
+- Data violations (10): materiality_not_stated, materiality_contradictory,
+  missing_preparer, evidence_level_not_stated, actor_kind_not_stated,
+  actor_kind_contradictory, derived_fact_asserted, malformed_value, self_citation,
+  circular_chain.
+- Accountability values (3): accountable, accepted_with_exceptions, failed.
+- Review values (3): independent, single_principal, unreviewed.
+- Required review values (2): independent, single_principal.
+- Evidence levels (4): ledger_only, client_confirmed, document_held, connected_system.
+- Australian profile links (5): source_records, ledger, financial_statements,
+  tax_return, lodgement.

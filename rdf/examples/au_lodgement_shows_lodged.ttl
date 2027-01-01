@@ -1,5 +1,5 @@
 # GENERATED from tests/cases.json (case au_lodgement_shows_lodged) by tests/run_all_layers.py. Do not edit by hand.
-# At the lodgement link, accepted with exceptions is shown as lodged with accepted exceptions.
+# At the lodgement link, an effective accepted exception is shown as lodged with accepted exceptions.
 @prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .

@@ -37,20 +37,16 @@ acct:missingPreparer a acct:FailureReason ; rdfs:label "missing preparer" .
 acct:missingResponsibleActor a acct:FailureReason ; rdfs:label "missing responsible actor" .
 acct:missingSupportingEvidence a acct:FailureReason ; rdfs:label "missing supporting evidence" .
 acct:missingTraceableProvenance a acct:FailureReason ; rdfs:label "missing traceable provenance" .
-acct:missingReview a acct:FailureReason ; rdfs:label "missing review" .
-acct:unauthorizedReviewer a acct:FailureReason ; rdfs:label "unauthorized reviewer" .
-acct:selfReviewProhibited a acct:FailureReason ; rdfs:label "self-review prohibited" .
-acct:responsibleActorReviewProhibited a acct:FailureReason ; rdfs:label "responsible actor review prohibited" .
-acct:reviewerConflictOfInterest a acct:FailureReason ; rdfs:label "reviewer conflict of interest" .
 acct:unresolvedException a acct:FailureReason ; rdfs:label "unresolved exception" .
-acct:evidenceLevelNotStated a acct:FailureReason ; rdfs:label "evidence level not stated" .
 
 acct:missingMaterialClaim a acct:ReportFailureReason ; rdfs:label "missing material claim" .
-acct:onePersonDeclarationInconsistent a acct:ReportFailureReason ; rdfs:label "one-person declaration inconsistent" .
-acct:onePersonDeclarationWithoutAPerson a acct:ReportFailureReason ; rdfs:label "one-person declaration without a person" .
-acct:restsOnFailedLink a acct:ReportFailureReason ; rdfs:label "rests on a failed link" .
-acct:restsOnWeakerLink a acct:ReportFailureReason ; rdfs:label "rests on a weaker link" .
+acct:reviewBelowRequiredMinimum a acct:ReportFailureReason ; rdfs:label "review below required minimum" .
+acct:unresolvedReportException a acct:ReportFailureReason ; rdfs:label "unresolved report exception" .
+acct:restsOnUnassessedLink a acct:ReportFailureReason ; rdfs:label "rests on unassessed link" .
+acct:restsOnFailedLink a acct:ReportFailureReason ; rdfs:label "rests on failed link" .
 acct:missingRequiredPriorLink a acct:ReportFailureReason ; rdfs:label "missing required prior link" .
+acct:evidenceLevelNotStated a acct:FailureReason ; rdfs:label "evidence level not stated" .
+
 
 acct:unusableEvidenceItem a acct:Notice ; rdfs:label "unusable evidence item" .
 acct:ineligibleReviewer a acct:Notice ; rdfs:label "ineligible reviewer" .
@@ -85,7 +81,19 @@ acct:acceptedExceptionItem a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:
 acct:restsOn a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:Report ; rdfs:label "rests on" ; rdfs:comment "The chain between links: this report cites the assessed result of the prior report." .
 acct:citesAssessedResult a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:Report ; rdfs:label "cites assessed result" .
 acct:atLink a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:string ; rdfs:label "at link" ; rdfs:comment "Australian profile link name." .
-acct:onePersonDeclaration a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:boolean ; rdfs:label "one-person declaration" .
+acct:requiredReview a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:string ; rdfs:label "required review" ; rdfs:comment "independent or single_principal. Default when absent: independent." .
+acct:hasOwnAccountability a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:AccountabilityValue ; rdfs:label "has own accountability" ; rdfs:comment "Derived (output only)." .
+acct:hasEffectiveAccountability a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:AccountabilityValue ; rdfs:label "has effective accountability" ; rdfs:comment "Derived (output only)." .
+acct:hasOwnReviewValue a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:ReviewValue ; rdfs:label "has own review value" ; rdfs:comment "Derived (output only)." .
+acct:hasEffectiveReviewValue a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:ReviewValue ; rdfs:label "has effective review value" ; rdfs:comment "Derived (output only)." .
+acct:AccountabilityValue a owl:Class ; rdfs:label "Accountability value" .
+acct:accountableValue a acct:AccountabilityValue ; rdfs:label "accountable" .
+acct:acceptedWithExceptionsValue a acct:AccountabilityValue ; rdfs:label "accepted with exceptions" .
+acct:failedValue a acct:AccountabilityValue ; rdfs:label "failed" .
+acct:ReviewValue a owl:Class ; rdfs:label "Review value" .
+acct:independentReviewValue a acct:ReviewValue ; rdfs:label "independent" .
+acct:singlePrincipalReviewValue a acct:ReviewValue ; rdfs:label "single principal" .
+acct:unreviewedReviewValue a acct:ReviewValue ; rdfs:label "unreviewed" .
 acct:individualReturnNoAccounts a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:boolean ; rdfs:label "individual return with no accounts" .
 acct:evidenceLevel a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:EvidenceLevel ; rdfs:label "evidence level" .
 acct:EvidenceLevel a owl:Class ; rdfs:label "Evidence level" .

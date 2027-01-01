@@ -1,5 +1,5 @@
-# GENERATED from tests/cases.json (case sp_two_people_act) by tests/run_all_layers.py. Do not edit by hand.
-# Declared one-person but two people act (prepare and sign off).
+# GENERATED from tests/cases.json (case sp_two_people_act_not_a_failure) by tests/run_all_layers.py. Do not edit by hand.
+# Required single-principal; two people act; normal rules apply (independent review).
 @prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -24,5 +24,5 @@ ex:claim_c1 acct:authorizedReviewer ex:bob .
 ex:report_r1 acct:assuranceProceduresCompleted true .
 ex:claim_c1 acct:evidenceLevel acct:documentHeld .
 ex:report_r1 acct:signedOffBy ex:bob .
-ex:report_r1 acct:onePersonDeclaration true .
+ex:report_r1 acct:requiredReview "single_principal" .
 ex:report_r1 acct:signedOffBy ex:alice .

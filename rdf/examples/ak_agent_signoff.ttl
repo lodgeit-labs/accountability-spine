@@ -1,5 +1,5 @@
 # GENERATED from tests/cases.json (case ak_agent_signoff) by tests/run_all_layers.py. Do not edit by hand.
-# Signed off by an agent only: accountable, not trustworthy.
+# Signed off by an agent only: not trustworthy.
 @prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .

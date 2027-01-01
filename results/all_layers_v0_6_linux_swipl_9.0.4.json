@@ -1,0 +1,1090 @@
+{
+ "status": "disagreement",
+ "version": "0.6",
+ "layers_run": [
+  "le2",
+  "classic",
+  "mirror",
+  "data"
+ ],
+ "swipl": "SWI-Prolog version 9.0.4 for x86_64-linux",
+ "le2_commit": "a3c2da760d0f319edca802622c46350816ca374f",
+ "classic_commit": "1b31805c917d2e857e95ad66352d1465658fa3e6",
+ "cases": 80,
+ "agreed": 73,
+ "le2_warnings": [
+  "Warning: LE non_stratified: This program is not stratified: fails_accountability_on_with_reason, fails_accountability_with_reason, has_a_failing_claim, has_effective_failure, has_its_assessed_result_support, has_own_accountability, has_own_basic_failure, has_traceable_supporting_evidence, has_valid_supporting_evidence, is_rejected_as_a_whole_with_reason, rests_on_a_report_that_has_effective_failure depend on one another through negation. The Prolog engine may loop or give unsound answers \u2014 consider running this query with the s(CASP) engine. (chars 15909-16109)",
+  "Warning: LE non_stratified: This program is not stratified: has_effective_accountability depend on one another through negation. The Prolog engine may loop or give unsound answers \u2014 consider running this query with the s(CASP) engine. (chars 19893-20173)",
+  "Warning: LE non_stratified: This program is not stratified: has_effective_review_value depend on one another through negation. The Prolog engine may loop or give unsound answers \u2014 consider running this query with the s(CASP) engine. (chars 20543-20678)",
+  "Warning: LE untested_predicate: This predicate is not tested by any query: '*report* has a claim with ledger only evidence' (chars 7110-7201)",
+  "Warning: LE untested_predicate: This predicate is not tested by any query: '*report* has own single - principal review signal' (chars 12015-12122)",
+  "Warning: LE untested_predicate: This predicate is not tested by any query: '*report* has own unreviewed claim' (chars 11893-12013)"
+ ],
+ "problems": [],
+ "rows": [
+  {
+   "id": "tc1_happy_path",
+   "title": "A complete, reviewed, evidenced, signed-off material claim.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "tc2_missing_evidence",
+   "title": "No evidence is linked to the claim.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "tc3_missing_provenance",
+   "title": "Evidence linked and valid but with no timestamp.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "tc4_unauthorized_reviewer",
+   "title": "The reviewer is not authorised.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "tc5_unresolved_exception",
+   "title": "An unresolved exception on the material claim.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "tc6_self_review_prohibited",
+   "title": "The preparer reviews their own claim.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "tc7_empty_report",
+   "title": "A report under assessment with no claims.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "tc8_missing_responsible_actor",
+   "title": "No person is recorded as responsible.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "tc9_missing_review",
+   "title": "No review is recorded.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "tc10_reviewer_conflict_of_interest",
+   "title": "The reviewer has a conflict of interest.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "d1_missing_preparer",
+   "title": "No preparer is recorded on the material claim.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "d2_responsible_actor_reviews",
+   "title": "The responsible actor (not the preparer) reviews.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "d3_materiality_not_stated",
+   "title": "A claim with no stated materiality.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "d3_immaterial_claim_alongside",
+   "title": "An immaterial claim alongside the good material claim.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "d4_extra_superseded_evidence",
+   "title": "An extra superseded evidence item is linked.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "d4_extra_unauthorised_reviewer",
+   "title": "An extra unauthorised reviewer alongside the valid review.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "m1_two_material_claims_one_bad",
+   "title": "Two material claims; the second has nothing recorded.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "m2_two_reports",
+   "title": "Two reports; the second claim has no timestamp on its evidence.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ev_ledger_only_not_trustworthy",
+   "title": "Evidence level ledger only: accountable, not trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ev_client_confirmed_trustworthy",
+   "title": "Evidence level client confirmed: trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ev_connected_system_trustworthy",
+   "title": "Evidence level connected system: trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ev_missing_evidence_level",
+   "title": "A material claim with no evidence level.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "ev_immaterial_ledger_only_trustworthy",
+   "title": "Ledger-only on an immaterial claim does not block trust.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ae_claim_accepted_exception",
+   "title": "A validly accepted exception on the material claim.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_report_accepted_exception",
+   "title": "A validly accepted exception for the whole report.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_accepted_and_unresolved",
+   "title": "A valid acceptance plus a second, open exception.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_accepted_with_missing_review",
+   "title": "An accepted exception with no review and no responsible sign-off.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_acceptance_no_person",
+   "title": "Accepted by an agent only: the acceptance does not count.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_acceptance_no_reason",
+   "title": "Accepted by a person with no reason: the acceptance does not count.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_acceptance_person_and_agent",
+   "title": "An agent and a person both accepted, with a reason: valid.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ae_immaterial_claim_accepted_exception",
+   "title": "An accepted exception on an immaterial claim is ignored.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ae_report_accepted_exception_no_material_claim",
+   "title": "A report-level accepted exception but no material claim.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_agent_prepares_practitioner_signs",
+   "title": "Required single-principal: an agent prepares, the practitioner is responsible and signs off; no review.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_single_principal_with_independent_review",
+   "title": "Required single-principal, and an independent review is present.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "sp_two_people_act_not_a_failure",
+   "title": "Required single-principal; two people act; normal rules apply (independent review).",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "sp_agent_sole_no_review",
+   "title": "Required single-principal; an agent prepared; the practitioner signed off; no review.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_agent_declared_sole_practitioner",
+   "title": "An agent is the only actor, no person responsible, no review, required single-principal.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_declared_missing_evidence",
+   "title": "Required single-principal; evidence is missing.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_sole_unresolved_exception",
+   "title": "Required single-principal; an unresolved exception still fails.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "sp_immaterial_claim_in_accepted_report",
+   "title": "An immaterial claim in a report accepted with exceptions.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ak_no_signoff",
+   "title": "A good, independently reviewed report that nobody signed off.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ak_agent_signoff",
+   "title": "Signed off by an agent only: not trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ak_actor_kind_not_stated",
+   "title": "An actor is not marked as a person or an agent.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "ak_actor_kind_contradictory",
+   "title": "An actor is marked as both a person and an agent.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "ak_agent_reviewer_person_signoff",
+   "title": "An agent reviews; a person (not responsible for the claim) signs off.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "t2_assurance_not_completed_with_signoff",
+   "title": "Assurance procedures not completed.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ch_claim_cites_assessed_prior_link",
+   "title": "A claim cites the assessed result of the prior link as its evidence.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": false,
+    "data": true
+   },
+   "problems": [
+    "classic check_accountability_effective: got [['_4056', '_4058'], ['report_r1', 'accountable'], ['report_r2', 'accountable']], expected [['report_r1', 'accountable'], ['report_r2', 'accountable']]",
+    "classic: _4056 has a accountability effective value but is not under assessment"
+   ],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ch_cites_unassessed_link",
+   "title": "A claim cites an unassessed report; the report rests on it too.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ch_rests_on_failed_link",
+   "title": "The prior link failed; the report resting on it fails too.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ch_rests_on_accepted_with_exceptions",
+   "title": "A report rests on a report accepted with exceptions.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": false,
+    "data": true
+   },
+   "problems": [
+    "classic check_accountability_effective: got [['_2500', '_2502']], expected [['report_r1', 'accepted_with_exceptions'], ['report_r2', 'accepted_with_exceptions']]",
+    "classic: report_r1 has accountability effective 0 values: []",
+    "classic: report_r2 has accountability effective 0 values: []",
+    "classic: _2500 has a accountability effective value but is not under assessment"
+   ],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ch_rests_on_unsigned_link",
+   "title": "The prior link is accountable but has no person sign-off.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": false,
+    "data": true
+   },
+   "problems": [
+    "classic check_accountability_effective: got [['_3054', '_3056'], ['report_r1', 'accountable'], ['report_r2', 'accountable']], expected [['report_r1', 'accountable'], ['report_r2', 'accountable']]",
+    "classic: _3054 has a accountability effective value but is not under assessment"
+   ],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "ch_rests_on_single_principal_link",
+   "title": "A report independently reviewed rests on a single-principal link.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": false,
+    "data": true
+   },
+   "problems": [
+    "classic check_accountability_effective: got [['_2224', '_2226'], ['report_r1', 'accountable'], ['report_r2', 'accountable']], expected [['report_r1', 'accountable'], ['report_r2', 'accountable']]",
+    "classic: _2224 has a accountability effective value but is not under assessment"
+   ],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "au_tax_return_without_statements",
+   "title": "A tax return with no financial statements link behind it.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "au_individual_return_no_accounts",
+   "title": "An individual return with no accounts: no prior link required.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "au_tax_return_with_statements",
+   "title": "A tax return resting on accountable financial statements.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": false,
+    "data": true
+   },
+   "problems": [
+    "classic check_accountability_effective: got [['_15350', '_15352'], ['report_r0', 'accountable'], ['report_r1', 'accountable']], expected [['report_r0', 'accountable'], ['report_r1', 'accountable']]",
+    "classic: _15350 has a accountability effective value but is not under assessment"
+   ],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "au_lodgement_shows_lodged",
+   "title": "At the lodgement link, an effective accepted exception is shown as lodged with accepted exceptions.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "au_display_only_at_lodgement",
+   "title": "Accepted with exceptions at the tax return link is not shown as lodged.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "au_lodged_not_trustworthy",
+   "title": "Lodged with accepted exceptions is never trustworthy.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "nt_unresolved_exception_on_immaterial_claim",
+   "title": "An open exception on an immaterial claim is a notice, not a failure.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "pass"
+  },
+  {
+   "id": "p1_one_person_two_claims_one_reviewed",
+   "title": "Fable p1: two claims, one independently reviewed, minimum single-principal.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "p2_one_person_unreviewed_accepted_exception",
+   "title": "Fable p2: unreviewed, exception accepted by the responsible person with a reason, person signed off.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "p3_one_person_reviewed_rests_on_single_principal",
+   "title": "Fable p3: independently reviewed, resting on a single-principal link.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "p4_clean_report_rests_on_accepted_with_exceptions",
+   "title": "Fable p4: clean report resting on an accepted-with-exceptions link.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "p5_one_person_chain_cites_prior_result_only",
+   "title": "Fable p5: one-person chain; the second claim cites only the prior link's assessed result.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": false,
+    "data": true
+   },
+   "problems": [
+    "classic check_accountability_effective: got [['_3360', '_3362'], ['report_r1', 'accountable'], ['report_r2', 'accountable']], expected [['report_r1', 'accountable'], ['report_r2', 'accountable']]",
+    "classic: _3360 has a accountability effective value but is not under assessment"
+   ],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "p8_report_exception_accepted_by_agent_no_reason",
+   "title": "Fable p8: a report-level exception accepted by an agent with no reason.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "p9_cites_ledger_only_prior_without_rests_on",
+   "title": "Fable p9: a claim cites a ledger-only report without resting on it.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "p12_tax_return_rests_on_unassessed_statements",
+   "title": "Fable p12: a tax return resting on statements that are not under assessment.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "p6_claim_cites_its_own_report",
+   "title": "Fable p6: a claim cites the assessed result of its own report.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "gate": "blocked at the data gate; rules skipped"
+  },
+  {
+   "id": "p7_two_reports_rest_on_each_other",
+   "title": "Fable p7: two reports each rest on the other.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "gate": "blocked at the data gate; rules skipped"
+  },
+  {
+   "id": "ch3_exception_carries_across_three_links",
+   "title": "A three-link chain: the first link has an accepted exception and the third shows it.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": false,
+    "data": true
+   },
+   "problems": [
+    "classic check_accountability_effective: got [['_3434', '_3436']], expected [['report_r1', 'accepted_with_exceptions'], ['report_r2', 'accepted_with_exceptions'], ['report_r3', 'accepted_with_exceptions']]",
+    "classic: report_r1 has accountability effective 0 values: []",
+    "classic: report_r2 has accountability effective 0 values: []",
+    "classic: report_r3 has accountability effective 0 values: []",
+    "classic: _3434 has a accountability effective value but is not under assessment"
+   ],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "fw_firm_job_only_single_principal_review",
+   "title": "A firm job (minimum independent) with only a single-principal review.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ag_agent_only_reviewer",
+   "title": "An agent is the only reviewer; no person reviewed and no responsible person signed off.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "ag_agent_responsible_actor",
+   "title": "An agent is the responsible actor: no responsible person.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "cov_evidence_not_valid",
+   "title": "Evidence is linked and has provenance but is not marked valid.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "cov_acceptance_person_and_agent_same",
+   "title": "The acceptor is marked both person and agent: the acceptance does not count.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "cov_acceptance_untyped_actor",
+   "title": "An acceptor who is not recorded as a person: the acceptance does not count.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "cov_authorized_preparer_reviews",
+   "title": "The preparer is authorised and reviews: not independent, but single-principal.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": true,
+   "gate": "fail"
+  },
+  {
+   "id": "dg_materiality_contradictory",
+   "title": "A claim marked both material and immaterial.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "dg_derived_type_asserted",
+   "title": "The input asserts a derived result type.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  },
+  {
+   "id": "dg_malformed_value",
+   "title": "An evidence level that is not one of the four levels.",
+   "layers": {
+    "mirror": true,
+    "le2": true,
+    "classic": true,
+    "data": true
+   },
+   "problems": [],
+   "data_complete": false,
+   "gate": "fail"
+  }
+ ]
+}

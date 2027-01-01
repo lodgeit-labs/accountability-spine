@@ -1,66 +1,45 @@
 # Accountability Spine (Logical English kit)
 
-**Status: experimental constraint candidate, v0.5. Not LodgeiT canon.**
+**Status: experimental constraint candidate, v0.6. Not LodgeiT canon.**
 
-A small gate that decides whether a report may be relied on, and names the
-reason when it may not. The rules are written in Logical English. One set of
-test cases is run through every layer of the kit, and any disagreement between
-layers fails the build.
-
-The primary engine is [Logical English 2](https://github.com/LogicalContractsOrg/LogicalEnglish2)
-(LE2). The same rules also run on the
-[original Logical English engine](https://github.com/LogicalContracts/LogicalEnglish).
-
-v0.5 is built on Andrew's direction of 1 January 2027 (D10 to D14) and on the
-working design F-a to F-f recorded in `docs/DECISIONS.md` (proposed, not
-decided).
+Built on Andrew's decisions D1 to D14 and on the proposed working design W1 to W12
+(Gemini's review of v0.5 with Fable's additions). See `docs/DECISIONS.md`.
 
 ## What it says
 
-The file has a **core** with no country in it, and an **Australian profile**
-on top.
+Every report under assessment gets **two results**, each with an **own** value
+(from its own facts) and an **effective** value (the weakest of its own value
+and the effective value of every link it rests on, across the whole chain):
 
-Core results (stage-neutral; no core result contains the word "lodged"):
+- **Accountability:** accountable > accepted_with_exceptions > failed
+- **Review:** independent > single_principal > unreviewed
 
-- **Accountable** — every material claim has a recorded preparer, a responsible
-  actor, an evidence level, traceable supporting evidence, a valid independent
-  review, and no open exception; the report has no accepted exception and
-  rests on a link that is at least as strong.
-- **Accepted with exceptions** — the same, except that a material claim or the
-  whole report has an exception accepted by a person, with a reason.
-- **Prepared, not independently reviewed** — a declared one-person job, with a
-  consistent declaration, every material claim accountable apart from review,
-  and no independent review.
-- **Failed** — a claim fails accountability with a named reason, or the report
-  is rejected as a whole with a named reason.
+**Trustworthy** is derived and is the only top result: effective accountability
+is accountable, effective review is independent, a person signed off, assurance
+procedures are complete, and no material claim in the report or any link it
+rests on is ledger only.
 
-**Trust is derived from these conditions. It is never asserted as a fact.**
+An exception (on a claim or on the report) is open unless validly accepted by a
+person with a recorded reason. Only people count: the responsible actor must be
+a person, a review counts only if a person did it, sign-off and acceptance are
+by a person. An agent may prepare.
 
-The chain: a report may rest on a prior report and cite its assessed result as
-evidence. A link cannot have a better result than the link it rests on, and a
-report resting on an untrustworthy link is not trustworthy.
+A report states a required minimum review level (`independent` or
+`single_principal`; default `independent`). A report below its minimum fails
+with `review_below_required_minimum`.
 
-The Australian profile names the links (`source_records`, `ledger`,
-`financial_statements`, `tax_return`, `lodgement`), requires a tax return to
-rest on financial statements unless it is an individual return with no
-accounts, and shows "Lodged, with accepted exceptions" at the lodgement link
-only.
+The chain: a claim may cite the assessed result of a prior report only if its
+report rests on that prior report, the prior report is under assessment and has
+not failed. Resting on an unassessed or failed link fails.
 
-The full list of names is in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+The Australian profile names the links, requires a tax return to rest on
+financial statements unless it is an individual return with no accounts, and
+shows "Lodged, with accepted exceptions" at the lodgement link only.
 
-## What has been verified
-
-See `results/` for the recorded run. The commands are:
+## Checks
 
 ```
 python3 tests/run_all_layers.py --le2 <LogicalEnglish2> --classic <LogicalEnglish> --require-engines --check-generated
 sha256sum -c SHA256SUMS.txt
 python3 tests/check_rule_coverage.py --le2 <LogicalEnglish2>
 ```
-
-## What is not updated for v0.5
-
-- `schemas/` are the v0.4 JSON schemas and have not been updated for the v0.5
-  fact forms.
-- `rdf/mappings/le-to-rdf-crosswalk.md` is the v0.4 crosswalk; the new v0.5
-  properties are in the ontology and the shapes but not yet in the crosswalk.

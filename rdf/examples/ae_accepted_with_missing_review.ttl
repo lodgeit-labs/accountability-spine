@@ -1,5 +1,5 @@
 # GENERATED from tests/cases.json (case ae_accepted_with_missing_review) by tests/run_all_layers.py. Do not edit by hand.
-# An accepted exception does not cure a missing review.
+# An accepted exception with no review and no responsible sign-off.
 @prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .

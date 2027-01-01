@@ -2,7 +2,7 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Accountability Spine v0.5: SHACL data gate. Candidate; not LodgeiT canon.
+# Accountability Spine v0.6: SHACL data gate. Candidate; not LodgeiT canon.
 #
 # Job of this layer: check that the input data is complete and well formed
 # BEFORE the rules run. It does not decide accountability.
@@ -56,7 +56,7 @@ acct:MaterialClaimPreparerShape
         """
     ] .
 
-# --- Evidence level on a material claim (decision D7, carried into v0.5) ---
+# --- Evidence level on a material claim (decision D7, carried into v0.6) ---
 
 acct:ClaimEvidenceLevelStatedShape
     a sh:NodeShape ;
@@ -145,7 +145,7 @@ acct:ReportWellFormedShape
     sh:property [ sh:path acct:containsClaim ; sh:class acct:Claim ; sh:message "malformed_value: containsClaim must point to a Claim." ] ;
     sh:property [ sh:path acct:restsOn ; sh:class acct:Report ; sh:message "malformed_value: restsOn must point to a Report." ] ;
     sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: assuranceProceduresCompleted must be a single boolean." ] ;
-    sh:property [ sh:path acct:onePersonDeclaration ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: onePersonDeclaration must be a single boolean." ] ;
+    sh:property [ sh:path acct:requiredReview ; sh:in ( "independent" "single_principal" ) ; sh:maxCount 1 ; sh:message "malformed_value: requiredReview must be independent or single_principal." ] ;
     sh:property [ sh:path acct:atLink ; sh:in ( "source_records" "ledger" "financial_statements" "tax_return" "lodgement" ) ; sh:message "malformed_value: atLink must be one of the five profile link names." ] .
 
 acct:ClaimWellFormedShape
