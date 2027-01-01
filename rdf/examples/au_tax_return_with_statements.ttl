@@ -1,0 +1,46 @@
+# GENERATED from tests/cases.json (case au_tax_return_with_statements) by tests/run_all_layers.py. Do not edit by hand.
+# A tax return resting on accountable financial statements.
+@prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
+@prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:alice a acct:Actor, acct:Person .
+ex:bob a acct:Actor, acct:Person .
+ex:claim_c0 a acct:Claim, acct:MaterialClaim .
+ex:claim_c1 a acct:Claim, acct:MaterialClaim .
+ex:clawdog_ingestor_v1 a acct:Actor, acct:Agent .
+ex:evidence_e0 a acct:EvidenceItem .
+ex:evidence_e1 a acct:EvidenceItem .
+ex:report_r0 a acct:Report .
+ex:report_r1 a acct:Report .
+ex:xero_gl_export_batch_44 a acct:Source .
+ex:report_r1 acct:containsClaim ex:claim_c1 .
+ex:claim_c1 acct:preparedBy ex:alice .
+ex:claim_c1 acct:responsibleActor ex:alice .
+ex:claim_c1 acct:evidence ex:evidence_e1 .
+ex:evidence_e1 acct:valid true .
+ex:evidence_e1 acct:source ex:xero_gl_export_batch_44 .
+ex:evidence_e1 acct:generatedAtTime "2026-12-04T09:00:00Z"^^xsd:dateTime .
+ex:evidence_e1 acct:generatedBy ex:clawdog_ingestor_v1 .
+ex:claim_c1 acct:reviewedBy ex:bob .
+ex:claim_c1 acct:authorizedReviewer ex:bob .
+ex:report_r1 acct:assuranceProceduresCompleted true .
+ex:claim_c1 acct:evidenceLevel acct:documentHeld .
+ex:report_r1 acct:signedOffBy ex:bob .
+ex:report_r0 acct:containsClaim ex:claim_c0 .
+ex:claim_c0 acct:preparedBy ex:alice .
+ex:claim_c0 acct:responsibleActor ex:alice .
+ex:claim_c0 acct:evidence ex:evidence_e0 .
+ex:evidence_e0 acct:valid true .
+ex:evidence_e0 acct:source ex:xero_gl_export_batch_44 .
+ex:evidence_e0 acct:generatedAtTime "2026-12-04T09:00:00Z"^^xsd:dateTime .
+ex:evidence_e0 acct:generatedBy ex:clawdog_ingestor_v1 .
+ex:claim_c0 acct:reviewedBy ex:bob .
+ex:claim_c0 acct:authorizedReviewer ex:bob .
+ex:claim_c0 acct:evidenceLevel acct:documentHeld .
+ex:report_r0 acct:signedOffBy ex:bob .
+ex:report_r0 acct:assuranceProceduresCompleted true .
+ex:report_r0 acct:atLink "financial_statements" .
+ex:report_r1 acct:atLink "tax_return" .
+ex:report_r1 acct:restsOn ex:report_r0 .
+ex:claim_c1 acct:citesAssessedResult ex:report_r0 .

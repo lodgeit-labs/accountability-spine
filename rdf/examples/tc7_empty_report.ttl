@@ -1,0 +1,7 @@
+# GENERATED from tests/cases.json (case tc7_empty_report) by tests/run_all_layers.py. Do not edit by hand.
+# A report under assessment with no claims.
+@prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
+@prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:report_r1 a acct:Report .
