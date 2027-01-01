@@ -1,5 +1,5 @@
 {
- "status": "disagreement",
+ "status": "agreed",
  "version": "0.6",
  "layers_run": [
   "le2",
@@ -11,7 +11,7 @@
  "le2_commit": "a3c2da760d0f319edca802622c46350816ca374f",
  "classic_commit": "1b31805c917d2e857e95ad66352d1465658fa3e6",
  "cases": 80,
- "agreed": 73,
+ "agreed": 80,
  "le2_warnings": [
   "Warning: LE non_stratified: This program is not stratified: fails_accountability_on_with_reason, fails_accountability_with_reason, has_a_failing_claim, has_effective_failure, has_its_assessed_result_support, has_own_accountability, has_own_basic_failure, has_traceable_supporting_evidence, has_valid_supporting_evidence, is_rejected_as_a_whole_with_reason, rests_on_a_report_that_has_effective_failure depend on one another through negation. The Prolog engine may loop or give unsound answers \u2014 consider running this query with the s(CASP) engine. (chars 15909-16109)",
   "Warning: LE non_stratified: This program is not stratified: has_effective_accountability depend on one another through negation. The Prolog engine may loop or give unsound answers \u2014 consider running this query with the s(CASP) engine. (chars 19893-20173)",
@@ -626,13 +626,10 @@
    "layers": {
     "mirror": true,
     "le2": true,
-    "classic": false,
+    "classic": true,
     "data": true
    },
-   "problems": [
-    "classic check_accountability_effective: got [['_4056', '_4058'], ['report_r1', 'accountable'], ['report_r2', 'accountable']], expected [['report_r1', 'accountable'], ['report_r2', 'accountable']]",
-    "classic: _4056 has a accountability effective value but is not under assessment"
-   ],
+   "problems": [],
    "data_complete": true,
    "gate": "pass"
   },
@@ -668,15 +665,10 @@
    "layers": {
     "mirror": true,
     "le2": true,
-    "classic": false,
+    "classic": true,
     "data": true
    },
-   "problems": [
-    "classic check_accountability_effective: got [['_2500', '_2502']], expected [['report_r1', 'accepted_with_exceptions'], ['report_r2', 'accepted_with_exceptions']]",
-    "classic: report_r1 has accountability effective 0 values: []",
-    "classic: report_r2 has accountability effective 0 values: []",
-    "classic: _2500 has a accountability effective value but is not under assessment"
-   ],
+   "problems": [],
    "data_complete": true,
    "gate": "fail"
   },
@@ -686,13 +678,10 @@
    "layers": {
     "mirror": true,
     "le2": true,
-    "classic": false,
+    "classic": true,
     "data": true
    },
-   "problems": [
-    "classic check_accountability_effective: got [['_3054', '_3056'], ['report_r1', 'accountable'], ['report_r2', 'accountable']], expected [['report_r1', 'accountable'], ['report_r2', 'accountable']]",
-    "classic: _3054 has a accountability effective value but is not under assessment"
-   ],
+   "problems": [],
    "data_complete": true,
    "gate": "pass"
   },
@@ -702,13 +691,10 @@
    "layers": {
     "mirror": true,
     "le2": true,
-    "classic": false,
+    "classic": true,
     "data": true
    },
-   "problems": [
-    "classic check_accountability_effective: got [['_2224', '_2226'], ['report_r1', 'accountable'], ['report_r2', 'accountable']], expected [['report_r1', 'accountable'], ['report_r2', 'accountable']]",
-    "classic: _2224 has a accountability effective value but is not under assessment"
-   ],
+   "problems": [],
    "data_complete": true,
    "gate": "fail"
   },
@@ -744,13 +730,10 @@
    "layers": {
     "mirror": true,
     "le2": true,
-    "classic": false,
+    "classic": true,
     "data": true
    },
-   "problems": [
-    "classic check_accountability_effective: got [['_15350', '_15352'], ['report_r0', 'accountable'], ['report_r1', 'accountable']], expected [['report_r0', 'accountable'], ['report_r1', 'accountable']]",
-    "classic: _15350 has a accountability effective value but is not under assessment"
-   ],
+   "problems": [],
    "data_complete": true,
    "gate": "pass"
   },
@@ -864,13 +847,10 @@
    "layers": {
     "mirror": true,
     "le2": true,
-    "classic": false,
+    "classic": true,
     "data": true
    },
-   "problems": [
-    "classic check_accountability_effective: got [['_3360', '_3362'], ['report_r1', 'accountable'], ['report_r2', 'accountable']], expected [['report_r1', 'accountable'], ['report_r2', 'accountable']]",
-    "classic: _3360 has a accountability effective value but is not under assessment"
-   ],
+   "problems": [],
    "data_complete": true,
    "gate": "fail"
   },
@@ -943,16 +923,10 @@
    "layers": {
     "mirror": true,
     "le2": true,
-    "classic": false,
+    "classic": true,
     "data": true
    },
-   "problems": [
-    "classic check_accountability_effective: got [['_3434', '_3436']], expected [['report_r1', 'accepted_with_exceptions'], ['report_r2', 'accepted_with_exceptions'], ['report_r3', 'accepted_with_exceptions']]",
-    "classic: report_r1 has accountability effective 0 values: []",
-    "classic: report_r2 has accountability effective 0 values: []",
-    "classic: report_r3 has accountability effective 0 values: []",
-    "classic: _3434 has a accountability effective value but is not under assessment"
-   ],
+   "problems": [],
    "data_complete": true,
    "gate": "fail"
   },
