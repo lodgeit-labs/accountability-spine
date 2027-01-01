@@ -1,18 +1,17 @@
-% Accountability Spine v0.5. Experimental constraint candidate; not LodgeiT canon.
+% Accountability Spine v0.6. Experimental constraint candidate; not LodgeiT canon.
 % Rules and queries only. The test scenarios are generated from tests/cases.json;
-% see accountability_spine_v0_5_with_cases.le for a loadable file that has them.
+% see accountability_spine_v0_6_with_cases.le for a loadable file that has them.
 %
-% v0.5 is built on Andrew's direction of 1 January 2027 (D10 to D14) and on the
-% working design recorded in docs/DECISIONS.md as F-a to F-f (proposed).
+% v0.6 replaces the one-list-of-four-results model of v0.5 with TWO results for
+% every report under assessment, each with an OWN value and an EFFECTIVE value:
+%   Accountability: accountable > accepted_with_exceptions > failed
+%   Review:         independent > single_principal > unreviewed
+% The effective value is the weakest of the own value and the effective value
+% of every link the report rests on, across the whole chain (positive rules;
+% negation only in the final summaries).
 %
-% The file has two parts:
-%   CORE              - no country in it. Actors, claims, evidence, review,
-%                       sign-off, exceptions and their acceptance, the chain
-%                       between links, and stage-neutral results.
-%   AUSTRALIAN PROFILE - link names, which links are required, the one-person
-%                       (sole practitioner) declaration, and the display name
-%                       "Lodged, with accepted exceptions" at the lodgement link.
-% No core result name contains the word "lodged".
+% Built on Andrew's decisions D1 to D14 and on the working design W1 to W12
+% (Gemini's review with Fable's additions), which is PROPOSED, not decided.
 
 the target language is: prolog.
 
@@ -33,9 +32,11 @@ the templates are:
     *an evidence item* has traceable provenance,
     *an evidence item* provides valid support for *a claim*,
     *an evidence item* provides traceable support for *a claim*,
+    *a report* has its assessed result linked to *a claim*,
+    *a prior report* has its assessed result support *a claim*,
     *a claim* has stated materiality,
     *a claim* has a recorded preparer,
-    *a claim* has a responsible actor,
+    *a claim* has a responsible person,
     *a claim* has valid supporting evidence,
     *a claim* has traceable supporting evidence,
     *a claim* has evidence level ledger only,
@@ -48,9 +49,12 @@ the templates are:
     *an actor* reviewed *a claim*,
     *an actor* is authorized to review *a claim*,
     *an actor* has a conflict of interest on *a claim*,
-    *an actor* may review *a claim*,
-    *a claim* has a recorded review,
-    *a claim* has a valid independent review,
+    *a claim* has a person review,
+    *a report* has a responsible person sign-off for *a claim*,
+    *a claim* has an independent review,
+    *a claim* is at least single-principal reviewed,
+    *a report* has own review independent,
+    *a report* has own review at least single-principal,
     *an actor* is a person,
     *an actor* is an agent,
     *an actor* signed off *a report*,
@@ -65,52 +69,53 @@ the templates are:
     *a claim* has a validly accepted exception,
     *a report* has a validly accepted exception for the whole report,
     *a claim* has an open exception,
-    *a report* has an accepted exception,
-% --- core: the one-person declaration ---
-    *a report* is declared a one-person job,
-    *an actor* acts on *a report*,
-    *a other actor* acts on *a report*,
-    *a report* has two different people acting on it,
-    *a report* has an inconsistent one-person declaration,
-    *a report* has a one-person declaration without a person,
-    *a report* has a consistent one-person declaration,
-    *a claim* is exempt from independent review,
-% --- core: the chain between links ---
+    *a report* has an open report exception,
+    *a report* has a validly accepted exception,
+% --- core: required minimum review ---
+    *a report* requires review *a level*,
+    *a report* has required review independent,
+    *a report* has required review single-principal,
+    *a report* has required review below independent,
+    *a report* has required review below single-principal,
+% --- core: the chain ---
     *a report* rests on *a prior report*,
-    *a report* has its assessed result linked to *a claim*,
-    *a report* has its assessed result support *a claim*,
-    *a report* is a weaker link,
-    *a report* is a failed link,
-    *a report* is an untrustworthy link,
-    *a report* rests on a weaker link,
-    *a report* rests on a failed link,
-    *a report* rests on an untrustworthy link,
-    *a report* has an unmet link requirement,
-% --- core: claims, results, reasons, notices ---
-    *a claim* is an accountable claim,
-    *a claim* is an accountable claim apart from review,
+    *a report* rests on a report not under assessment,
+    *a report* rests on a report that has effective failure,
+    *a report* has effective failure,
+    *a report* has own accepted exception,
+    *a report* has effective accepted exception,
+    *a report* has own unreviewed claim,
+    *a report* has own single-principal review signal,
+    *a report* has effective unreviewed claim,
+    *a report* has effective single-principal review signal,
+    *a report* has effective ledger-only claim,
+    *a report* has own ledger-only claim,
+% --- core: claims, failures, notices ---
     *a claim* fails accountability with reason *a reason*,
     *a claim* carries notice *a notice*,
     *a report* has a material claim,
-    *a report* has an unaccountable material claim,
+    *a report* has a failing claim,
+    *a report* has own basic failure,
+    *a report* has a material claim that is not independently reviewed,
+    *a report* has a material claim that is not at least single-principal reviewed,
     *a report* has a claim without stated materiality,
-    *a report* has a claim not accountable apart from review,
-    *a report* has a reviewed material claim,
-    *a report* is an accountable report,
-    *a report* is accepted with exceptions,
-    *a report* is prepared but not independently reviewed,
-    *a report* fails accountability on *a claim* with reason *a reason*,
     *a report* is rejected as a whole with reason *a reason*,
+    *a report* fails accountability on *a claim* with reason *a reason*,
     *a report* fails accountability,
     *a report* carries notice on *a claim* with notice *a notice*,
     *a report* has completed required assurance procedures,
+% --- core: trust ---
+    *a report* has own accountability *a value*,
+    *a report* has effective accountability *a value*,
+    *a report* has own review value *a value*,
+    *a report* has effective review value *a value*,
     *a report* is trustworthy,
 % --- Australian profile ---
     *a report* is at link *a link*,
     *a report* is an individual return with no accounts,
+    *a report* is at the tax return link,
     *a report* has a financial statements link,
     *a report* is missing a required prior link,
-    *a report* is at the tax return link,
     *a report* is shown as lodged with accepted exceptions.
 
 the knowledge base accountability_spine includes:
@@ -150,32 +155,40 @@ a claim has an evidence level if
 a claim has an evidence level if
     the claim has evidence level connected system.
 
-a report has a claim with ledger only evidence if
+a report has own ledger-only claim if
     the report contains a claim
     and the claim is material
     and the claim has evidence level ledger only.
 
-% --- 1b. The chain: a claim may cite the assessed result of an earlier link ---
+a report has a claim with ledger only evidence if
+    the report has own ledger-only claim.
 
-a report has its assessed result support a claim if
-    the report has its assessed result linked to the claim
-    and the report is an accountable report.
+% --- 1b. The chain: a claim may cite the assessed result of a report it rests on ---
 
-a report has its assessed result support a claim if
-    the report has its assessed result linked to the claim
-    and the report is accepted with exceptions.
+a report rests on a report not under assessment if
+    the report rests on a prior report
+    and it is not the case that
+        the prior report is under assessment.
+
+a prior report has its assessed result support a claim if
+    the prior report has its assessed result linked to the claim
+    and a report contains the claim
+    and the report rests on the prior report
+    and the prior report is under assessment
+    and it is not the case that
+        the prior report has effective failure.
 
 a claim has valid supporting evidence if
     an evidence item provides valid support for the claim.
 
 a claim has valid supporting evidence if
-    a report has its assessed result support the claim.
+    a prior report has its assessed result support the claim.
 
 a claim has traceable supporting evidence if
     an evidence item provides traceable support for the claim.
 
 a claim has traceable supporting evidence if
-    a report has its assessed result support the claim.
+    a prior report has its assessed result support the claim.
 
 % --- 2. Facts that must be recorded ---
 
@@ -188,10 +201,13 @@ a claim has stated materiality if
 a claim has a recorded preparer if
     an actor prepared the claim.
 
-a claim has a responsible actor if
-    an actor is responsible for the claim.
+a claim has a responsible person if
+    an actor is responsible for the claim
+    and the actor is a person
+    and it is not the case that
+        the actor is an agent.
 
-% --- 2a. Exceptions and their acceptance (F-d) ---
+% --- 2a. Exceptions and their acceptance (W7) ---
 
 an exception is validly accepted if
     an actor accepted the exception
@@ -216,18 +232,41 @@ a claim has an open exception if
     and it is not the case that
         the exception is validly accepted.
 
-a report has an accepted exception if
+a report has an open report exception if
+    the report has accepted exception for the whole report an exception
+    and it is not the case that
+        the exception is validly accepted.
+
+a report has a validly accepted exception if
     the report has a validly accepted exception for the whole report.
 
-a report has an accepted exception if
+a report has a validly accepted exception if
     the report contains a claim
     and the claim is material
     and the claim has a validly accepted exception.
 
-% --- 3. Review, authority and separation of duties ---
+% --- 3. Review levels (W4). Only people count (W6). ---
 
-an actor may review a claim if
-    the actor is authorized to review the claim
+a claim has a person review if
+    an actor reviewed the claim
+    and the actor is a person
+    and it is not the case that
+        the actor is an agent.
+
+a report has a responsible person sign-off for a claim if
+    the report contains the claim
+    and an actor is responsible for the claim
+    and the actor is a person
+    and it is not the case that
+        the actor is an agent
+    and the actor signed off the report.
+
+a claim has an independent review if
+    an actor reviewed the claim
+    and the actor is a person
+    and it is not the case that
+        the actor is an agent
+    and the actor is authorized to review the claim
     and it is not the case that
         the actor prepared the claim
     and it is not the case that
@@ -235,14 +274,41 @@ an actor may review a claim if
     and it is not the case that
         the actor has a conflict of interest on the claim.
 
-a claim has a recorded review if
-    an actor reviewed the claim.
+a claim is at least single-principal reviewed if
+    the claim has a person review.
 
-a claim has a valid independent review if
-    an actor reviewed the claim
-    and the actor may review the claim.
+a claim is at least single-principal reviewed if
+    a report has a responsible person sign-off for the claim.
 
-% --- 3a. People and agents (agents do not count as people) ---
+a report has own review independent if
+    the report has a material claim
+    and it is not the case that
+        the report has a material claim that is not independently reviewed.
+
+a report has a material claim that is not independently reviewed if
+    the report contains a claim
+    and the claim is material
+    and it is not the case that
+        the claim has an independent review.
+
+a report has own review at least single-principal if
+    the report has a material claim
+    and it is not the case that
+        the report has a material claim that is not at least single-principal reviewed.
+
+a report has a material claim that is not at least single-principal reviewed if
+    the report contains a claim
+    and the claim is material
+    and it is not the case that
+        the claim is at least single-principal reviewed.
+
+a report has own unreviewed claim if
+    the report has a material claim that is not at least single-principal reviewed.
+
+a report has own single-principal review signal if
+    the report has own review at least single-principal.
+
+% --- 3a. People and agents ---
 
 a report has been signed off by a person if
     an actor signed off the report
@@ -250,113 +316,32 @@ a report has been signed off by a person if
     and it is not the case that
         the actor is an agent.
 
-% --- 3b. The one-person declaration (D10, F-e) ---
+% --- 4. Required minimum review (W5) ---
 
-an actor acts on a report if
-    the actor is a person
-    and the actor prepared a claim
-    and the report contains the claim.
+a report has required review independent if
+    the report requires review independent.
 
-an actor acts on a report if
-    the actor is a person
-    and the actor is responsible for a claim
-    and the report contains the claim.
-
-an actor acts on a report if
-    the actor is a person
-    and the actor signed off the report.
-
-a other actor acts on a report if
-    the other actor is a person
-    and the other actor prepared a claim
-    and the report contains the claim.
-
-a other actor acts on a report if
-    the other actor is a person
-    and the other actor is responsible for a claim
-    and the report contains the claim.
-
-a other actor acts on a report if
-    the other actor is a person
-    and the other actor signed off the report.
-
-a report has two different people acting on it if
-    an actor acts on the report
-    and a other actor acts on the report
-    and the actor is different from the other actor.
-
-a report has an inconsistent one-person declaration if
-    the report is declared a one-person job
-    and the report has two different people acting on it.
-
-a report has a one-person declaration without a person if
-    the report is declared a one-person job
+a report has required review independent if
+    the report is under assessment
     and it is not the case that
-        an actor acts on the report.
-
-a report has a consistent one-person declaration if
-    the report is declared a one-person job
+        the report requires review single principal
     and it is not the case that
-        the report has an inconsistent one-person declaration
+        the report requires review independent.
+
+a report has required review single-principal if
+    the report requires review single principal.
+
+a report has required review below independent if
+    the report has required review independent
     and it is not the case that
-        the report has a one-person declaration without a person.
+        the report has own review independent.
 
-a claim is exempt from independent review if
-    a report contains the claim
-    and the report has a consistent one-person declaration.
-
-% --- 3c. The chain: a link cannot have a better result than the link it rests on ---
-
-a report is a weaker link if
-    it is not the case that
-        the report is an accountable report
+a report has required review below single-principal if
+    the report has required review single-principal
     and it is not the case that
-        the report is accepted with exceptions.
+        the report has own review at least single-principal.
 
-a report is a failed link if
-    the report fails accountability.
-
-a report is an untrustworthy link if
-    it is not the case that
-        the report is trustworthy.
-
-a report rests on a weaker link if
-    the report rests on a prior report
-    and the prior report is a weaker link.
-
-a report rests on a failed link if
-    the report rests on a prior report
-    and the prior report is a failed link.
-
-a report has an unmet link requirement if
-    the report is missing a required prior link.
-
-a report rests on an untrustworthy link if
-    the report rests on a prior report
-    and the prior report is an untrustworthy link.
-
-% --- 4. Claim-level accountability ---
-
-a claim is an accountable claim if
-    a report contains the claim
-    and the claim has a recorded preparer
-    and the claim has a responsible actor
-    and the claim has an evidence level
-    and the claim has traceable supporting evidence
-    and the claim has a valid independent review
-    and it is not the case that
-        the claim has an open exception.
-
-a claim is an accountable claim apart from review if
-    a report contains the claim
-    and the claim has a recorded preparer
-    and the claim has a responsible actor
-    and the claim has an evidence level
-    and the claim has traceable supporting evidence
-    and it is not the case that
-        the claim has an open exception.
-
-% --- 5. Failure reasons: why a claim is not accountable ---
+% --- 5. Claim-level failure reasons ---
 
 a claim fails accountability with reason materiality_not_stated if
     a report contains the claim
@@ -379,7 +364,7 @@ a claim fails accountability with reason missing_responsible_actor if
     a report contains the claim
     and the claim is material
     and it is not the case that
-        the claim has a responsible actor.
+        the claim has a responsible person.
 
 a claim fails accountability with reason missing_supporting_evidence if
     a report contains the claim
@@ -394,61 +379,12 @@ a claim fails accountability with reason missing_traceable_provenance if
     and it is not the case that
         the claim has traceable supporting evidence.
 
-a claim fails accountability with reason missing_review if
-    a report contains the claim
-    and the claim is material
-    and it is not the case that
-        the claim is exempt from independent review
-    and it is not the case that
-        the claim has a recorded review.
-
-a claim fails accountability with reason unauthorized_reviewer if
-    a report contains the claim
-    and the claim is material
-    and it is not the case that
-        the claim is exempt from independent review
-    and an actor reviewed the claim
-    and it is not the case that
-        the actor is authorized to review the claim
-    and it is not the case that
-        the claim has a valid independent review.
-
-a claim fails accountability with reason self_review_prohibited if
-    a report contains the claim
-    and the claim is material
-    and it is not the case that
-        the claim is exempt from independent review
-    and an actor reviewed the claim
-    and the actor prepared the claim
-    and it is not the case that
-        the claim has a valid independent review.
-
-a claim fails accountability with reason responsible_actor_review_prohibited if
-    a report contains the claim
-    and the claim is material
-    and it is not the case that
-        the claim is exempt from independent review
-    and an actor reviewed the claim
-    and the actor is responsible for the claim
-    and it is not the case that
-        the claim has a valid independent review.
-
-a claim fails accountability with reason reviewer_conflict_of_interest if
-    a report contains the claim
-    and the claim is material
-    and it is not the case that
-        the claim is exempt from independent review
-    and an actor reviewed the claim
-    and the actor has a conflict of interest on the claim
-    and it is not the case that
-        the claim has a valid independent review.
-
 a claim fails accountability with reason unresolved_exception if
     a report contains the claim
     and the claim is material
     and the claim has an open exception.
 
-% --- 6. Notices: reported, but they do not fail the claim ---
+% --- 6. Notices ---
 
 a claim carries notice unusable_evidence_item if
     a report contains the claim
@@ -463,8 +399,8 @@ a claim carries notice ineligible_reviewer if
     and the claim is material
     and an actor reviewed the claim
     and it is not the case that
-        the actor may review the claim
-    and the claim has a valid independent review.
+        the actor is authorized to review the claim
+    and the claim has an independent review.
 
 a claim carries notice unresolved_exception_on_immaterial_claim if
     a report contains the claim
@@ -473,93 +409,19 @@ a claim carries notice unresolved_exception_on_immaterial_claim if
         the claim is material
     and the claim has an open exception.
 
-% --- 7. Report-level facts ---
+% --- 7. Report-level facts and own failures ---
 
 a report has a material claim if
     the report contains a claim
     and the claim is material.
 
-a report has an unaccountable material claim if
-    the report contains a claim
-    and the claim is material
-    and it is not the case that
-        the claim is an accountable claim.
+a report has a failing claim if
+    the report fails accountability on a claim with reason a reason.
 
 a report has a claim without stated materiality if
     the report contains a claim
     and it is not the case that
         the claim has stated materiality.
-
-a report has a claim not accountable apart from review if
-    the report contains a claim
-    and the claim is material
-    and it is not the case that
-        the claim is an accountable claim apart from review.
-
-a report has a reviewed material claim if
-    the report contains a claim
-    and the claim is material
-    and the claim has a valid independent review.
-
-% --- 8. The four results. Each has its own positive definition. ---
-
-a report is an accountable report if
-    the report is under assessment
-    and the report has a material claim
-    and it is not the case that
-        the report has an unaccountable material claim
-    and it is not the case that
-        the report has a claim without stated materiality
-    and it is not the case that
-        the report has an accepted exception
-    and it is not the case that
-        the report rests on a weaker link
-    and it is not the case that
-        the report rests on a failed link
-    and it is not the case that
-        the report has an unmet link requirement
-    and it is not the case that
-        the report has an inconsistent one-person declaration
-    and it is not the case that
-        the report has a one-person declaration without a person.
-
-a report is accepted with exceptions if
-    the report is under assessment
-    and the report has a material claim
-    and the report has an accepted exception
-    and it is not the case that
-        the report has an unaccountable material claim
-    and it is not the case that
-        the report has a claim without stated materiality
-    and it is not the case that
-        the report rests on a weaker link
-    and it is not the case that
-        the report rests on a failed link
-    and it is not the case that
-        the report has an unmet link requirement
-    and it is not the case that
-        the report has an inconsistent one-person declaration
-    and it is not the case that
-        the report has a one-person declaration without a person.
-
-a report is prepared but not independently reviewed if
-    the report is under assessment
-    and the report has a material claim
-    and the report has a consistent one-person declaration
-    and it is not the case that
-        the report has a claim not accountable apart from review
-    and it is not the case that
-        the report has a claim without stated materiality
-    and it is not the case that
-        the report has an accepted exception
-    and it is not the case that
-        the report has a reviewed material claim
-    and it is not the case that
-        the report rests on a failed link
-    and it is not the case that
-        the report has an unmet link requirement.
-
-% --- 9. Failure and rejection ---
 
 a report fails accountability on a claim with reason a reason if
     the report is under assessment
@@ -571,66 +433,183 @@ a report is rejected as a whole with reason missing_material_claim if
     and it is not the case that
         the report has a material claim.
 
-a report is rejected as a whole with reason one_person_declaration_inconsistent if
+a report is rejected as a whole with reason review_below_required_minimum if
     the report is under assessment
-    and the report has an inconsistent one-person declaration.
+    and the report has required review below independent.
 
-a report is rejected as a whole with reason one_person_declaration_without_a_person if
+a report is rejected as a whole with reason review_below_required_minimum if
     the report is under assessment
-    and the report has a one-person declaration without a person.
+    and the report has required review below single-principal.
+
+a report is rejected as a whole with reason unresolved_report_exception if
+    the report is under assessment
+    and the report has an open report exception.
+
+a report is rejected as a whole with reason rests_on_unassessed_link if
+    the report is under assessment
+    and the report rests on a report not under assessment.
+
+a report has own basic failure if
+    the report has a failing claim.
+
+a report has own basic failure if
+    the report has a claim without stated materiality.
+
+a report has own basic failure if
+    the report is rejected as a whole with reason a reason.
+
+% --- 8. Positive carry-forward (W2, W3). No negation in this block. ---
+
+a report has own accountability failed if
+    the report has own basic failure.
+
+a report has effective failure if
+    the report has own accountability failed.
+
+a report has effective failure if
+    the report rests on a prior report
+    and the prior report has effective failure.
+
+a report rests on a report that has effective failure if
+    the report rests on a prior report
+    and the prior report has effective failure.
+
+a report has own accountability accepted with exceptions if
+    the report is under assessment
+    and it is not the case that
+        the report has own basic failure
+    and the report has a validly accepted exception.
+
+a report has own accepted exception if
+    the report has own accountability accepted with exceptions.
+
+a report has effective accepted exception if
+    the report has own accepted exception.
+
+a report has effective accepted exception if
+    the report rests on a prior report
+    and the prior report has effective accepted exception.
+
+a report has own review value unreviewed if
+    the report is under assessment
+    and it is not the case that
+        the report has own review at least single-principal.
+
+a report has own review value single-principal if
+    the report is under assessment
+    and the report has own review at least single-principal
+    and it is not the case that
+        the report has own review independent.
+
+a report has own review value independent if
+    the report is under assessment
+    and the report has own review independent.
+
+a report has effective unreviewed claim if
+    the report has own review value unreviewed.
+
+a report has effective unreviewed claim if
+    the report rests on a prior report
+    and the prior report has effective unreviewed claim.
+
+a report has effective single-principal review signal if
+    the report has own review value single-principal.
+
+a report has effective single-principal review signal if
+    the report rests on a prior report
+    and the prior report has effective single-principal review signal.
+
+a report has effective ledger-only claim if
+    the report has own ledger-only claim.
+
+a report has effective ledger-only claim if
+    the report rests on a prior report
+    and the prior report has effective ledger-only claim.
+
+% --- 9. Final summaries: negation only over the positive predicates above ---
+
+a report has own accountability accountable if
+    the report is under assessment
+    and it is not the case that
+        the report has own accountability failed
+    and it is not the case that
+        the report has own accountability accepted with exceptions.
+
+a report has effective accountability accountable if
+    the report is under assessment
+    and it is not the case that
+        the report has effective accountability failed
+    and it is not the case that
+        the report has effective accountability accepted with exceptions.
+
+a report has effective accountability failed if
+    the report is under assessment
+    and the report has effective failure.
+
+a report has effective accountability accepted with exceptions if
+    the report is under assessment
+    and it is not the case that
+        the report has effective accountability failed
+    and the report has effective accepted exception.
+
+a report has effective review value unreviewed if
+    the report is under assessment
+    and the report has effective unreviewed claim.
+
+a report has effective review value single-principal if
+    the report is under assessment
+    and it is not the case that
+        the report has effective review value unreviewed
+    and the report has effective single-principal review signal.
+
+a report has effective review value independent if
+    the report is under assessment
+    and it is not the case that
+        the report has effective review value unreviewed
+    and it is not the case that
+        the report has effective review value single-principal.
+
+% --- 10. Effective failure from a link (reported as its own reason) ---
 
 a report is rejected as a whole with reason rests_on_failed_link if
     the report is under assessment
-    and the report rests on a failed link.
-
-a report is rejected as a whole with reason missing_required_prior_link if
-    the report is under assessment
-    and the report is missing a required prior link.
-
-a report is rejected as a whole with reason rests_on_weaker_link if
-    the report is under assessment
-    and the report rests on a weaker link
-    and it is not the case that
-        the report has a consistent one-person declaration.
+    and the report rests on a report that has effective failure.
 
 a report fails accountability if
-    the report fails accountability on a claim with reason a reason.
+    the report has own basic failure.
 
 a report fails accountability if
-    the report is rejected as a whole with reason a reason.
+    the report is rejected as a whole with reason rests_on_unassessed_link.
+
+a report fails accountability if
+    the report is rejected as a whole with reason rests_on_failed_link.
 
 a report carries notice on a claim with notice a notice if
     the report is under assessment
     and the report contains the claim
     and the claim carries notice the notice.
 
-% --- 10. Trust: derived, never asserted ---
+% --- 11. Trust: derived, never asserted (W8) ---
 
 a report is trustworthy if
-    the report is an accountable report
-    and the report has completed required assurance procedures
+    the report is under assessment
+    and the report has effective accountability accountable
+    and the report has effective review value independent
     and the report has been signed off by a person
+    and the report has completed required assurance procedures
     and it is not the case that
-        the report has a claim with ledger only evidence
-    and it is not the case that
-        the report rests on an untrustworthy link.
+        the report has effective ledger-only claim.
 
 % =====================================================================
-% AUSTRALIAN PROFILE. On top of the core. Names, required links, display.
+% AUSTRALIAN PROFILE. On top of the core.
 % =====================================================================
 
-% Link names used by the Australian profile: source_records, ledger,
-% financial_statements, tax_return, lodgement. A report is "at link <name>".
-
-% A tax return rests on financial statements, unless the report is an
-% individual return with no accounts (D12).
+a report is at the tax return link if
+    the report is at link tax return.
 
 a report has a financial statements link if
     the report rests on a prior report
     and the prior report is at link financial statements.
-
-a report is at the tax return link if
-    the report is at link tax return.
 
 a report is missing a required prior link if
     the report is at the tax return link
@@ -639,12 +618,13 @@ a report is missing a required prior link if
     and it is not the case that
         the report has a financial statements link.
 
-% Display name: "Lodged, with accepted exceptions" is shown at the lodgement
-% link only, for a report whose core result is accepted with exceptions.
+a report is rejected as a whole with reason missing_required_prior_link if
+    the report is under assessment
+    and the report is missing a required prior link.
 
 a report is shown as lodged with accepted exceptions if
     the report is at link lodgement
-    and the report is accepted with exceptions.
+    and the report has effective accountability accepted with exceptions.
 
 % =====================================================================
 % SCENARIOS. GENERATED from tests/cases.json by tests/run_all_layers.py.
@@ -865,6 +845,7 @@ scenario d2_responsible_actor_reviews is:
     dave prepared claim c1.
     dave is a person.
     alice reviewed claim c1.
+    alice is authorized to review claim c1.
 
 scenario d3_materiality_not_stated is:
     report r1 is under assessment.
@@ -1301,7 +1282,7 @@ scenario ae_report_accepted_exception_no_material_claim is:
     exception x1 has acceptance reason commercial judgement.
     alice is a person.
 
-scenario sp_agent_prepares_sole_practitioner_signs is:
+scenario sp_agent_prepares_practitioner_signs is:
     report r1 is under assessment.
     report r1 contains claim c1.
     claim c1 is material.
@@ -1318,30 +1299,9 @@ scenario sp_agent_prepares_sole_practitioner_signs is:
     claim c1 has evidence level document held.
     clawdog ingestor v1 prepared claim c1.
     alice signed off report r1.
-    report r1 is declared a one-person job.
+    report r1 requires review single principal.
 
-scenario sp_sole_practitioner_independent_review is:
-    report r1 is under assessment.
-    report r1 contains claim c1.
-    claim c1 is material.
-    alice prepared claim c1.
-    alice is responsible for claim c1.
-    evidence e1 is linked to claim c1.
-    evidence e1 is valid.
-    evidence e1 has source xero gl export batch 44.
-    evidence e1 has timestamp timestamp 20261204 090000 z.
-    evidence e1 has system or actor clawdog ingestor v1.
-    bob reviewed claim c1.
-    bob is authorized to review claim c1.
-    report r1 has completed required assurance procedures.
-    alice is a person.
-    clawdog ingestor v1 is an agent.
-    bob is a person.
-    claim c1 has evidence level document held.
-    report r1 is declared a one-person job.
-    alice signed off report r1.
-
-scenario sp_two_people_act is:
+scenario sp_single_principal_with_independent_review is:
     report r1 is under assessment.
     report r1 contains claim c1.
     claim c1 is material.
@@ -1360,45 +1320,69 @@ scenario sp_two_people_act is:
     bob is a person.
     claim c1 has evidence level document held.
     bob signed off report r1.
-    report r1 is declared a one-person job.
+    report r1 requires review single principal.
+
+scenario sp_two_people_act_not_a_failure is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    report r1 requires review single principal.
+    alice signed off report r1.
+
+scenario sp_agent_sole_no_review is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    report r1 requires review single principal.
+    clawdog ingestor v1 prepared claim c1.
     alice signed off report r1.
 
 scenario sp_agent_declared_sole_practitioner is:
     report r1 is under assessment.
     report r1 contains claim c1.
     claim c1 is material.
-    clawdog ingestor v1 prepared claim c1.
-    evidence e1 is linked to claim c1.
-    evidence e1 is valid.
-    evidence e1 has source xero gl export batch 44.
-    evidence e1 has timestamp timestamp 20261204 090000 z.
-    evidence e1 has system or actor clawdog ingestor v1.
-    clawdog ingestor v1 is an agent.
-    claim c1 has evidence level document held.
-    report r1 has completed required assurance procedures.
-    report r1 is declared a one-person job.
-
-scenario sp_inconsistent_with_valid_review is:
-    report r1 is under assessment.
-    report r1 contains claim c1.
-    claim c1 is material.
     alice prepared claim c1.
-    alice is responsible for claim c1.
     evidence e1 is linked to claim c1.
     evidence e1 is valid.
     evidence e1 has source xero gl export batch 44.
     evidence e1 has timestamp timestamp 20261204 090000 z.
     evidence e1 has system or actor clawdog ingestor v1.
-    bob reviewed claim c1.
-    bob is authorized to review claim c1.
     report r1 has completed required assurance procedures.
     alice is a person.
     clawdog ingestor v1 is an agent.
     bob is a person.
     claim c1 has evidence level document held.
-    bob signed off report r1.
-    report r1 is declared a one-person job.
+    clawdog ingestor v1 prepared claim c1.
+    clawdog ingestor v1 is responsible for claim c1.
     alice signed off report r1.
+    report r1 requires review single principal.
 
 scenario sp_declared_missing_evidence is:
     report r1 is under assessment.
@@ -1411,7 +1395,7 @@ scenario sp_declared_missing_evidence is:
     clawdog ingestor v1 is an agent.
     bob is a person.
     claim c1 has evidence level document held.
-    report r1 is declared a one-person job.
+    report r1 requires review single principal.
     alice signed off report r1.
 
 scenario sp_sole_unresolved_exception is:
@@ -1430,11 +1414,11 @@ scenario sp_sole_unresolved_exception is:
     clawdog ingestor v1 is an agent.
     bob is a person.
     claim c1 has evidence level document held.
-    report r1 is declared a one-person job.
+    report r1 requires review single principal.
     alice signed off report r1.
     claim c1 has unresolved exception exception x1.
 
-scenario sp_immaterial_sole_claim_in_accepted_report is:
+scenario sp_immaterial_claim_in_accepted_report is:
     report r1 is under assessment.
     report r1 contains claim c1.
     claim c1 is material.
@@ -1454,7 +1438,7 @@ scenario sp_immaterial_sole_claim_in_accepted_report is:
     claim c1 has evidence level document held.
     report r1 contains claim c2.
     claim c2 is immaterial.
-    report r1 is declared a one-person job.
+    report r1 requires review single principal.
     claim c1 has accepted exception exception x1.
     alice accepted exception x1.
     exception x1 has acceptance reason commercial judgement.
@@ -1708,7 +1692,7 @@ scenario ch_rests_on_accepted_with_exceptions is:
     report r2 has completed required assurance procedures.
     report r2 rests on report r1.
 
-scenario ch_rests_on_untrustworthy_link is:
+scenario ch_rests_on_unsigned_link is:
     report r1 is under assessment.
     report r1 contains claim c1.
     claim c1 is material.
@@ -1739,7 +1723,7 @@ scenario ch_rests_on_untrustworthy_link is:
     report r2 has completed required assurance procedures.
     report r2 rests on report r1.
 
-scenario ch_rests_on_prepared_not_reviewed is:
+scenario ch_rests_on_single_principal_link is:
     report r1 is under assessment.
     report r1 contains claim c1.
     claim c1 is material.
@@ -1755,18 +1739,14 @@ scenario ch_rests_on_prepared_not_reviewed is:
     clawdog ingestor v1 is an agent.
     bob is a person.
     claim c1 has evidence level document held.
-    report r1 is declared a one-person job.
+    report r1 requires review single principal.
     alice signed off report r1.
     report r2 is under assessment.
     report r2 contains claim c2.
     claim c2 is material.
     alice prepared claim c2.
     alice is responsible for claim c2.
-    evidence e2 is linked to claim c2.
-    evidence e2 is valid.
-    evidence e2 has source xero gl export batch 44.
-    evidence e2 has timestamp timestamp 20261204 090000 z.
-    evidence e2 has system or actor clawdog ingestor v1.
+    report r1 has its assessed result linked to claim c2.
     bob reviewed claim c2.
     bob is authorized to review claim c2.
     claim c2 has evidence level document held.
@@ -1954,6 +1934,501 @@ scenario nt_unresolved_exception_on_immaterial_claim is:
     claim c2 is immaterial.
     claim c2 has unresolved exception exception x2.
 
+scenario p1_one_person_two_claims_one_reviewed is:
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    report r1 is under assessment.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has evidence level document held.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source src.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 contains claim c2.
+    claim c2 is material.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    claim c2 has evidence level document held.
+    evidence e2 is linked to claim c2.
+    evidence e2 is valid.
+    evidence e2 has source src.
+    evidence e2 has timestamp timestamp 20261204 090000 z.
+    evidence e2 has system or actor clawdog ingestor v1.
+    report r1 requires review single principal.
+
+scenario p2_one_person_unreviewed_accepted_exception is:
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    report r1 is under assessment.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has evidence level document held.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source src.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    claim c1 has accepted exception ex 1.
+    alice accepted ex 1.
+    ex 1 has acceptance reason immaterial timing difference.
+    report r1 requires review single principal.
+
+scenario p3_one_person_reviewed_rests_on_single_principal is:
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    report r1 is under assessment.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has evidence level document held.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source src.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c2.
+    bob is authorized to review claim c2.
+    report r2 is under assessment.
+    alice signed off report r2.
+    report r2 has completed required assurance procedures.
+    report r2 requires review single principal.
+    report r2 rests on report r1.
+    report r2 contains claim c2.
+    claim c2 is material.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    claim c2 has evidence level document held.
+    evidence e2 is linked to claim c2.
+    evidence e2 is valid.
+    evidence e2 has source src.
+    evidence e2 has timestamp timestamp 20261204 090000 z.
+    evidence e2 has system or actor clawdog ingestor v1.
+    report r1 requires review single principal.
+
+scenario p4_clean_report_rests_on_accepted_with_exceptions is:
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    report r1 is under assessment.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has evidence level document held.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source src.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    claim c1 has accepted exception ex 1.
+    alice accepted ex 1.
+    ex 1 has acceptance reason r.
+    report r2 is under assessment.
+    alice signed off report r2.
+    report r2 has completed required assurance procedures.
+    report r2 contains claim c2.
+    claim c2 is material.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    claim c2 has evidence level document held.
+    evidence e2 is linked to claim c2.
+    evidence e2 is valid.
+    evidence e2 has source src.
+    evidence e2 has timestamp timestamp 20261204 090000 z.
+    evidence e2 has system or actor clawdog ingestor v1.
+    bob reviewed claim c2.
+    bob is authorized to review claim c2.
+    report r2 rests on report r1.
+
+scenario p5_one_person_chain_cites_prior_result_only is:
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    report r1 is under assessment.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has evidence level document held.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source src.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 requires review single principal.
+    report r2 is under assessment.
+    alice signed off report r2.
+    report r2 has completed required assurance procedures.
+    report r2 requires review single principal.
+    report r2 contains claim c2.
+    claim c2 is material.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    claim c2 has evidence level document held.
+    report r1 has its assessed result linked to claim c2.
+    report r2 rests on report r1.
+
+scenario p8_report_exception_accepted_by_agent_no_reason is:
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    report r1 is under assessment.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has evidence level document held.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source src.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has accepted exception for the whole report ex 9.
+    clawdog ingestor v1 accepted ex 9.
+
+scenario p9_cites_ledger_only_prior_without_rests_on is:
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    report r1 is under assessment.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source src.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    claim c1 has evidence level ledger only.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r2 is under assessment.
+    alice signed off report r2.
+    report r2 has completed required assurance procedures.
+    report r2 contains claim c2.
+    claim c2 is material.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    claim c2 has evidence level document held.
+    report r1 has its assessed result linked to claim c2.
+    bob reviewed claim c2.
+    bob is authorized to review claim c2.
+
+scenario p12_tax_return_rests_on_unassessed_statements is:
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    report r1 is under assessment.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has evidence level document held.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source src.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r0 is at link financial statements.
+    report r1 is at link tax return.
+    report r1 rests on report r0.
+    report r1 requires review single principal.
+
+scenario p6_claim_cites_its_own_report is:
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    report r1 is under assessment.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has evidence level document held.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source src.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has its assessed result linked to claim c1.
+
+scenario p7_two_reports_rest_on_each_other is:
+    alice is a person.
+    bob is a person.
+    clawdog ingestor v1 is an agent.
+    report r1 is under assessment.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has evidence level document held.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source src.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r2 is under assessment.
+    alice signed off report r2.
+    report r2 has completed required assurance procedures.
+    report r2 contains claim c2.
+    claim c2 is material.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    claim c2 has evidence level document held.
+    evidence e2 is linked to claim c2.
+    evidence e2 is valid.
+    evidence e2 has source src.
+    evidence e2 has timestamp timestamp 20261204 090000 z.
+    evidence e2 has system or actor clawdog ingestor v1.
+    bob reviewed claim c2.
+    bob is authorized to review claim c2.
+    report r2 rests on report r1.
+    report r1 rests on report r2.
+
+scenario ch3_exception_carries_across_three_links is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    claim c1 has accepted exception exception x1.
+    alice accepted exception x1.
+    exception x1 has acceptance reason commercial judgement.
+    report r2 is under assessment.
+    report r2 contains claim c2.
+    claim c2 is material.
+    alice prepared claim c2.
+    alice is responsible for claim c2.
+    evidence e2 is linked to claim c2.
+    evidence e2 is valid.
+    evidence e2 has source xero gl export batch 44.
+    evidence e2 has timestamp timestamp 20261204 090000 z.
+    evidence e2 has system or actor clawdog ingestor v1.
+    bob reviewed claim c2.
+    bob is authorized to review claim c2.
+    claim c2 has evidence level document held.
+    bob signed off report r2.
+    report r2 has completed required assurance procedures.
+    report r2 rests on report r1.
+    report r3 is under assessment.
+    report r3 contains claim c3.
+    claim c3 is material.
+    alice prepared claim c3.
+    alice is responsible for claim c3.
+    evidence e3 is linked to claim c3.
+    evidence e3 is valid.
+    evidence e3 has source xero gl export batch 44.
+    evidence e3 has timestamp timestamp 20261204 090000 z.
+    evidence e3 has system or actor clawdog ingestor v1.
+    bob reviewed claim c3.
+    bob is authorized to review claim c3.
+    claim c3 has evidence level document held.
+    bob signed off report r3.
+    report r3 has completed required assurance procedures.
+    report r3 rests on report r2.
+
+scenario fw_firm_job_only_single_principal_review is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    bob reviewed claim c1.
+    report r1 requires review independent.
+
+scenario ag_agent_only_reviewer is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    clawdog ingestor v1 reviewed claim c1.
+    clawdog ingestor v1 is authorized to review claim c1.
+    alice is responsible for claim c1.
+
+scenario ag_agent_responsible_actor is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    clawdog ingestor v1 is responsible for claim c1.
+
+scenario cov_evidence_not_valid is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+
+scenario cov_acceptance_person_and_agent_same is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    alice is an agent.
+    claim c1 has accepted exception exception x1.
+    alice accepted exception x1.
+    exception x1 has acceptance reason commercial judgement.
+
+scenario cov_acceptance_untyped_actor is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    alice is responsible for claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob reviewed claim c1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    claim c1 has accepted exception exception x1.
+    dave accepted exception x1.
+    exception x1 has acceptance reason commercial judgement.
+
+scenario cov_authorized_preparer_reviews is:
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    alice prepared claim c1.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero gl export batch 44.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor clawdog ingestor v1.
+    bob is authorized to review claim c1.
+    report r1 has completed required assurance procedures.
+    alice is a person.
+    clawdog ingestor v1 is an agent.
+    bob is a person.
+    claim c1 has evidence level document held.
+    bob signed off report r1.
+    dave is responsible for claim c1.
+    dave is a person.
+    alice reviewed claim c1.
+    alice is authorized to review claim c1.
+
 scenario dg_materiality_contradictory is:
     report r1 is under assessment.
     report r1 contains claim c1.
@@ -2020,8 +2495,17 @@ scenario dg_malformed_value is:
 % QUERIES
 % =====================================================================
 
-query check_accountable is:
-    which report is an accountable report.
+query check_accountability_own is:
+    which report has own accountability which value.
+
+query check_accountability_effective is:
+    which report has effective accountability which value.
+
+query check_review_own is:
+    which report has own review value which value.
+
+query check_review_effective is:
+    which report has effective review value which value.
 
 query check_trustworthy is:
     which report is trustworthy.
@@ -2037,12 +2521,6 @@ query check_failed_reports is:
 
 query check_notices is:
     which report carries notice on which claim with notice which notice.
-
-query check_accepted_with_exceptions is:
-    which report is accepted with exceptions.
-
-query check_prepared_not_reviewed is:
-    which report is prepared but not independently reviewed.
 
 query check_shown_as_lodged is:
     which report is shown as lodged with accepted exceptions.

@@ -1,5 +1,5 @@
 # GENERATED from tests/cases.json (case ak_agent_reviewer_person_signoff) by tests/run_all_layers.py. Do not edit by hand.
-# An agent reviews; a person signs off.
+# An agent reviews; a person (not responsible for the claim) signs off.
 @prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .

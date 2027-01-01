@@ -25,3 +25,4 @@ ex:claim_c1 acct:evidenceLevel acct:documentHeld .
 ex:report_r1 acct:signedOffBy ex:bob .
 ex:claim_c1 acct:preparedBy ex:dave .
 ex:claim_c1 acct:reviewedBy ex:alice .
+ex:claim_c1 acct:authorizedReviewer ex:alice .

@@ -8,7 +8,7 @@ Layers
   rules   Logical English rules, run in a Logical English engine.
           --le2 <folder>      Logical English 2 (primary)
           --classic <folder>  the original Logical English engine
-  mirror  tests/mirror_v0_5.pl, the same rules restated in plain Prolog.
+  mirror  tests/mirror_v0_6.pl, the same rules restated in plain Prolog.
           It catches engine faults. It is not independent proof of the rules.
   data    rdf/shapes, the SHACL data gate. It checks that the input is
           complete and well formed. It does not decide accountability.
@@ -59,28 +59,30 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CASES = HERE / "cases.json"
-LE_RULES = ROOT / "le" / "accountability_spine_v0_5.le"
-LE_WITH_CASES = ROOT / "le" / "accountability_spine_v0_5_with_cases.le"
-MIRROR = HERE / "mirror_v0_5.pl"
+LE_RULES = ROOT / "le" / "accountability_spine_v0_6.le"
+LE_WITH_CASES = ROOT / "le" / "accountability_spine_v0_6_with_cases.le"
+MIRROR = HERE / "mirror_v0_6.pl"
 SHAPES = ROOT / "rdf" / "shapes" / "accountability-spine.shacl.ttl"
 ONTOLOGY = ROOT / "rdf" / "ontology" / "accountability-spine.ttl"
 EXAMPLES = ROOT / "rdf" / "examples"
 NS = "https://lodgeit.org/ns/accountability-spine#"
 EX = "https://lodgeit.org/examples/accountability-spine/"
 
-QUERIES = ["check_accountable", "check_trustworthy", "check_failure_reasons",
+QUERIES = ["check_accountability_own", "check_accountability_effective", "check_review_own",
+           "check_review_effective", "check_trustworthy", "check_failure_reasons",
            "check_report_failure_reasons", "check_failed_reports", "check_notices",
-           "check_accepted_with_exceptions", "check_prepared_not_reviewed", "check_shown_as_lodged"]
+           "check_shown_as_lodged"]
 # Words of each query's template. In an LE2 answer, the other items are the arguments.
 TEMPLATE_WORDS = {
-    "check_accountable": {"is", "an", "accountable", "report"},
+    "check_accountability_own": {"has", "own", "accountability"},
+    "check_accountability_effective": {"has", "effective", "accountability"},
+    "check_review_own": {"has", "own", "review", "value"},
+    "check_review_effective": {"has", "effective", "review", "value"},
     "check_trustworthy": {"is", "trustworthy"},
     "check_failure_reasons": {"fails", "accountability", "on", "with", "reason"},
     "check_report_failure_reasons": {"is", "rejected", "as", "a", "whole", "with", "reason"},
     "check_failed_reports": {"fails", "accountability"},
     "check_notices": {"carries", "notice", "on", "with"},
-    "check_accepted_with_exceptions": {"is", "accepted", "with", "exceptions"},
-    "check_prepared_not_reviewed": {"is", "prepared", "but", "not", "independently", "reviewed"},
     "check_shown_as_lodged": {"is", "shown", "as", "lodged", "with", "accepted", "exceptions"},
 }
 ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z$")
@@ -108,7 +110,7 @@ LE_SENTENCES = {
     "accepted": "{0} accepted {1}.",
     "acceptance_reason": "{0} has acceptance reason {1}.",
     "evidence_level": "{0} has evidence level {1}.",
-    "one_person_job": "{0} is declared a one-person job.",
+    "required_review": "{0} requires review {1}.",
     "person": "{0} is a person.",
     "agent": "{0} is an agent.",
     "signed_off": "{0} signed off {1}.",
@@ -217,8 +219,8 @@ def turtle(case: dict) -> str:
             typ(a[0], "Actor"); typ(a[1], "Exception"); triples.append((a[1], "acct:acceptedBy", node(a[0])))
         elif k == "acceptance_reason":
             typ(a[0], "Exception"); triples.append((a[0], "acct:acceptanceReason", node(a[1])))
-        elif k == "one_person_job":
-            typ(a[0], "Report"); triples.append((a[0], "acct:onePersonDeclaration", "true"))
+        elif k == "required_review":
+            typ(a[0], "Report"); triples.append((a[0], "acct:requiredReview", '"' + a[1] + '"'))
         elif k == "rests_on":
             typ(a[0], "Report"); typ(a[1], "Report"); triples.append((a[0], "acct:restsOn", node(a[1])))
         elif k == "assessed_result_linked":
@@ -251,7 +253,7 @@ def turtle(case: dict) -> str:
 # ---------------------------------------------------------------- layers
 
 def norm(atom: str) -> str:
-    return atom.strip().strip("'").replace(" ", "_")
+    return re.sub(r"_+", "_", atom.strip().strip("'").replace(" ", "_").replace("-", "_"))
 
 
 def parse_terms(term: str, query: str) -> list[list[str]]:
@@ -391,18 +393,52 @@ def run_shacl(cases: list[dict]) -> dict:
 
 # ---------------------------------------------------------------- checks
 
+def pairs(d: dict) -> list[list[str]]:
+    return sorted([[k, v] for k, v in d.items()])
+
+
 def expected_rules(case: dict) -> dict:
     e = case["expected"]
     failed = sorted({f[0] for f in e["failures"]} | {f[0] for f in e["report_failures"]})
-    return {"check_accountable": sorted([r] for r in e["accountable"]),
+    return {"check_accountability_own": pairs(e["accountability_own"]),
+            "check_accountability_effective": pairs(e["accountability_effective"]),
+            "check_review_own": pairs(e["review_own"]),
+            "check_review_effective": pairs(e["review_effective"]),
             "check_trustworthy": sorted([r] for r in e["trustworthy"]),
-            "check_accepted_with_exceptions": sorted([r] for r in e.get("accepted_with_exceptions", [])),
-            "check_prepared_not_reviewed": sorted([r] for r in e.get("prepared_not_reviewed", [])),
-            "check_shown_as_lodged": sorted([r] for r in e.get("shown_as_lodged", [])),
             "check_failure_reasons": sorted(e["failures"]),
             "check_report_failure_reasons": sorted(e["report_failures"]),
             "check_failed_reports": [[r] for r in failed],
-            "check_notices": sorted(e["notices"])}
+            "check_notices": sorted(e["notices"]),
+            "check_shown_as_lodged": sorted([r] for r in e.get("shown_as_lodged", []))}
+
+
+def gate_chain_violations(case: dict) -> list[list[str]]:
+    """Data violations the SHACL shapes cannot express: cycles in the input graph (W10)."""
+    out = set()
+    contains = {(f[1], f[2]) for f in case["facts"] if f[0] == "contains"}
+    cites = [(f[1], f[2]) for f in case["facts"] if f[0] == "assessed_result_linked"]
+    for report, claim in cites:
+        if (report, claim) in contains:
+            out.add((claim, "self_citation"))
+    rests = {}
+    for f in case["facts"]:
+        if f[0] == "rests_on":
+            rests.setdefault(f[1], set()).add(f[2])
+    state = {}
+
+    def visit(n):
+        state[n] = 1
+        for m in rests.get(n, ()):
+            if state.get(m) == 1:
+                return True
+            if state.get(m) is None and visit(m):
+                return True
+        state[n] = 2
+        return False
+
+    if any(state.get(n) is None and visit(n) for n in list(rests)):
+        out.add((sorted(rests)[0], "circular_chain"))
+    return sorted([list(x) for x in out])
 
 
 def vocabulary_problems(doc: dict) -> list[str]:
@@ -431,10 +467,19 @@ def vocabulary_problems(doc: dict) -> list[str]:
     same("RDF vocabulary ReportFailureReason terms", re.findall(r"^acct:(\w+) a acct:ReportFailureReason ", onto, re.M), [camel(x) for x in v["report_failure_reasons"]])
     same("RDF vocabulary Notice terms", re.findall(r"^acct:(\w+) a acct:Notice ", onto, re.M), [camel(x) for x in v["notices"]])
     shapes = SHAPES.read_text(encoding="utf-8")
-    same("SHACL violation codes", re.findall(r'acct:violationCode "(\w+)"', shapes), v["data_violations"])
+    gate_only = {"self_citation", "circular_chain"}
+    same("SHACL violation codes", re.findall(r'acct:violationCode "(\w+)"', shapes),
+         [x for x in v["data_violations"] if x not in gate_only])
     for msg_code in re.findall(r'sh:message "(\w+):', shapes):
         if msg_code not in v["data_violations"]:
             problems.append("SHACL message uses a code that is not in the vocabulary: %s" % msg_code)
+    for label, names, pat in (
+        (".le accountability values", v["accountability_values"], r"has (?:own|effective) accountability (accepted with exceptions|\w+) if"),
+        (".le review values", v["review_values"], r"has (?:own|effective) review value ([\w-]+) if"),
+        (".le required review values", v["required_review_values"], r"requires review (single.principal|independent)")):
+        found = {x.replace("-", "_").replace(" ", "_").replace("__", "_") for x in re.findall(pat, le)}
+        if found != set(names):
+            problems.append("%s: has %s, vocabulary says %s" % (label, sorted(found), sorted(names)))
     used = {"claim_failure_reasons": set(), "report_failure_reasons": set(), "notices": set(), "data_violations": set()}
     for c in doc["cases"]:
         e = c["expected"]
@@ -491,18 +536,28 @@ def main() -> int:
 
         layers: dict[str, dict] = {}
         warnings: list[str] = []
+        blocked = {c["id"] for c in cases if c["expected"].get("rules_skipped")}
+        rule_cases = [c for c in cases if c["id"] not in blocked]
+        for cid in sorted(blocked):
+            print("rules skipped for %s: the data gate rejects the input (W10)" % cid, file=sys.stderr if a.json else sys.stdout)
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             le_file = tmp / "cases.le"
-            le_file.write_text(le_with_cases(rules, cases), encoding="utf-8", newline="\n")
+            le_file.write_text(le_with_cases(rules, rule_cases), encoding="utf-8", newline="\n")
             cases_pl = tmp / "cases.pl"
-            cases_pl.write_text(mirror_cases(cases), encoding="utf-8", newline="\n")
+            cases_pl.write_text(mirror_cases(rule_cases), encoding="utf-8", newline="\n")
             layers["mirror"] = run_mirror(cases_pl)
             if a.le2:
-                layers["le2"], warnings = run_le2(Path(a.le2).resolve(), le_file, [c["id"] for c in cases])
+                layers["le2"], warnings = run_le2(Path(a.le2).resolve(), le_file, [c["id"] for c in rule_cases])
             if a.classic:
                 layers["classic"] = run_classic(Path(a.classic).resolve(), le_file)
         data = run_shacl(cases)
+        for cid, v in data.items():
+            gate = gate_chain_violations(next(c for c in cases if c["id"] == cid))
+            if gate:
+                data[cid] = sorted([list(x) for x in set(map(tuple, v)) | set(map(tuple, gate))])
+        # the generated with_cases file keeps every case (the rules never see the blocked ones at run time)
+        generated[LE_WITH_CASES] = le_with_cases(rules, [c for c in all_cases if not c["expected"].get("rules_skipped")])
     except Tooling as e:
         print("TOOLING ERROR: %s" % e, file=sys.stderr)
         return 2
@@ -512,6 +567,16 @@ def main() -> int:
     for c in cases:
         want = expected_rules(c)
         row = {"id": c["id"], "title": c["title"], "layers": {}, "problems": []}
+        if c["expected"].get("rules_skipped"):
+            for name in layers:
+                row["layers"][name] = True
+            want_data = sorted(c["expected"]["data_violations"])
+            row["layers"]["data"] = data[c["id"]] == want_data
+            if not row["layers"]["data"]:
+                row["problems"].append("data gate: got %s, expected %s" % (data[c["id"]], want_data))
+            row["gate"] = "blocked at the data gate; rules skipped"
+            rows.append(row)
+            continue
         for name, results in layers.items():
             got = results.get(c["id"])
             if got is None or any(q not in got for q in QUERIES):
@@ -522,19 +587,23 @@ def main() -> int:
             row["layers"][name] = not diffs
             for q in diffs:
                 row["problems"].append("%s %s: got %s, expected %s" % (name, q, got[q], want[q]))
-            # check 4: every report under assessment is in exactly one state
+            # check 4: every report under assessment has exactly one own and one effective value
+            # on each of the two results (W1, W2)
             under = sorted({f[1] for f in c["facts"] if f[0] == "under_assessment"})
-            acc = {r[0] for r in got["check_accountable"]}
-            accx = {r[0] for r in got["check_accepted_with_exceptions"]}
-            pnr = {r[0] for r in got["check_prepared_not_reviewed"]}
-            failed = {r[0] for r in got["check_failed_reports"]}
-            for r in under:
-                states = [n for n, st in (("accountable", acc), ("accepted-with-exceptions", accx),
-                                          ("prepared-not-reviewed", pnr), ("failed", failed)) if r in st]
-                if len(states) != 1:
-                    row["problems"].append("%s: %s is %s" % (name, r,
-                        "in states " + ", ".join(states) if states else
-                        "neither accountable, accepted-with-exceptions, prepared-not-reviewed nor failed"))
+            for q, label in (("check_accountability_own", "accountability own"),
+                             ("check_accountability_effective", "accountability effective"),
+                             ("check_review_own", "review own"),
+                             ("check_review_effective", "review effective")):
+                vals = {}
+                for pair in got[q]:
+                    vals.setdefault(pair[0], []).append(pair[1])
+                for r in under:
+                    if len(vals.get(r, [])) != 1:
+                        row["problems"].append("%s: %s has %s %s values: %s" % (
+                            name, r, label, len(vals.get(r, [])), vals.get(r, [])))
+                for r in vals:
+                    if r not in under:
+                        row["problems"].append("%s: %s has a %s value but is not under assessment" % (name, r, label))
             # check 3: shared checks agree with the data gate
             rule_side = {(f[1], f[2]) for f in got["check_failure_reasons"] if f[2] in shared}
             data_side = {(f[0], f[1]) for f in data[c["id"]] if f[1] in shared}
@@ -546,7 +615,9 @@ def main() -> int:
         if not row["layers"]["data"]:
             row["problems"].append("data gate: got %s, expected %s" % (data[c["id"]], want_data))
         row["data_complete"] = not want_data
-        row["gate"] = "pass" if (not want_data and c["expected"]["accountable"] and not c["expected"]["failures"]
+        row["gate"] = "pass" if (not want_data and all(v == "accountable" for v in c["expected"]["accountability_effective"].values())
+                                 and all(v == "independent" for v in c["expected"]["review_effective"].values())
+                                 and not c["expected"]["failures"]
                                  and not c["expected"]["report_failures"]) else "fail"
         rows.append(row)
 

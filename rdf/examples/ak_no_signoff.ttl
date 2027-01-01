@@ -1,5 +1,5 @@
 # GENERATED from tests/cases.json (case ak_no_signoff) by tests/run_all_layers.py. Do not edit by hand.
-# REQUIRED CASE 2: a good, independently reviewed report that nobody signed off.
+# A good, independently reviewed report that nobody signed off.
 @prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .

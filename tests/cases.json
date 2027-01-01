@@ -1,6 +1,6 @@
 {
- "description": "Accountability Spine v0.5 test cases. One set for every layer.",
- "version": "0.5",
+ "description": "Accountability Spine v0.6 test cases. One set for every layer.",
+ "version": "0.6",
  "status": "experimental candidate; not LodgeiT canon",
  "fact_forms": {
   "under_assessment": [
@@ -85,8 +85,9 @@
    "claim",
    "level"
   ],
-  "one_person_job": [
-   "report"
+  "required_review": [
+   "report",
+   "level"
   ],
   "person": [
    "actor"
@@ -126,19 +127,14 @@
    "missing_responsible_actor",
    "missing_supporting_evidence",
    "missing_traceable_provenance",
-   "missing_review",
-   "unauthorized_reviewer",
-   "self_review_prohibited",
-   "responsible_actor_review_prohibited",
-   "reviewer_conflict_of_interest",
    "unresolved_exception"
   ],
   "report_failure_reasons": [
    "missing_material_claim",
-   "one_person_declaration_inconsistent",
-   "one_person_declaration_without_a_person",
+   "review_below_required_minimum",
+   "unresolved_report_exception",
+   "rests_on_unassessed_link",
    "rests_on_failed_link",
-   "rests_on_weaker_link",
    "missing_required_prior_link"
   ],
   "notices": [
@@ -154,7 +150,9 @@
    "actor_kind_not_stated",
    "actor_kind_contradictory",
    "derived_fact_asserted",
-   "malformed_value"
+   "malformed_value",
+   "self_citation",
+   "circular_chain"
   ],
   "data_violations_shared_with_rules": [
    "materiality_not_stated",
@@ -167,18 +165,26 @@
    "document_held",
    "connected_system"
   ],
-  "core_results": [
+  "accountability_values": [
    "accountable",
    "accepted_with_exceptions",
-   "prepared_not_reviewed",
    "failed"
+  ],
+  "review_values": [
+   "independent",
+   "single_principal",
+   "unreviewed"
+  ],
+  "required_review_values": [
+   "independent",
+   "single_principal"
   ]
  },
  "cases": [
   {
    "id": "tc1_happy_path",
    "title": "A complete, reviewed, evidenced, signed-off material claim.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -265,25 +271,33 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "tc2_missing_evidence",
    "title": "No evidence is linked to the claim.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -346,10 +360,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -360,13 +383,14 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "tc3_missing_provenance",
    "title": "Evidence linked and valid but with no timestamp.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -448,10 +472,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -462,13 +495,14 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "tc4_unauthorized_reviewer",
-   "title": "Reviewer is not authorised to review.",
-   "origin": "carried from v0.4",
+   "title": "The reviewer is not authorised.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -550,27 +584,36 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
-    "failures": [
+    "failures": [],
+    "report_failures": [
      [
       "report_r1",
-      "claim_c1",
-      "unauthorized_reviewer"
+      "review_below_required_minimum"
      ]
     ],
-    "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "tc5_unresolved_exception",
    "title": "An unresolved exception on the material claim.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -662,10 +705,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -676,13 +728,14 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "tc6_self_review_prohibited",
    "title": "The preparer reviews their own claim.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -769,37 +822,36 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
-    "failures": [
+    "failures": [],
+    "report_failures": [
      [
       "report_r1",
-      "claim_c1",
-      "self_review_prohibited"
-     ],
-     [
-      "report_r1",
-      "claim_c1",
-      "responsible_actor_review_prohibited"
-     ],
-     [
-      "report_r1",
-      "claim_c1",
-      "unauthorized_reviewer"
+      "review_below_required_minimum"
      ]
     ],
-    "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "tc7_empty_report",
    "title": "A report under assessment with no claims.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -807,26 +859,40 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [
      [
       "report_r1",
       "missing_material_claim"
+     ],
+     [
+      "report_r1",
+      "review_below_required_minimum"
      ]
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "tc8_missing_responsible_actor",
-   "title": "No responsible actor is recorded.",
-   "origin": "carried from v0.4",
+   "title": "No person is recorded as responsible.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -908,10 +974,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -922,13 +997,14 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "tc9_missing_review",
    "title": "No review is recorded.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -1005,27 +1081,36 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
-    "failures": [
+    "failures": [],
+    "report_failures": [
      [
       "report_r1",
-      "claim_c1",
-      "missing_review"
+      "review_below_required_minimum"
      ]
     ],
-    "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "tc10_reviewer_conflict_of_interest",
    "title": "The reviewer has a conflict of interest.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -1117,27 +1202,36 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
-    "failures": [
+    "failures": [],
+    "report_failures": [
      [
       "report_r1",
-      "claim_c1",
-      "reviewer_conflict_of_interest"
+      "review_below_required_minimum"
      ]
     ],
-    "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "d1_missing_preparer",
    "title": "No preparer is recorded on the material claim.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -1219,10 +1313,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -1238,13 +1341,14 @@
       "missing_preparer"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "d2_responsible_actor_reviews",
    "title": "The responsible actor (not the preparer) reviews.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -1332,35 +1436,44 @@
      "reviewed",
      "alice",
      "claim_c1"
+    ],
+    [
+     "authorized",
+     "alice",
+     "claim_c1"
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
-    "failures": [
+    "failures": [],
+    "report_failures": [
      [
       "report_r1",
-      "claim_c1",
-      "responsible_actor_review_prohibited"
-     ],
-     [
-      "report_r1",
-      "claim_c1",
-      "unauthorized_reviewer"
+      "review_below_required_minimum"
      ]
     ],
-    "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "d3_materiality_not_stated",
    "title": "A claim with no stated materiality.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -1443,10 +1556,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -1458,6 +1580,10 @@
      [
       "report_r1",
       "missing_material_claim"
+     ],
+     [
+      "report_r1",
+      "review_below_required_minimum"
      ]
     ],
     "notices": [],
@@ -1467,13 +1593,14 @@
       "materiality_not_stated"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "d3_immaterial_claim_alongside",
    "title": "An immaterial claim alongside the good material claim.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -1569,25 +1696,33 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "d4_extra_superseded_evidence",
    "title": "An extra superseded evidence item is linked.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -1683,14 +1818,21 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [
@@ -1701,13 +1843,14 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "d4_extra_unauthorised_reviewer",
    "title": "An extra unauthorised reviewer alongside the valid review.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -1803,14 +1946,21 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [
@@ -1821,13 +1971,14 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "m1_two_material_claims_one_bad",
    "title": "Two material claims; the second has nothing recorded.",
-   "origin": "carried from v0.4",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -1923,10 +2074,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -1947,14 +2107,14 @@
       "report_r1",
       "claim_c2",
       "missing_supporting_evidence"
-     ],
-     [
-      "report_r1",
-      "claim_c2",
-      "missing_review"
      ]
     ],
-    "report_failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "review_below_required_minimum"
+     ]
+    ],
     "notices": [],
     "data_violations": [
      [
@@ -1966,13 +2126,14 @@
       "missing_preparer"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "m2_two_reports",
-   "title": "Two reports; the second claim has no provenance on its evidence link.",
-   "origin": "carried from v0.4",
+   "title": "Two reports; the second claim has no timestamp on its evidence.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -2116,14 +2277,25 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable",
+     "report_r2": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable",
+     "report_r2": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r2",
@@ -2134,13 +2306,14 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ev_ledger_only_not_trustworthy",
    "title": "Evidence level ledger only: accountable, not trustworthy.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -2227,23 +2400,31 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ev_client_confirmed_trustworthy",
    "title": "Evidence level client confirmed: trustworthy.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -2330,25 +2511,33 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ev_connected_system_trustworthy",
    "title": "Evidence level connected system: trustworthy.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -2435,25 +2624,33 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ev_missing_evidence_level",
    "title": "A material claim with no evidence level.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -2535,10 +2732,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -2554,13 +2760,14 @@
       "evidence_level_not_stated"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ev_immaterial_ledger_only_trustworthy",
    "title": "Ledger-only on an immaterial claim does not block trust.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -2661,25 +2868,33 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ae_claim_accepted_exception",
    "title": "A validly accepted exception on the material claim.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -2781,23 +2996,31 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [
-     "report_r1"
-    ],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ae_report_accepted_exception",
    "title": "A validly accepted exception for the whole report.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -2899,23 +3122,31 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [
-     "report_r1"
-    ],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ae_accepted_and_unresolved",
    "title": "A valid acceptance plus a second, open exception.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -3022,10 +3253,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -3036,13 +3276,14 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ae_accepted_with_missing_review",
-   "title": "An accepted exception does not cure a missing review.",
-   "origin": "new in v0.5",
+   "title": "An accepted exception with no review and no responsible sign-off.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -3134,27 +3375,36 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
-    "failures": [
+    "failures": [],
+    "report_failures": [
      [
       "report_r1",
-      "claim_c1",
-      "missing_review"
+      "review_below_required_minimum"
      ]
     ],
-    "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ae_acceptance_no_person",
    "title": "Accepted by an agent only: the acceptance does not count.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -3256,10 +3506,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -3270,13 +3529,14 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ae_acceptance_no_reason",
    "title": "Accepted by a person with no reason: the acceptance does not count.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -3373,10 +3633,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -3387,13 +3656,14 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ae_acceptance_person_and_agent",
    "title": "An agent and a person both accepted, with a reason: valid.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -3500,23 +3770,31 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [
-     "report_r1"
-    ],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ae_immaterial_claim_accepted_exception",
    "title": "An accepted exception on an immaterial claim is ignored.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -3627,25 +3905,33 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ae_report_accepted_exception_no_material_claim",
    "title": "A report-level accepted exception but no material claim.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -3681,26 +3967,40 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [
      [
       "report_r1",
       "missing_material_claim"
+     ],
+     [
+      "report_r1",
+      "review_below_required_minimum"
      ]
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
-   "id": "sp_agent_prepares_sole_practitioner_signs",
-   "title": "REQUIRED CASE 1: agent prepares; sole practitioner responsible and signs off; no review.",
-   "origin": "new in v0.5",
+   "id": "sp_agent_prepares_practitioner_signs",
+   "title": "Required single-principal: an agent prepares, the practitioner is responsible and signs off; no review.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -3776,28 +4076,37 @@
      "report_r1"
     ],
     [
-     "one_person_job",
-     "report_r1"
+     "required_review",
+     "report_r1",
+     "single_principal"
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [
-     "report_r1"
-    ],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
-   "id": "sp_sole_practitioner_independent_review",
-   "title": "A declared one-person job with a valid review by another person.",
-   "origin": "new in v0.5",
+   "id": "sp_single_principal_with_independent_review",
+   "title": "Required single-principal, and an independent review is present.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -3878,35 +4187,44 @@
      "document_held"
     ],
     [
-     "one_person_job",
+     "signed_off",
+     "bob",
      "report_r1"
     ],
     [
-     "signed_off",
-     "alice",
-     "report_r1"
+     "required_review",
+     "report_r1",
+     "single_principal"
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
-   "id": "sp_two_people_act",
-   "title": "Declared one-person but two people act (prepare and sign off).",
-   "origin": "new in v0.5",
+   "id": "sp_two_people_act_not_a_failure",
+   "title": "Required single-principal; two people act; normal rules apply (independent review).",
+   "origin": "changed in v0.6 (W5)",
    "facts": [
     [
      "under_assessment",
@@ -3992,8 +4310,9 @@
      "report_r1"
     ],
     [
-     "one_person_job",
-     "report_r1"
+     "required_review",
+     "report_r1",
+     "single_principal"
     ],
     [
      "signed_off",
@@ -4002,26 +4321,144 @@
     ]
    ],
    "expected": {
-    "accountable": [],
-    "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
-    "failures": [],
-    "report_failures": [
-     [
-      "report_r1",
-      "one_person_declaration_inconsistent"
-     ]
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
+    "trustworthy": [
+     "report_r1"
     ],
+    "failures": [],
+    "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "sp_agent_sole_no_review",
+   "title": "Required single-principal; an agent prepared; the practitioner signed off; no review.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "required_review",
+     "report_r1",
+     "single_principal"
+    ],
+    [
+     "prepared",
+     "clawdog_ingestor_v1",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "sp_agent_declared_sole_practitioner",
-   "title": "REQUIRED CASE 4: an agent is the only actor; the job is declared one-person; no person, no sign-off, no review.",
-   "origin": "new in v0.5",
+   "title": "An agent is the only actor, no person responsible, no review, required single-principal.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -4038,7 +4475,7 @@
     ],
     [
      "prepared",
-     "clawdog_ingestor_v1",
+     "alice",
      "claim_c1"
     ],
     [
@@ -4066,8 +4503,20 @@
      "clawdog_ingestor_v1"
     ],
     [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "person",
+     "alice"
+    ],
+    [
      "agent",
      "clawdog_ingestor_v1"
+    ],
+    [
+     "person",
+     "bob"
     ],
     [
      "evidence_level",
@@ -4075,161 +4524,63 @@
      "document_held"
     ],
     [
-     "assurance_completed",
+     "prepared",
+     "clawdog_ingestor_v1",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "clawdog_ingestor_v1",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
      "report_r1"
     ],
     [
-     "one_person_job",
-     "report_r1"
+     "required_review",
+     "report_r1",
+     "single_principal"
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
       "claim_c1",
       "missing_responsible_actor"
-     ],
-     [
-      "report_r1",
-      "claim_c1",
-      "missing_review"
      ]
     ],
     "report_failures": [
      [
       "report_r1",
-      "one_person_declaration_without_a_person"
+      "review_below_required_minimum"
      ]
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
-   }
-  },
-  {
-   "id": "sp_inconsistent_with_valid_review",
-   "title": "Declared one-person; two people act; the claim is validly reviewed.",
-   "origin": "new in v0.5",
-   "facts": [
-    [
-     "under_assessment",
-     "report_r1"
-    ],
-    [
-     "contains",
-     "report_r1",
-     "claim_c1"
-    ],
-    [
-     "material",
-     "claim_c1"
-    ],
-    [
-     "prepared",
-     "alice",
-     "claim_c1"
-    ],
-    [
-     "responsible",
-     "alice",
-     "claim_c1"
-    ],
-    [
-     "linked",
-     "evidence_e1",
-     "claim_c1"
-    ],
-    [
-     "valid",
-     "evidence_e1"
-    ],
-    [
-     "source",
-     "evidence_e1",
-     "xero_gl_export_batch_44"
-    ],
-    [
-     "timestamp",
-     "evidence_e1",
-     "2026-12-04T09:00:00Z"
-    ],
-    [
-     "generated_by",
-     "evidence_e1",
-     "clawdog_ingestor_v1"
-    ],
-    [
-     "reviewed",
-     "bob",
-     "claim_c1"
-    ],
-    [
-     "authorized",
-     "bob",
-     "claim_c1"
-    ],
-    [
-     "assurance_completed",
-     "report_r1"
-    ],
-    [
-     "person",
-     "alice"
-    ],
-    [
-     "agent",
-     "clawdog_ingestor_v1"
-    ],
-    [
-     "person",
-     "bob"
-    ],
-    [
-     "evidence_level",
-     "claim_c1",
-     "document_held"
-    ],
-    [
-     "signed_off",
-     "bob",
-     "report_r1"
-    ],
-    [
-     "one_person_job",
-     "report_r1"
-    ],
-    [
-     "signed_off",
-     "alice",
-     "report_r1"
-    ]
-   ],
-   "expected": {
-    "accountable": [],
-    "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
-    "failures": [],
-    "report_failures": [
-     [
-      "report_r1",
-      "one_person_declaration_inconsistent"
-     ]
-    ],
-    "notices": [],
-    "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "sp_declared_missing_evidence",
-   "title": "Declared one-person; evidence is missing; review is not the issue.",
-   "origin": "new in v0.5",
+   "title": "Required single-principal; evidence is missing.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -4276,8 +4627,9 @@
      "document_held"
     ],
     [
-     "one_person_job",
-     "report_r1"
+     "required_review",
+     "report_r1",
+     "single_principal"
     ],
     [
      "signed_off",
@@ -4286,10 +4638,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -4300,13 +4661,14 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "sp_sole_unresolved_exception",
-   "title": "Declared one-person; an unresolved exception still fails.",
-   "origin": "new in v0.5",
+   "title": "Required single-principal; an unresolved exception still fails.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -4377,8 +4739,9 @@
      "document_held"
     ],
     [
-     "one_person_job",
-     "report_r1"
+     "required_review",
+     "report_r1",
+     "single_principal"
     ],
     [
      "signed_off",
@@ -4392,10 +4755,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r1",
@@ -4406,13 +4778,14 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
-   "id": "sp_immaterial_sole_claim_in_accepted_report",
+   "id": "sp_immaterial_claim_in_accepted_report",
    "title": "An immaterial claim in a report accepted with exceptions.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -4502,8 +4875,9 @@
      "claim_c2"
     ],
     [
-     "one_person_job",
-     "report_r1"
+     "required_review",
+     "report_r1",
+     "single_principal"
     ],
     [
      "accepted_exception",
@@ -4527,23 +4901,31 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [
-     "report_r1"
-    ],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ak_no_signoff",
-   "title": "REQUIRED CASE 2: a good, independently reviewed report that nobody signed off.",
-   "origin": "new in v0.5",
+   "title": "A good, independently reviewed report that nobody signed off.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -4625,23 +5007,31 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ak_agent_signoff",
-   "title": "Signed off by an agent only: accountable, not trustworthy.",
-   "origin": "new in v0.5",
+   "title": "Signed off by an agent only: not trustworthy.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -4728,23 +5118,31 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ak_actor_kind_not_stated",
    "title": "An actor is not marked as a person or an agent.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -4827,14 +5225,26 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
-    "report_failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "review_below_required_minimum"
+     ]
+    ],
     "notices": [],
     "data_violations": [
      [
@@ -4842,13 +5252,14 @@
       "actor_kind_not_stated"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ak_actor_kind_contradictory",
    "title": "An actor is marked as both a person and an agent.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -4939,14 +5350,26 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
-    "report_failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "review_below_required_minimum"
+     ]
+    ],
     "notices": [],
     "data_violations": [
      [
@@ -4954,13 +5377,14 @@
       "actor_kind_contradictory"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ak_agent_reviewer_person_signoff",
-   "title": "An agent reviews; a person signs off.",
-   "origin": "new in v0.5",
+   "title": "An agent reviews; a person (not responsible for the claim) signs off.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -5052,25 +5476,36 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
-    "trustworthy": [
-     "report_r1"
-    ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
+    "trustworthy": [],
     "failures": [],
-    "report_failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "review_below_required_minimum"
+     ]
+    ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "t2_assurance_not_completed_with_signoff",
    "title": "Assurance procedures not completed.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -5153,23 +5588,31 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ch_claim_cites_assessed_prior_link",
    "title": "A claim cites the assessed result of the prior link as its evidence.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -5313,27 +5756,38 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1",
-     "report_r2"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable",
+     "report_r2": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable",
+     "report_r2": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
     "trustworthy": [
      "report_r1",
      "report_r2"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ch_cites_unassessed_link",
    "title": "A claim cites an unassessed report; the report rests on it too.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -5477,14 +5931,25 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable",
+     "report_r2": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable",
+     "report_r2": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
      [
       "report_r2",
@@ -5495,18 +5960,19 @@
     "report_failures": [
      [
       "report_r2",
-      "rests_on_weaker_link"
+      "rests_on_unassessed_link"
      ]
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ch_rests_on_failed_link",
    "title": "The prior link failed; the report resting on it fails too.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -5640,16 +6106,24 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed",
+     "report_r2": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed",
+     "report_r2": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed",
+     "report_r2": "independent"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed",
+     "report_r2": "unreviewed"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [
-     [
-      "report_r1",
-      "claim_c1",
-      "missing_review"
-     ],
      [
       "report_r2",
       "claim_c2",
@@ -5658,23 +6132,24 @@
     ],
     "report_failures": [
      [
-      "report_r2",
-      "rests_on_failed_link"
+      "report_r1",
+      "review_below_required_minimum"
      ],
      [
       "report_r2",
-      "rests_on_weaker_link"
+      "rests_on_failed_link"
      ]
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "ch_rests_on_accepted_with_exceptions",
    "title": "A report rests on a report accepted with exceptions.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -5833,25 +6308,35 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r2"
-    ],
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions",
+     "report_r2": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions",
+     "report_r2": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [
-     "report_r1"
-    ],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
-   "id": "ch_rests_on_untrustworthy_link",
-   "title": "The prior link is accountable but not trustworthy.",
-   "origin": "new in v0.5",
+   "id": "ch_rests_on_unsigned_link",
+   "title": "The prior link is accountable but has no person sign-off.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -5990,24 +6475,37 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1",
+    "accountability_own": {
+     "report_r1": "accountable",
+     "report_r2": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable",
+     "report_r2": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
+    "trustworthy": [
      "report_r2"
     ],
-    "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
-   "id": "ch_rests_on_prepared_not_reviewed",
-   "title": "A report rests on a report that is prepared, not independently reviewed.",
-   "origin": "new in v0.5",
+   "id": "ch_rests_on_single_principal_link",
+   "title": "A report independently reviewed rests on a single-principal link.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -6078,8 +6576,9 @@
      "document_held"
     ],
     [
-     "one_person_job",
-     "report_r1"
+     "required_review",
+     "report_r1",
+     "single_principal"
     ],
     [
      "signed_off",
@@ -6110,28 +6609,9 @@
      "claim_c2"
     ],
     [
-     "linked",
-     "evidence_e2",
+     "assessed_result_linked",
+     "report_r1",
      "claim_c2"
-    ],
-    [
-     "valid",
-     "evidence_e2"
-    ],
-    [
-     "source",
-     "evidence_e2",
-     "xero_gl_export_batch_44"
-    ],
-    [
-     "timestamp",
-     "evidence_e2",
-     "2026-12-04T09:00:00Z"
-    ],
-    [
-     "generated_by",
-     "evidence_e2",
-     "clawdog_ingestor_v1"
     ],
     [
      "reviewed",
@@ -6164,28 +6644,35 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "accountable",
+     "report_r2": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable",
+     "report_r2": "accountable"
+    },
+    "review_own": {
+     "report_r1": "single_principal",
+     "report_r2": "independent"
+    },
+    "review_effective": {
+     "report_r1": "single_principal",
+     "report_r2": "single_principal"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [
-     "report_r1"
-    ],
     "failures": [],
-    "report_failures": [
-     [
-      "report_r2",
-      "rests_on_weaker_link"
-     ]
-    ],
+    "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "au_tax_return_without_statements",
    "title": "A tax return with no financial statements link behind it.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -6277,10 +6764,19 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [
      [
@@ -6290,13 +6786,14 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "au_individual_return_no_accounts",
    "title": "An individual return with no accounts: no prior link required.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -6392,25 +6889,33 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "au_tax_return_with_statements",
    "title": "A tax return resting on accountable financial statements.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -6588,27 +7093,38 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r0",
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r0": "accountable",
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r0": "accountable",
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r0": "independent",
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r0": "independent",
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r0",
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "au_lodgement_shows_lodged",
-   "title": "At the lodgement link, accepted with exceptions is shown as lodged with accepted exceptions.",
-   "origin": "new in v0.5",
+   "title": "At the lodgement link, an effective accepted exception is shown as lodged with accepted exceptions.",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -6715,25 +7231,33 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [
-     "report_r1"
-    ],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
     "shown_as_lodged": [
      "report_r1"
-    ]
+    ],
+    "rules_skipped": false
    }
   },
   {
    "id": "au_display_only_at_lodgement",
    "title": "Accepted with exceptions at the tax return link is not shown as lodged.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -6844,23 +7368,31 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [
-     "report_r1"
-    ],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "au_lodged_not_trustworthy",
    "title": "Lodged with accepted exceptions is never trustworthy.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -6976,25 +7508,33 @@
     ]
    ],
    "expected": {
-    "accountable": [],
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [],
-    "accepted_with_exceptions": [
-     "report_r1"
-    ],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
     "shown_as_lodged": [
      "report_r1"
-    ]
+    ],
+    "rules_skipped": false
    }
   },
   {
    "id": "nt_unresolved_exception_on_immaterial_claim",
    "title": "An open exception on an immaterial claim is a notice, not a failure.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -7095,14 +7635,21 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [
@@ -7113,13 +7660,2746 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "p1_one_person_two_claims_one_reviewed",
+   "title": "Fable p1: two claims, one independently reviewed, minimum single-principal.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c2"
+    ],
+    [
+     "material",
+     "claim_c2"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "evidence_level",
+     "claim_c2",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e2",
+     "claim_c2"
+    ],
+    [
+     "valid",
+     "evidence_e2"
+    ],
+    [
+     "source",
+     "evidence_e2",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e2",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e2",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "required_review",
+     "report_r1",
+     "single_principal"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "p2_one_person_unreviewed_accepted_exception",
+   "title": "Fable p2: unreviewed, exception accepted by the responsible person with a reason, person signed off.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "accepted_exception",
+     "claim_c1",
+     "ex_1"
+    ],
+    [
+     "accepted",
+     "alice",
+     "ex_1"
+    ],
+    [
+     "acceptance_reason",
+     "ex_1",
+     "immaterial_timing_difference"
+    ],
+    [
+     "required_review",
+     "report_r1",
+     "single_principal"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "p3_one_person_reviewed_rests_on_single_principal",
+   "title": "Fable p3: independently reviewed, resting on a single-principal link.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c2"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c2"
+    ],
+    [
+     "under_assessment",
+     "report_r2"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r2"
+    ],
+    [
+     "assurance_completed",
+     "report_r2"
+    ],
+    [
+     "required_review",
+     "report_r2",
+     "single_principal"
+    ],
+    [
+     "rests_on",
+     "report_r2",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r2",
+     "claim_c2"
+    ],
+    [
+     "material",
+     "claim_c2"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "evidence_level",
+     "claim_c2",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e2",
+     "claim_c2"
+    ],
+    [
+     "valid",
+     "evidence_e2"
+    ],
+    [
+     "source",
+     "evidence_e2",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e2",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e2",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "required_review",
+     "report_r1",
+     "single_principal"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable",
+     "report_r2": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable",
+     "report_r2": "accountable"
+    },
+    "review_own": {
+     "report_r1": "single_principal",
+     "report_r2": "independent"
+    },
+    "review_effective": {
+     "report_r1": "single_principal",
+     "report_r2": "single_principal"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "p4_clean_report_rests_on_accepted_with_exceptions",
+   "title": "Fable p4: clean report resting on an accepted-with-exceptions link.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "accepted_exception",
+     "claim_c1",
+     "ex_1"
+    ],
+    [
+     "accepted",
+     "alice",
+     "ex_1"
+    ],
+    [
+     "acceptance_reason",
+     "ex_1",
+     "r"
+    ],
+    [
+     "under_assessment",
+     "report_r2"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r2"
+    ],
+    [
+     "assurance_completed",
+     "report_r2"
+    ],
+    [
+     "contains",
+     "report_r2",
+     "claim_c2"
+    ],
+    [
+     "material",
+     "claim_c2"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "evidence_level",
+     "claim_c2",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e2",
+     "claim_c2"
+    ],
+    [
+     "valid",
+     "evidence_e2"
+    ],
+    [
+     "source",
+     "evidence_e2",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e2",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e2",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c2"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c2"
+    ],
+    [
+     "rests_on",
+     "report_r2",
+     "report_r1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions",
+     "report_r2": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions",
+     "report_r2": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "p5_one_person_chain_cites_prior_result_only",
+   "title": "Fable p5: one-person chain; the second claim cites only the prior link's assessed result.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "required_review",
+     "report_r1",
+     "single_principal"
+    ],
+    [
+     "under_assessment",
+     "report_r2"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r2"
+    ],
+    [
+     "assurance_completed",
+     "report_r2"
+    ],
+    [
+     "required_review",
+     "report_r2",
+     "single_principal"
+    ],
+    [
+     "contains",
+     "report_r2",
+     "claim_c2"
+    ],
+    [
+     "material",
+     "claim_c2"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "evidence_level",
+     "claim_c2",
+     "document_held"
+    ],
+    [
+     "assessed_result_linked",
+     "report_r1",
+     "claim_c2"
+    ],
+    [
+     "rests_on",
+     "report_r2",
+     "report_r1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable",
+     "report_r2": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable",
+     "report_r2": "accountable"
+    },
+    "review_own": {
+     "report_r1": "single_principal",
+     "report_r2": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal",
+     "report_r2": "single_principal"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "p8_report_exception_accepted_by_agent_no_reason",
+   "title": "Fable p8: a report-level exception accepted by an agent with no reason.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "report_accepted_exception",
+     "report_r1",
+     "ex_9"
+    ],
+    [
+     "accepted",
+     "clawdog_ingestor_v1",
+     "ex_9"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "unresolved_report_exception"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "p9_cites_ledger_only_prior_without_rests_on",
+   "title": "Fable p9: a claim cites a ledger-only report without resting on it.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "ledger_only"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "under_assessment",
+     "report_r2"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r2"
+    ],
+    [
+     "assurance_completed",
+     "report_r2"
+    ],
+    [
+     "contains",
+     "report_r2",
+     "claim_c2"
+    ],
+    [
+     "material",
+     "claim_c2"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "evidence_level",
+     "claim_c2",
+     "document_held"
+    ],
+    [
+     "assessed_result_linked",
+     "report_r1",
+     "claim_c2"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c2"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c2"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable",
+     "report_r2": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable",
+     "report_r2": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent",
+     "report_r2": "independent"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r2",
+      "claim_c2",
+      "missing_supporting_evidence"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "p12_tax_return_rests_on_unassessed_statements",
+   "title": "Fable p12: a tax return resting on statements that are not under assessment.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "at_link",
+     "report_r0",
+     "financial_statements"
+    ],
+    [
+     "at_link",
+     "report_r1",
+     "tax_return"
+    ],
+    [
+     "rests_on",
+     "report_r1",
+     "report_r0"
+    ],
+    [
+     "required_review",
+     "report_r1",
+     "single_principal"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "rests_on_unassessed_link"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "p6_claim_cites_its_own_report",
+   "title": "Fable p6: a claim cites the assessed result of its own report.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "assessed_result_linked",
+     "report_r1",
+     "claim_c1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {},
+    "accountability_effective": {},
+    "review_own": {},
+    "review_effective": {},
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [
+     [
+      "claim_c1",
+      "self_citation"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "rules_skipped": true
+   }
+  },
+  {
+   "id": "p7_two_reports_rest_on_each_other",
+   "title": "Fable p7: two reports each rest on the other.",
+   "origin": "v0.5 carried",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "under_assessment",
+     "report_r2"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r2"
+    ],
+    [
+     "assurance_completed",
+     "report_r2"
+    ],
+    [
+     "contains",
+     "report_r2",
+     "claim_c2"
+    ],
+    [
+     "material",
+     "claim_c2"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "evidence_level",
+     "claim_c2",
+     "document_held"
+    ],
+    [
+     "linked",
+     "evidence_e2",
+     "claim_c2"
+    ],
+    [
+     "valid",
+     "evidence_e2"
+    ],
+    [
+     "source",
+     "evidence_e2",
+     "src"
+    ],
+    [
+     "timestamp",
+     "evidence_e2",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e2",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c2"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c2"
+    ],
+    [
+     "rests_on",
+     "report_r2",
+     "report_r1"
+    ],
+    [
+     "rests_on",
+     "report_r1",
+     "report_r2"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {},
+    "accountability_effective": {},
+    "review_own": {},
+    "review_effective": {},
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [
+     [
+      "report_r1",
+      "circular_chain"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "rules_skipped": true
+   }
+  },
+  {
+   "id": "ch3_exception_carries_across_three_links",
+   "title": "A three-link chain: the first link has an accepted exception and the third shows it.",
+   "origin": "new in v0.6",
+   "facts": [
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "signed_off",
+     "bob",
+     "report_r1"
+    ],
+    [
+     "accepted_exception",
+     "claim_c1",
+     "exception_x1"
+    ],
+    [
+     "accepted",
+     "alice",
+     "exception_x1"
+    ],
+    [
+     "acceptance_reason",
+     "exception_x1",
+     "commercial_judgement"
+    ],
+    [
+     "under_assessment",
+     "report_r2"
+    ],
+    [
+     "contains",
+     "report_r2",
+     "claim_c2"
+    ],
+    [
+     "material",
+     "claim_c2"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "linked",
+     "evidence_e2",
+     "claim_c2"
+    ],
+    [
+     "valid",
+     "evidence_e2"
+    ],
+    [
+     "source",
+     "evidence_e2",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e2",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e2",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c2"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c2"
+    ],
+    [
+     "evidence_level",
+     "claim_c2",
+     "document_held"
+    ],
+    [
+     "signed_off",
+     "bob",
+     "report_r2"
+    ],
+    [
+     "assurance_completed",
+     "report_r2"
+    ],
+    [
+     "rests_on",
+     "report_r2",
+     "report_r1"
+    ],
+    [
+     "under_assessment",
+     "report_r3"
+    ],
+    [
+     "contains",
+     "report_r3",
+     "claim_c3"
+    ],
+    [
+     "material",
+     "claim_c3"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c3"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c3"
+    ],
+    [
+     "linked",
+     "evidence_e3",
+     "claim_c3"
+    ],
+    [
+     "valid",
+     "evidence_e3"
+    ],
+    [
+     "source",
+     "evidence_e3",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e3",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e3",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c3"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c3"
+    ],
+    [
+     "evidence_level",
+     "claim_c3",
+     "document_held"
+    ],
+    [
+     "signed_off",
+     "bob",
+     "report_r3"
+    ],
+    [
+     "assurance_completed",
+     "report_r3"
+    ],
+    [
+     "rests_on",
+     "report_r3",
+     "report_r2"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions",
+     "report_r2": "accountable",
+     "report_r3": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions",
+     "report_r2": "accepted_with_exceptions",
+     "report_r3": "accepted_with_exceptions"
+    },
+    "review_own": {
+     "report_r1": "independent",
+     "report_r2": "independent",
+     "report_r3": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent",
+     "report_r2": "independent",
+     "report_r3": "independent"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "fw_firm_job_only_single_principal_review",
+   "title": "A firm job (minimum independent) with only a single-principal review.",
+   "origin": "new in v0.6",
+   "facts": [
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "signed_off",
+     "bob",
+     "report_r1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "required_review",
+     "report_r1",
+     "independent"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "review_below_required_minimum"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "ag_agent_only_reviewer",
+   "title": "An agent is the only reviewer; no person reviewed and no responsible person signed off.",
+   "origin": "new in v0.6",
+   "facts": [
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "signed_off",
+     "bob",
+     "report_r1"
+    ],
+    [
+     "reviewed",
+     "clawdog_ingestor_v1",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "clawdog_ingestor_v1",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "unreviewed"
+    },
+    "review_effective": {
+     "report_r1": "unreviewed"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "review_below_required_minimum"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "ag_agent_responsible_actor",
+   "title": "An agent is the responsible actor: no responsible person.",
+   "origin": "new in v0.6",
+   "facts": [
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "signed_off",
+     "bob",
+     "report_r1"
+    ],
+    [
+     "responsible",
+     "clawdog_ingestor_v1",
+     "claim_c1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "missing_responsible_actor"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "cov_evidence_not_valid",
+   "title": "Evidence is linked and has provenance but is not marked valid.",
+   "origin": "new in v0.6",
+   "facts": [
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "signed_off",
+     "bob",
+     "report_r1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "missing_supporting_evidence"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "cov_acceptance_person_and_agent_same",
+   "title": "The acceptor is marked both person and agent: the acceptance does not count.",
+   "origin": "new in v0.6",
+   "facts": [
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "signed_off",
+     "bob",
+     "report_r1"
+    ],
+    [
+     "agent",
+     "alice"
+    ],
+    [
+     "accepted_exception",
+     "claim_c1",
+     "exception_x1"
+    ],
+    [
+     "accepted",
+     "alice",
+     "exception_x1"
+    ],
+    [
+     "acceptance_reason",
+     "exception_x1",
+     "commercial_judgement"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "missing_responsible_actor"
+     ],
+     [
+      "report_r1",
+      "claim_c1",
+      "unresolved_exception"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [
+     [
+      "alice",
+      "actor_kind_contradictory"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "cov_acceptance_untyped_actor",
+   "title": "An acceptor who is not recorded as a person: the acceptance does not count.",
+   "origin": "new in v0.6",
+   "facts": [
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "reviewed",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "signed_off",
+     "bob",
+     "report_r1"
+    ],
+    [
+     "accepted_exception",
+     "claim_c1",
+     "exception_x1"
+    ],
+    [
+     "accepted",
+     "dave",
+     "exception_x1"
+    ],
+    [
+     "acceptance_reason",
+     "exception_x1",
+     "commercial_judgement"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "unresolved_exception"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [
+     [
+      "dave",
+      "actor_kind_not_stated"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "rules_skipped": false
+   }
+  },
+  {
+   "id": "cov_authorized_preparer_reviews",
+   "title": "The preparer is authorised and reviews: not independent, but single-principal.",
+   "origin": "new in v0.6",
+   "facts": [
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero_gl_export_batch_44"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "authorized",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "agent",
+     "clawdog_ingestor_v1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "evidence_level",
+     "claim_c1",
+     "document_held"
+    ],
+    [
+     "signed_off",
+     "bob",
+     "report_r1"
+    ],
+    [
+     "responsible",
+     "dave",
+     "claim_c1"
+    ],
+    [
+     "person",
+     "dave"
+    ],
+    [
+     "reviewed",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "authorized",
+     "alice",
+     "claim_c1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "review_own": {
+     "report_r1": "single_principal"
+    },
+    "review_effective": {
+     "report_r1": "single_principal"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "review_below_required_minimum"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "dg_materiality_contradictory",
    "title": "A claim marked both material and immaterial.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -7214,14 +10494,21 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
@@ -7231,13 +10518,14 @@
       "materiality_contradictory"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "dg_derived_type_asserted",
    "title": "The input asserts a derived result type.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -7329,14 +10617,21 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
@@ -7346,13 +10641,14 @@
       "derived_fact_asserted"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   },
   {
    "id": "dg_malformed_value",
    "title": "An evidence level that is not one of the four levels.",
-   "origin": "new in v0.5",
+   "origin": "v0.5 carried",
    "facts": [
     [
      "under_assessment",
@@ -7444,14 +10740,21 @@
     ]
    ],
    "expected": {
-    "accountable": [
-     "report_r1"
-    ],
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "review_own": {
+     "report_r1": "independent"
+    },
+    "review_effective": {
+     "report_r1": "independent"
+    },
     "trustworthy": [
      "report_r1"
     ],
-    "accepted_with_exceptions": [],
-    "prepared_not_reviewed": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
@@ -7461,7 +10764,8 @@
       "malformed_value"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "rules_skipped": false
    }
   }
  ]

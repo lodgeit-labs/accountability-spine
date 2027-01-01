@@ -1,5 +1,5 @@
 # GENERATED from tests/cases.json (case sp_declared_missing_evidence) by tests/run_all_layers.py. Do not edit by hand.
-# Declared one-person; evidence is missing; review is not the issue.
+# Required single-principal; evidence is missing.
 @prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -14,5 +14,5 @@ ex:claim_c1 acct:preparedBy ex:alice .
 ex:claim_c1 acct:responsibleActor ex:alice .
 ex:report_r1 acct:assuranceProceduresCompleted true .
 ex:claim_c1 acct:evidenceLevel acct:documentHeld .
-ex:report_r1 acct:onePersonDeclaration true .
+ex:report_r1 acct:requiredReview "single_principal" .
 ex:report_r1 acct:signedOffBy ex:alice .

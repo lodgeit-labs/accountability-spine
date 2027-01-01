@@ -1,5 +1,5 @@
 # GENERATED from tests/cases.json (case tc8_missing_responsible_actor) by tests/run_all_layers.py. Do not edit by hand.
-# No responsible actor is recorded.
+# No person is recorded as responsible.
 @prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .

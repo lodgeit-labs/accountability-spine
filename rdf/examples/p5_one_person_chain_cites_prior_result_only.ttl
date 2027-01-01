@@ -1,5 +1,5 @@
-# GENERATED from tests/cases.json (case ch_rests_on_prepared_not_reviewed) by tests/run_all_layers.py. Do not edit by hand.
-# A report rests on a report that is prepared, not independently reviewed.
+# GENERATED from tests/cases.json (case p5_one_person_chain_cites_prior_result_only) by tests/run_all_layers.py. Do not edit by hand.
+# Fable p5: one-person chain; the second claim cites only the prior link's assessed result.
 @prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -10,33 +10,27 @@ ex:claim_c1 a acct:Claim, acct:MaterialClaim .
 ex:claim_c2 a acct:Claim, acct:MaterialClaim .
 ex:clawdog_ingestor_v1 a acct:Actor, acct:Agent .
 ex:evidence_e1 a acct:EvidenceItem .
-ex:evidence_e2 a acct:EvidenceItem .
 ex:report_r1 a acct:Report .
 ex:report_r2 a acct:Report .
-ex:xero_gl_export_batch_44 a acct:Source .
+ex:src a acct:Source .
+ex:report_r1 acct:signedOffBy ex:alice .
+ex:report_r1 acct:assuranceProceduresCompleted true .
 ex:report_r1 acct:containsClaim ex:claim_c1 .
 ex:claim_c1 acct:preparedBy ex:alice .
 ex:claim_c1 acct:responsibleActor ex:alice .
+ex:claim_c1 acct:evidenceLevel acct:documentHeld .
 ex:claim_c1 acct:evidence ex:evidence_e1 .
 ex:evidence_e1 acct:valid true .
-ex:evidence_e1 acct:source ex:xero_gl_export_batch_44 .
+ex:evidence_e1 acct:source ex:src .
 ex:evidence_e1 acct:generatedAtTime "2026-12-04T09:00:00Z"^^xsd:dateTime .
 ex:evidence_e1 acct:generatedBy ex:clawdog_ingestor_v1 .
-ex:report_r1 acct:assuranceProceduresCompleted true .
-ex:claim_c1 acct:evidenceLevel acct:documentHeld .
-ex:report_r1 acct:onePersonDeclaration true .
-ex:report_r1 acct:signedOffBy ex:alice .
+ex:report_r1 acct:requiredReview "single_principal" .
+ex:report_r2 acct:signedOffBy ex:alice .
+ex:report_r2 acct:assuranceProceduresCompleted true .
+ex:report_r2 acct:requiredReview "single_principal" .
 ex:report_r2 acct:containsClaim ex:claim_c2 .
 ex:claim_c2 acct:preparedBy ex:alice .
 ex:claim_c2 acct:responsibleActor ex:alice .
-ex:claim_c2 acct:evidence ex:evidence_e2 .
-ex:evidence_e2 acct:valid true .
-ex:evidence_e2 acct:source ex:xero_gl_export_batch_44 .
-ex:evidence_e2 acct:generatedAtTime "2026-12-04T09:00:00Z"^^xsd:dateTime .
-ex:evidence_e2 acct:generatedBy ex:clawdog_ingestor_v1 .
-ex:claim_c2 acct:reviewedBy ex:bob .
-ex:claim_c2 acct:authorizedReviewer ex:bob .
 ex:claim_c2 acct:evidenceLevel acct:documentHeld .
-ex:report_r2 acct:signedOffBy ex:bob .
-ex:report_r2 acct:assuranceProceduresCompleted true .
+ex:claim_c2 acct:citesAssessedResult ex:report_r1 .
 ex:report_r2 acct:restsOn ex:report_r1 .
