@@ -36,9 +36,6 @@ the templates are:
     *an actor* is authorised to check *a claim*,
     *an actor* has a conflict of interest on checking *a claim*,
     *a person* authored the judgement on *a claim*,
-    *a other person* also authored the judgement on *a claim*,
-    *a other person* also signed off *a report*,
-    *a other person* also validly checked *a claim*,
     *a report* is provisional,
     *a person* validly checked *a claim*,
     *a claim* has a judgement,
@@ -54,7 +51,7 @@ the templates are:
     *a report* has a check by another person,
     *a person* made every judgement on *a report*,
     *a report* is checked by second person,
-    *a report* is one person's work,
+    *a report* is work by one person,
     *a report* has unchecked judgements,
     *a report* has some checking result,
     *a report* has checking result *a value*,
@@ -213,33 +210,16 @@ a person authored the judgement on a claim if
     an actor recorded the judgement on the claim
     and the actor is a person
     and it is not the case that
-        the actor is an agent.
+        the actor is an agent
+    and the person is the actor.
 
 a person authored the judgement on a claim if
     the practice evidence policy covers the claim
     and an actor set the practice evidence policy
     and the actor is a person
     and it is not the case that
-        the actor is an agent.
-
-a other person also authored the judgement on a claim if
-    an actor recorded the judgement on the claim
-    and the actor is a person
-    and it is not the case that
-        the actor is an agent.
-
-a other person also authored the judgement on a claim if
-    the practice evidence policy covers the claim
-    and an actor set the practice evidence policy
-    and the actor is a person
-    and it is not the case that
-        the actor is an agent.
-
-a other person also signed off a report if
-    an actor signed off the report
-    and the actor is a person
-    and it is not the case that
-        the actor is an agent.
+        the actor is an agent
+    and the person is the actor.
 
 a person validly checked a claim if
     an actor recorded a check on the claim
@@ -250,18 +230,8 @@ a person validly checked a claim if
     and it is not the case that
         the actor has a conflict of interest on checking the claim
     and it is not the case that
-        the actor recorded the judgement on the claim.
-
-a other person also validly checked a claim if
-    an actor recorded a check on the claim
-    and the actor is a person
-    and it is not the case that
-        the actor is an agent
-    and the actor is authorised to check the claim
-    and it is not the case that
-        the actor has a conflict of interest on checking the claim
-    and it is not the case that
-        the actor recorded the judgement on the claim.
+        the actor recorded the judgement on the claim
+    and the person is the actor.
 
 a claim has a judgement if
     a person authored the judgement on the claim.
@@ -280,16 +250,17 @@ a person validly signed off a report if
     an actor signed off the report
     and the actor is a person
     and it is not the case that
-        the actor is an agent.
+        the actor is an agent
+    and the person is the actor.
 
 a report has been signed off by a person if
     a person validly signed off the report.
 
 a report has a judgement made by another person if
-    a person authored the judgement on a claim
+    a person P authored the judgement on a claim
     and the report contains the claim
-    and a other person also signed off the report
-    and the person is different from the other person.
+    and a person Q validly signed off the report
+    and P is different from Q.
 
 % --- 4. The checking result of a report (W-B) ---
 
@@ -312,24 +283,24 @@ a report is checked by second person if
         the report has a material claim with an unchecked judgement.
 
 a report has a check by another person if
-    a person validly checked a claim
+    a person P validly checked a claim
     and the report contains the claim
-    and a other person also signed off the report
-    and the person is different from the other person.
+    and a person Q validly signed off the report
+    and P is different from Q.
 
 a person made every judgement on a report if
-    a person authored the judgement on a claim
+    the person authored the judgement on a claim
     and the report contains the claim
     and it is not the case that
         the report has a judgement made by another person.
 
-a report is one person's work if
+a report is work by one person if
     the report is under assessment
     and the report has a material claim
     and it is not the case that
         the report is checked by second person
     and a person made every judgement on the report
-    and a person validly signed off the report
+    and the person validly signed off the report
     and it is not the case that
         the report has a check by another person.
 
@@ -339,13 +310,13 @@ a report has unchecked judgements if
     and it is not the case that
         the report is checked by second person
     and it is not the case that
-        the report is one person's work.
+        the report is work by one person.
 
 a report has some checking result if
     the report is checked by second person.
 
 a report has some checking result if
-    the report is one person's work.
+    the report is work by one person.
 
 a report has some checking result if
     the report has unchecked judgements.
@@ -354,7 +325,7 @@ a report has checking result second check if
     the report is checked by second person.
 
 a report has checking result single hand if
-    the report is one person's work.
+    the report is work by one person.
 
 a report has checking result unchecked judgements if
     the report has unchecked judgements.
@@ -366,7 +337,7 @@ a report has an accepted checking result if
     and the practice accepts checking result second check.
 
 a report has an accepted checking result if
-    the report is one person's work
+    the report is work by one person
     and the practice accepts checking result single hand.
 
 a report has an accepted checking result if
