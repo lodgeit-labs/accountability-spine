@@ -95,10 +95,12 @@ jobs:
           git -C le2 log --oneline -1
 
       - name: Rule coverage (jobs 4)
+        # the step fails unless every removal is noticed, with zero timeouts
+        # (exit 0 = all noticed; 1 = unnoticed/timeouts; 2 = tooling problem)
         run: |
-          set +e
-          python tests/check_rule_coverage.py --le2 le2 --jobs 4 > coverage.txt 2>&1
-          echo "coverage_exit=$?" | tee -a coverage.txt
+          set -o pipefail
+          python tests/check_rule_coverage.py --le2 le2 --jobs 4 2>&1 | tee coverage.txt
+          grep -E "condition removals were noticed|NOT NOTICED|TIMEOUT|TOOLING ERROR" coverage.txt | tail -30
 
       - name: Upload coverage output
         if: always()

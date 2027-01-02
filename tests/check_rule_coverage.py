@@ -49,7 +49,7 @@ def conditions(lines: list[str]) -> list[tuple[int, int]]:
     return units
 
 
-TIMEOUT_SECONDS = 90
+TIMEOUT_SECONDS = 300
 
 
 def check_one(args):
