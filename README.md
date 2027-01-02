@@ -48,11 +48,18 @@ The original Logical English engine has a built-in 0.5 s reasoner limit and 0.4 
 answer limit. The 11-link chain needs them raised (the CI workflow raises both to
 5 s in its checkout of the engine; no other engine change).
 
-## What has been verified (2 January 2027)
+## What has been verified (2 January 2027, after the v0.7 review fixes)
 
-- 56 of 56 cases agree across LogicalEnglish2 (a3c2da7), the original Logical
-  English engine (1b31805, limits raised to 5 s in the checkout), the Prolog
-  mirror and the SHACL data gate. Zero LE unread_value warnings.
-- Chain timing: 12 links through the mirror in 0.03 s (limit 2 s).
-- Rule coverage: 113 of 146 condition removals noticed by the cases; 33 not yet
-  noticed (listed in the handoff).
+- 73 of 73 cases agree across LogicalEnglish2 (a3c2da7), the Prolog mirror and
+  the SHACL data gate. The original Logical English engine (1b31805) agrees on
+  every case except three marked `classic_skipped`: the 8-link chain
+  (q12_chain_of_8_links), the 11-link chain (q13_chain_of_11_links) and
+  v7_two_people_unchecked, which exceed the pinned engine's internal reasoner
+  limit. The pinned classic engine is NOT edited in CI. A classic timeout is
+  detected from the engine's "Time limit" warning or an unbound-variable answer
+  and raised as a tooling error, never treated as an empty answer.
+- Zero LE unread_value warnings (zero warnings of any kind from LE2).
+- Chain timing: 12 links through the mirror in 0.026 s (limit 2 s).
+- Rule coverage: NOT to zero. The 2 January 2027 run was started but did not
+  finish in the session; see the handoff. (The earlier v0.7 run reported 113 of
+  146 condition removals noticed; the rule set has since grown.)

@@ -31,7 +31,14 @@ confirmed against LodgeiT before the spine relies on them.
 | 12 | The chain links as data: source records, ledger, financial statements, tax reconciliation, tax return (and individual return, SMSF audit certificate) | D21; `at_link`, `link_requires` | Partial. LodgeiT records the job's statements, tax return and accounts, but not as an explicit named link per the spine's chain. | recalled / inferred |
 | 13 | Person vs agent kind for every actor that prepares, judges, checks, signs off or accepts | D17; `person`, `agent` | Users are people; system/agent actors are not marked as a distinct kind on these acts today. | recalled / inferred |
 | 14 | Arrival level 5 (no document) and the client-ledger-without-source-records record (D22: recorded, not a failure) | D22; `client ledger accepted without source` notice | No explicit record known. Whether the ledger is client supplied without source trace is not a labelled fact today. | recalled / inferred |
-| 15 | Exceptions: which claim or report, the reason, who accepted it (a person, not an agent) | `unresolved_exception`, `accepted_exception`, `acceptance_reason`, `accepted` | Exceptions/notes exist in LodgeiT in some form; who accepted, on which claim, with a reason, is not confirmed. | recalled / inferred |
+| 15 | Exceptions: which claim or report, the reason, who accepted it (a person, not an agent) | D19; `unresolved_exception`, `accepted_exception`, `acceptance_reason`, `accepted` | Exceptions/notes exist in LodgeiT in some form; who accepted, on which claim, with a reason, is not confirmed. | recalled / inferred |
+| 16 | The checker's queue (W-J, working): what a second person checks is the judgements, not the arithmetic — evidence a person accepted, coding and classification choices, tax treatments and elections, estimates, accepted exceptions and their reasons, materiality marks, and accepted opening balances. Facts from a direct feed, matched to a second source, or covered by the evidence policy are not in the checker's queue. | W-J (working, not ruled); `docs/DECISIONS.md` | No. LodgeiT does not record a judgement's kind today (coding choice, estimate, materiality mark, ...), so the spine cannot tell a queue item from an arithmetic fact or a direct feed. A judgement-kind field would be needed. | inferred |
+| 17 | D26: a second person who prepared a claim or is named responsible for it means the job is not "one person's work" | D26; `preparedBy`, `responsibleActor`; `another person involved` | Preparer and responsible actor are recorded on jobs; whether they are a *natural person* and whether they differ from the signer is not a labelled fact today. | recalled / inferred |
+| 18 | D27: a carried fact (from an earlier locked link) takes that link's trust and needs no arrival or reading level of its own | D27; `rests_on_locked`, `support from a link` | Partly. The lock record does not exist in LodgeiT today (item 10); once it does, the spine treats a claim in a report resting on a locked accountable link as carried. | inferred |
+| 19 | D29 opening-balance practice setting: whether the Owner or Admin allows a person to accept opening balances when they cannot be verified against last year's closing balances, and who set that setting | D29; `practice allows a person to accept opening balances`, `opening_setting_set_by` | No. No opening-balance acceptance setting is known in LodgeiT today. | inferred |
+| 20 | D29 opening-balance acceptance: who accepted the opening balances and the reason; result shown as "accepted with exceptions" | D29; `accepted_opening`, `opening_acceptance_reason` | No. Not recorded today as a labelled acceptance with who and why. | inferred |
+| 21 | The two top labels (D31): "Trustworthy" and "Prepared, not independently reviewed", with a chain showing the weaker of its links' labels | D30, D31; `check_top_label`, `trustworthy`, `prepared_not_independently_reviewed` | No. LodgeiT does not show these labels today; the spine derives them. | inferred |
+| 22 | Opening-balance derivation (W-K working): a ledger link that does not rest on a locked prior-year financial statements link is provisional | W-K (derived, working); `at_link ledger`, `rests_on_locked` | No. There is no locked prior-year financial statements link for the spine to read yet (item 11). | inferred |
 
 ## Notes worth carrying to Andrew
 
@@ -41,5 +48,14 @@ confirmed against LodgeiT before the spine relies on them.
 - Items 5, 6 and 13 are the ones the spine's checking result (W-B) cannot do without.
   Without a labelled practitioner sign-off and a per-judgement maker/checker pair,
   the spine can only report "unknown" for checking.
-- Item 11 (provisional opening) is the only position the spine treats as neither
-  failure nor trustworthy; it needs the first-year flag.
+- Item 11 (provisional opening) is no longer a declared flag: under W-K it is
+  derived from a ledger link with no locked prior-year financial statements link.
+  Under D29 a practice setting (with who set it) plus a natural person's acceptance
+  with a reason turns it into "accepted with exceptions"; both are not trustworthy.
+- D31 gives two top labels: "Trustworthy" (needs checked by a second person) and
+  "Prepared, not independently reviewed" (one person's work meeting every other
+  trust condition). "Has unchecked judgements" can never be trustworthy (D30),
+  whatever the practice accepts. A chain shows the weaker of its links' labels.
+- W-J (the checker's queue) is working design, not ruled: the rules treat every
+  person-made judgement as one the second person checks until a judgement-kind is
+  recorded.

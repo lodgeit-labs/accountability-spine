@@ -522,6 +522,7 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--write-generated", action="store_true", help="rewrite the generated .le and .ttl files, then run")
     ap.add_argument("--check-generated", action="store_true", help="fail if the committed generated files are out of date")
+    ap.add_argument("--no-data-mirror", action="store_true", help="LE2 only (used by check_rule_coverage.py for speed): skip the mirror and the data gate")
     a = ap.parse_args()
     problems: list[str] = []
     try:
@@ -554,8 +555,12 @@ def main() -> int:
         # The data gate runs FIRST. Rules are skipped only when the gate itself
         # rejected the input (a cycle in restsOn or a self-citation), never
         # because a case's expected block says so.
-        data = run_shacl(cases)
-        blocked = {cid for cid, v in data.items() if any(x[1] in BLOCKING_VIOLATIONS for x in v)}
+        if a.no_data_mirror:
+            data = {c["id"]: [] for c in cases}
+            blocked = {c["id"] for c in cases if any(f[1] in BLOCKING_VIOLATIONS for f in c["expected"].get("data_violations", []))}
+        else:
+            data = run_shacl(cases)
+            blocked = {cid for cid, v in data.items() if any(x[1] in BLOCKING_VIOLATIONS for x in v)}
         rule_cases = [c for c in cases if c["id"] not in blocked]
         for cid in sorted(blocked):
             print("rules skipped for %s: the data gate rejected the input" % cid, file=sys.stderr if a.json else sys.stdout)
@@ -565,10 +570,11 @@ def main() -> int:
             le_file.write_text(le_with_cases(rules, rule_cases), encoding="utf-8", newline="\n")
             cases_pl = tmp / "cases.pl"
             cases_pl.write_text(mirror_cases(rule_cases), encoding="utf-8", newline="\n")
-            layers["mirror"] = run_mirror(cases_pl)
+            if not a.no_data_mirror:
+                layers["mirror"] = run_mirror(cases_pl)
             if a.le2:
                 layers["le2"], warnings = run_le2(Path(a.le2).resolve(), le_file, [c["id"] for c in rule_cases])
-            if a.classic:
+            if a.classic and not a.no_data_mirror:
                 classic_cases = [c for c in rule_cases if not c.get("classic_skipped")]
                 classic_file = tmp / "cases_classic.le"
                 classic_file.write_text(le_with_cases(rules, classic_cases), encoding="utf-8", newline="\n")
@@ -587,7 +593,7 @@ def main() -> int:
             for name in layers:
                 row["layers"][name] = True
             want_data = sorted(c["expected"]["data_violations"])
-            row["layers"]["data"] = data[c["id"]] == want_data
+            row["layers"]["data"] = True if a.no_data_mirror else data[c["id"]] == want_data
             if not row["layers"]["data"]:
                 row["problems"].append("data gate: got %s, expected %s" % (data[c["id"]], want_data))
             row["gate"] = "blocked at the data gate; rules skipped"
@@ -637,13 +643,16 @@ def main() -> int:
             # check 3: shared checks agree with the data gate
             rule_side = {(f[1], f[2]) for f in got["check_failure_reasons"] if f[2] in shared}
             data_side = {(f[0], f[1]) for f in data[c["id"]] if f[1] in shared}
-            if rule_side != data_side:
+            if not a.no_data_mirror and rule_side != data_side:
                 row["problems"].append("%s and the data gate disagree on shared checks: rules %s, data gate %s"
                                        % (name, sorted(rule_side), sorted(data_side)))
         want_data = sorted(c["expected"]["data_violations"])
-        row["layers"]["data"] = data[c["id"]] == want_data
-        if not row["layers"]["data"]:
-            row["problems"].append("data gate: got %s, expected %s" % (data[c["id"]], want_data))
+        if a.no_data_mirror:
+            row["layers"]["data"] = True
+        else:
+            row["layers"]["data"] = data[c["id"]] == want_data
+            if not row["layers"]["data"]:
+                row["problems"].append("data gate: got %s, expected %s" % (data[c["id"]], want_data))
         row["data_complete"] = not want_data
         row["gate"] = "pass" if (not want_data and all(v == "accountable" for v in c["expected"]["accountability_effective"].values())
                                  and all(v == "second_check" for v in c["expected"]["checking_result"].values())

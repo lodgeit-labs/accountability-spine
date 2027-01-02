@@ -52,13 +52,16 @@ jobs:
           git -C classic checkout --quiet "$CLASSIC_COMMIT"
           git -C classic log --oneline -1
 
-      - name: Raise the original engine's internal time limits for the long chain
-        run: |
-          sed -i 's/Limit=0.5,/Limit=5.0,/' classic/reasoner.pl
-          sed -i 's/MAX_SECONDS=0.4/MAX_SECONDS=5.0/' classic/le_answer.pl
-
       - name: Every case through every layer
         run: python tests/run_all_layers.py --le2 le2 --classic classic --require-engines --check-generated
+
+      # The pinned classic engine is NOT edited in CI (no sed on its time limits).
+      # The long chains (q12 8 links, q13 11 links) and one case that exceeds the
+      # pinned engine's internal 0.5 s reasoner limit after the v0.7 review rules
+      # (v7_two_people_unchecked) are marked "classic_skipped" in tests/cases.json;
+      # they still run in LE2, the mirror and the data gate. A classic timeout is
+      # never accepted as an answer: the runner raises a tooling error on the
+      # engine's "Time limit" warning or on an answer with an unbound variable.
 
       - name: File hashes
         run: sha256sum -c SHA256SUMS.txt

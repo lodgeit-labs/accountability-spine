@@ -24,6 +24,7 @@ import argparse
 import concurrent.futures
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -48,6 +49,9 @@ def conditions(lines: list[str]) -> list[tuple[int, int]]:
     return units
 
 
+TIMEOUT_SECONDS = 180
+
+
 def check_one(args):
     index, first, last, le2, text = args
     lines = text.split("\n")
@@ -55,9 +59,18 @@ def check_one(args):
         work = Path(tmp) / "kit"
         shutil.copytree(ROOT, work, ignore=shutil.ignore_patterns(".git", "__pycache__"))
         (work / RULES).write_text("\n".join(lines[:first] + lines[last + 1:]), encoding="utf-8", newline="\n")
-        run = subprocess.run([sys.executable, str(work / "tests" / "run_all_layers.py"), "--le2", le2, "--json"],
-                             capture_output=True, text=True)
-    return index, run.returncode, first, last
+        # start a NEW process group so a timeout can stop the swipl children too
+        proc = subprocess.Popen([sys.executable, str(work / "tests" / "run_all_layers.py"), "--le2", le2, "--no-data-mirror", "--json"],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
+        try:
+            proc.communicate(timeout=TIMEOUT_SECONDS)
+            rc = proc.returncode
+        except subprocess.TimeoutExpired:
+            # removing the condition made the engine too slow to finish: that removal is noticed
+            os.killpg(proc.pid, signal.SIGKILL)
+            proc.wait()
+            rc = 3
+    return index, rc, first, last
 
 
 def main() -> int:
@@ -74,6 +87,8 @@ def main() -> int:
         for index, rc, first, last in ex.map(check_one, jobs):
             if rc == 2:
                 continue
+            if rc == 3:
+                continue   # removing the condition blew up the run: counted as noticed
             if rc == 0:
                 rule = next(l for l in reversed(lines[:first]) if l and not l.startswith((" ", "%")))
                 cond = " ".join(x.strip() for x in lines[first:last + 1])

@@ -64,5 +64,71 @@ A v0.7 material claim that meets the floor explicitly uses `arrival_level` and
 The remaining v0.6 cases were dropped with the model they tested: the review
 ladder (independent / single_principal / unreviewed), required minimum review,
 required single-principal, the one-person declaration and the v0.6 exception
-carry-forward shapes. v0.7 adds 47 new cases of its own for judgements, checks,
-the two ladders, the floor, the practice setting and the Australian chain.
+carry-forward shapes. v0.7 adds new cases of its own for judgements, checks,
+the two ladders, the floor, the practice setting and the Australian chain
+(73 cases at the 2 January 2027 review fixes).
+
+## Every dropped v0.6 case (v0.6 had 80 cases; 56 became v0.7 at first, 73 after the review fixes)
+
+| v0.6 case id | Reason dropped |
+|---|---|
+| tc7_empty_report | Report with no claims. v0.7 still rejects it (`missing material claim`) but no case carries it forward. |
+| tc9_missing_review | v0.6 review ladder removed; checking is now the three checking results (`checked by a second person`, `prepared, not independently reviewed`, `has unchecked judgements`). |
+| d2_responsible_actor_reviews | v0.6 review-ladder case; review replaced by checks on judgements (D19, W-A). |
+| d3_immaterial_claim_alongside | v0.6 model; immaterial-claim handling in v0.7 is covered by `v7_notice_immaterial_open_exception`. |
+| d4_extra_unauthorised_reviewer | Reviewer role removed; an unauthorised checker is covered by `v7_check_unauthorised`. |
+| m1_two_material_claims_one_bad | v0.6 multi-claim failure shape; not carried forward under the two-ladder model. |
+| m2_two_reports | v0.6 multi-report shape; not carried forward. |
+| ev_client_confirmed_trustworthy | v0.6 `evidence_level` removed; client-confirmed maps to arrival 3 / reading 4, below the floor (cf. `v7_floor_below`). |
+| ev_immaterial_ledger_only_trustworthy | v0.6 `evidence_level` removed; the v0.7 floor reads material claims only. |
+| ae_report_accepted_exception | Report-level accepted exception not carried as a case; claim-level acceptance is `v7_accepted_exception`, invalid acceptance `v7_report_exception_agent_acceptance`. |
+| ae_accepted_and_unresolved | v0.6 multiple-exception shape; not carried forward. |
+| ae_accepted_with_missing_review | v0.6 review ladder removed. |
+| ae_acceptance_no_reason | The v0.7 rule still needs an acceptance reason (`acceptance reason`); not carried as its own case (`v7_report_exception_agent_acceptance` is the invalid-acceptance case). |
+| ae_acceptance_person_and_agent | Actor-kind contradictions are covered by `v7_actor_kind_contradictory`. |
+| ae_immaterial_claim_accepted_exception | v0.6 model; not carried forward. |
+| ae_report_accepted_exception_no_material_claim | v0.6 combined shape; not carried forward. |
+| sp_agent_prepares_practitioner_signs | v0.6 required single-principal (review ladder) removed. |
+| sp_single_principal_with_independent_review | v0.6 required single-principal removed. |
+| sp_two_people_act_not_a_failure | v0.6 required single-principal removed. |
+| sp_agent_sole_no_review | v0.6 required single-principal removed. |
+| sp_agent_declared_sole_practitioner | v0.6 one-person declaration removed (D31 replaces it with the separate label). |
+| sp_declared_missing_evidence | v0.6 one-person declaration removed. |
+| sp_sole_unresolved_exception | v0.6 one-person declaration removed. |
+| sp_immaterial_claim_in_accepted_report | v0.6 single-principal model removed. |
+| ak_no_signoff | Sign-off is still a v0.7 trust condition; not carried as its own case. |
+| ak_agent_signoff | Agents cannot sign off (D17, natural person); covered by the person test, not carried as its own case. |
+| ak_agent_reviewer_person_signoff | v0.6 reviewer role removed. |
+| ch_claim_cites_assessed_prior_link | v0.7 reads locked results only (D18); citing an assessed result is now RDF-only data-gate input (`v7_self_citation`). |
+| ch_rests_on_unsigned_link | v0.7 locks carry accountability/checking/trust values, not a separate sign-off; covered by the locked-untrustworthy cases. |
+| ch_rests_on_single_principal_link | v0.6 review ladder removed; cf. `v7_chain_link_untrustworthy`. |
+| au_tax_return_with_statements | Positive Australian chain not carried; v0.7 has the partial-link cases (`v7_au_*`). |
+| au_lodgement_shows_lodged | Lodgement is not a link in v0.7 (D21); `shown as lodged` is defined on tax return links. |
+| au_display_only_at_lodgement | Lodgement is not a link in v0.7 (D21). |
+| p1_one_person_two_claims_one_reviewed | Fable v0.6 probe tied to the review ladder; removed with it. |
+| p2_one_person_unreviewed_accepted_exception | Fable v0.6 probe tied to the review ladder; removed with it. |
+| p3_one_person_reviewed_rests_on_single_principal | Fable v0.6 probe tied to single-principal links; removed with the ladder. |
+| p4_clean_report_rests_on_accepted_with_exceptions | Fable v0.6 probe; covered in v0.7 by `v7_chain_link_accepted`. |
+| p5_one_person_chain_cites_prior_result_only | Fable v0.6 probe tied to citing an assessed result; v0.7 reads locked results only. |
+| p8_report_exception_accepted_by_agent_no_reason | Fable v0.6 probe; cf. `v7_report_exception_agent_acceptance`. |
+| p9_cites_ledger_only_prior_without_rests_on | Fable v0.6 probe tied to citing an assessed result; removed (D18). |
+| ch3_exception_carries_across_three_links | v0.6 exception carry-forward; v0.7 carries a locked accepted exception (`v7_chain_link_accepted`). |
+| fw_firm_job_only_single_principal_review | v0.6 review ladder removed. |
+| ag_agent_only_reviewer | Reviewer role removed; agents cannot check (D17), covered by `v7_check_unauthorised` and the unchecked path. |
+| ag_agent_responsible_actor | v0.7 still needs a natural person responsible; not carried as its own case (cf. `v7_missing_responsible_person`). |
+| cov_evidence_not_valid | v0.7 still requires valid support; not carried as its own case (cf. `v7_missing_evidence`, `v7_notice_unusable_evidence`). |
+| cov_acceptance_person_and_agent_same | Actor-kind contradiction covered by `v7_actor_kind_contradictory`. |
+| cov_acceptance_untyped_actor | Actor-kind not stated covered by `v7_actor_kind_not_stated`. |
+| cov_authorized_preparer_reviews | v0.6 review ladder removed. |
+
+## New cases added by the 2 January 2027 review fixes
+
+v7_probe_judgement_by_other_signed_by_alice, v7_probe_policy_setter_checks_own,
+v7_probe_second_preparer, v7_probe_second_responsible,
+v7_probe_lock_accepted_with_trust_yes, v7_dg_lock_failed_trust_yes,
+v7_dg_lock_unassessed_trust_yes, v7_dg_lock_single_hand_trust_yes,
+v7_dg_two_locks_same_prior, v7_opening_accepted_allowed,
+v7_opening_acceptance_not_allowed, v7_opening_acceptance_no_reason,
+v7_opening_with_prior_statements, v7_profile_without_link, v7_carried_fact,
+v7_checking_setting_no_setter, v7_checking_setting_not_stated
+(17 new cases; 56 to 73).

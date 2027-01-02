@@ -64,6 +64,7 @@ def build_facts() -> list[list[str]]:
                           "accountable", "second_check", "yes", "lock_%03d" % i])
     for res in ("second_check", "single_hand", "unchecked_judgements"):
         facts.append(["practice_accepts", res])
+    facts.append(["checking_setting_set_by", "alice"])
     return facts
 
 
