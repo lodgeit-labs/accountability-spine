@@ -51,8 +51,8 @@ runs there.
 
 ## What has been verified (2 January 2027, after the v0.7 review-2 fixes)
 
-- 85 of 85 cases agree across LogicalEnglish2 (a3c2da7), the Prolog mirror and
-  the SHACL data gate; classic 83 of 83 run, 2 skipped (the two long chains).
+- 107 of 107 cases agree across LogicalEnglish2 (a3c2da7), the Prolog mirror and
+  the SHACL data gate; classic 105 of 105 run, 2 skipped (the two long chains).
 - Zero LE2 warnings (zero unread_value warnings).
 - Chain timing: 12 links through the mirror in ~0.03 s (limit 2 s).
 - Rule coverage: see the handoff; the workflow_dispatch coverage job runs

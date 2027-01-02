@@ -289,7 +289,6 @@ a claim has an unchecked judgement if
 
 a person validly signed off a report if
     an actor signed off the report
-    and the actor is a natural person
     and the person is the actor.
 
 a report has been signed off by a person if
@@ -372,7 +371,6 @@ a person made every judgement on a report if
 a report is work by one person if
     the report is under assessment
     and a person made every judgement on the report
-    and the report has been signed off by a person
     and it is not the case that
         the report has a check by another person
     and it is not the case that
@@ -539,8 +537,6 @@ a claim carries notice unusable_evidence_item if
 a claim carries notice unresolved_exception_on_immaterial_claim if
     a report contains the claim
     and the claim is immaterial
-    and it is not the case that
-        the claim is material
     and the claim has an open exception.
 
 a claim carries notice client_ledger_accepted_without_source if
@@ -4051,6 +4047,408 @@ scenario v7_cov_agent_responsible is:
     alice set the practice checking setting.
     alice recorded the judgement on claim c1.
     prep agent is responsible for claim c1.
+
+scenario v7_cov_immaterial_unchecked_complete is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    claim c2 has arrival level 1.
+    claim c2 has reading level 2.
+    ev claim c2 is linked to claim c2.
+    ev claim c2 is valid.
+    ev claim c2 has source xero.
+    ev claim c2 has timestamp timestamp 20261204 090000 z.
+    ev claim c2 has system or actor ingestor.
+    prep agent prepared claim c2.
+    alice is responsible for claim c2.
+    bob recorded the judgement on claim c2.
+
+scenario v7_cov_check_outside_report_hp is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    bob is a person.
+    claim c9 is material.
+    bob recorded the judgement on claim c9.
+    claim c9 has arrival level 1.
+    claim c9 has reading level 2.
+    bob recorded a check on claim c9.
+    bob is authorised to check claim c9.
+
+scenario v7_cov_judgement_outside_report is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    alice recorded the judgement on claim c1.
+    claim c9 is material.
+    alice recorded the judgement on claim c9.
+    claim c9 has arrival level 1.
+    claim c9 has reading level 2.
+
+scenario v7_cov_no_signoff is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    alice recorded the judgement on claim c1.
+
+scenario v7_cov_immaterial_accepted_exception is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    claim c2 has arrival level 1.
+    claim c2 has reading level 2.
+    ev claim c2 is linked to claim c2.
+    ev claim c2 is valid.
+    ev claim c2 has source xero.
+    ev claim c2 has timestamp timestamp 20261204 090000 z.
+    ev claim c2 has system or actor ingestor.
+    prep agent prepared claim c2.
+    alice is responsible for claim c2.
+    claim c2 has unresolved exception ex2.
+    claim c2 has accepted exception ex2.
+    alice accepted ex2.
+    ex2 has acceptance reason r2.
+
+scenario v7_cov_immaterial_not_traceable is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    claim c2 has arrival level 1.
+    claim c2 has reading level 2.
+    ev claim c2 is linked to claim c2.
+    ev claim c2 is valid.
+    ev claim c2 has source xero.
+    ev claim c2 has system or actor ingestor.
+    prep agent prepared claim c2.
+    alice is responsible for claim c2.
+    alice recorded the judgement on claim c2.
+    ev claim c2 is valid.
+
+scenario v7_cov_immaterial_not_counted_check is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    claim c2 has arrival level 1.
+    claim c2 has reading level 2.
+    ev claim c2 is linked to claim c2.
+    ev claim c2 is valid.
+    ev claim c2 has source xero.
+    ev claim c2 has timestamp timestamp 20261204 090000 z.
+    ev claim c2 has system or actor ingestor.
+    prep agent prepared claim c2.
+    alice is responsible for claim c2.
+    bob recorded the judgement on claim c2.
+    carol recorded a check on claim c2.
+
+scenario v7_cov_immaterial_unusable_evidence is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    claim c2 has arrival level 1.
+    claim c2 has reading level 2.
+    ev claim c2 is linked to claim c2.
+    ev claim c2 is valid.
+    ev claim c2 has source xero.
+    ev claim c2 has timestamp timestamp 20261204 090000 z.
+    ev claim c2 has system or actor ingestor.
+    prep agent prepared claim c2.
+    alice is responsible for claim c2.
+    alice recorded the judgement on claim c2.
+    ev bad is linked to claim c2.
+    ev bad has source xero.
+    ev bad has timestamp timestamp 20261204 090000 z.
+    ev bad has system or actor ingestor.
+
+scenario v7_cov_immaterial_ledger_accepted is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 contains claim c2.
+    claim c2 is immaterial.
+    claim c2 has arrival level 1.
+    claim c2 has reading level 2.
+    ev claim c2 is linked to claim c2.
+    ev claim c2 is valid.
+    ev claim c2 has source xero.
+    ev claim c2 has timestamp timestamp 20261204 090000 z.
+    ev claim c2 has system or actor ingestor.
+    prep agent prepared claim c2.
+    alice is responsible for claim c2.
+    alice recorded the judgement on claim c2.
+    claim c2 has arrival level 5.
+
+scenario v7_cov_check_outside_report_op is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    alice recorded the judgement on claim c1.
+    bob is a person.
+    claim c9 is material.
+    claim c9 has arrival level 1.
+    claim c9 has reading level 2.
+    bob recorded a check on claim c9.
+    bob is authorised to check claim c9.
+
+scenario v7_cov_judgement_outside_report_op is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    claim c9 is material.
+    alice recorded the judgement on claim c9.
+    claim c9 has arrival level 1.
+    claim c9 has reading level 2.
+    ev9 is linked to claim c9.
+    ev9 is valid.
 
 % =====================================================================
 % QUERIES

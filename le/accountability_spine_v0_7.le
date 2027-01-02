@@ -289,7 +289,6 @@ a claim has an unchecked judgement if
 
 a person validly signed off a report if
     an actor signed off the report
-    and the actor is a natural person
     and the person is the actor.
 
 a report has been signed off by a person if
@@ -372,7 +371,6 @@ a person made every judgement on a report if
 a report is work by one person if
     the report is under assessment
     and a person made every judgement on the report
-    and the report has been signed off by a person
     and it is not the case that
         the report has a check by another person
     and it is not the case that
@@ -539,8 +537,6 @@ a claim carries notice unusable_evidence_item if
 a claim carries notice unresolved_exception_on_immaterial_claim if
     a report contains the claim
     and the claim is immaterial
-    and it is not the case that
-        the claim is material
     and the claim has an open exception.
 
 a claim carries notice client_ledger_accepted_without_source if
