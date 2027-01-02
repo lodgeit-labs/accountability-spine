@@ -60,10 +60,10 @@ acct:MaterialClaimArrivalLevelShape
                 $this a acct:MaterialClaim .
                 FILTER NOT EXISTS { $this acct:arrivalLevel ?l . }
                 FILTER NOT EXISTS {
-                    ?report acct:containsClaim $this ;
-                            acct:restsOn ?prior ;
-                            acct:lockedAccountability ?a .
-                    FILTER (?a != "failed" && ?a != "not_assessed")
+                    $this acct:carriedFrom ?prior .
+                    ?report acct:containsClaim $this ; acct:restsOnLock ?lock .
+                    ?lock acct:priorReport ?prior .
+                    FILTER NOT EXISTS { $this acct:evidence ?e . }
                 }
             }
         """
@@ -81,10 +81,10 @@ acct:MaterialClaimReadingLevelShape
                 $this a acct:MaterialClaim .
                 FILTER NOT EXISTS { $this acct:readingLevel ?l . }
                 FILTER NOT EXISTS {
-                    ?report acct:containsClaim $this ;
-                            acct:restsOn ?prior ;
-                            acct:lockedAccountability ?a .
-                    FILTER (?a != "failed" && ?a != "not_assessed")
+                    $this acct:carriedFrom ?prior .
+                    ?report acct:containsClaim $this ; acct:restsOnLock ?lock .
+                    ?lock acct:priorReport ?prior .
+                    FILTER NOT EXISTS { $this acct:evidence ?e . }
                 }
             }
         """
@@ -171,10 +171,10 @@ acct:CircularChainShape
     acct:violationCode "circular_chain" ;
     sh:targetClass acct:Report ;
     sh:sparql [
-        sh:message "circular_chain: the report rests on itself through acct:restsOn." ;
+        sh:message "circular_chain: the report rests on itself through its locks." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
-            SELECT $this WHERE { $this acct:restsOn+ $this . }
+            SELECT $this WHERE { $this (acct:restsOnLock/acct:priorReport)+ $this . }
         """
     ] .
 
@@ -185,7 +185,7 @@ acct:ReportWellFormedShape
     acct:violationCode "malformed_value" ;
     sh:targetClass acct:Report ;
     sh:property [ sh:path acct:containsClaim ; sh:class acct:Claim ; sh:message "malformed_value: containsClaim must point to a Claim." ] ;
-    sh:property [ sh:path acct:restsOn ; sh:class acct:Report ; sh:message "malformed_value: restsOn must point to a Report." ] ;
+    sh:property [ sh:path acct:restsOnLock ; sh:class acct:Lock ; sh:message "malformed_value: restsOnLock must point to a Lock." ] ;
     sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: assuranceProceduresCompleted must be a single boolean." ] ;
     sh:property [ sh:path acct:atLink ; sh:in ( "source_records" "ledger" "financial_statements" "tax_reconciliation" "tax_return" "tax_return_individual" "smsf_tax_return" ) ; sh:message "malformed_value: atLink must be an Australian profile link name." ] .
 
@@ -217,19 +217,35 @@ acct:EvidenceItemWellFormedShape
 
 # --- v0.7 review fixes: locks that contradict themselves, and two locks for one report ---
 
+acct:LockWellFormedShape
+    a sh:NodeShape ;
+    acct:violationCode "malformed_value" ;
+    sh:targetClass acct:Lock ;
+    sh:property [ sh:path acct:priorReport ; sh:class acct:Report ; sh:maxCount 1 ; sh:message "malformed_value: priorReport must point to one Report." ] ;
+    sh:property [ sh:path acct:lockedAccountability ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:message "malformed_value: lockedAccountability must be one string." ] ;
+    sh:property [ sh:path acct:lockedChecking ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:message "malformed_value: lockedChecking must be one string." ] ;
+    sh:property [ sh:path acct:lockedTrustworthy ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:message "malformed_value: lockedTrustworthy must be one string." ] ;
+    sh:property [ sh:path acct:lockedTopLabel ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:in ( "trustworthy" "prepared_not_independently_reviewed" "none" ) ; sh:message "malformed_value: lockedTopLabel must be trustworthy, prepared_not_independently_reviewed or none." ] ;
+    sh:property [ sh:path acct:lockId ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:message "malformed_value: lockId must be one string." ] .
+
 acct:LockValuesContradictoryShape
     a sh:NodeShape ;
     acct:violationCode "lock_values_contradictory" ;
-    sh:targetClass acct:Report ;
+    sh:targetClass acct:Lock ;
     sh:sparql [
-        sh:message "lock_values_contradictory: the locked values contradict each other (trustworthy yes needs accountable and second_check)." ;
+        sh:message "lock_values_contradictory: the lock's values and its locked top label contradict each other." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
             SELECT $this WHERE {
-                $this acct:lockedTrustworthy "yes" .
-                { $this acct:lockedAccountability ?a . FILTER (?a != "accountable") }
-                UNION
-                { $this acct:lockedChecking ?c . FILTER (?c != "second_check") }
+                $this acct:lockedTopLabel ?label ;
+                      acct:lockedAccountability ?a ;
+                      acct:lockedChecking ?c ;
+                      acct:lockedTrustworthy ?t .
+                FILTER (
+                    (?label = "trustworthy" && (STR(?a) != "accountable" || STR(?c) != "second_check" || STR(?t) != "yes"))
+                 || (?label = "prepared_not_independently_reviewed" && (STR(?a) != "accountable" || STR(?t) != "no" || STR(?c) = "unchecked_judgements"))
+                 || (?label = "none" && (STR(?a) = "accountable" && STR(?c) = "second_check" && STR(?t) = "yes"))
+                )
             }
         """
     ] .
@@ -239,13 +255,15 @@ acct:ConflictingLocksShape
     acct:violationCode "conflicting_locks" ;
     sh:targetClass acct:Report ;
     sh:sparql [
-        sh:message "conflicting_locks: the report carries two different lock identifiers (two locks for the same prior link)." ;
+        sh:message "conflicting_locks: the report carries two different locks on the same prior report." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
             SELECT $this WHERE {
-                $this acct:lockId ?x .
-                $this acct:lockId ?y .
-                FILTER (STR(?x) != STR(?y))
+                $this acct:restsOnLock ?l1 .
+                $this acct:restsOnLock ?l2 .
+                ?l1 acct:priorReport ?p .
+                ?l2 acct:priorReport ?p .
+                FILTER (?l1 != ?l2)
             }
         """
     ] .

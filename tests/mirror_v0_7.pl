@@ -6,7 +6,7 @@
            generated_by/2, arrival_level/2, reading_level/2, judged_by/2, checked_by/2,
            authorised_to_check/2, check_conflict/2, unresolved_exception/2, accepted_exception/2,
            report_accepted_exception/2, accepted/2, acceptance_reason/2, signed_off/2,
-           rests_on_locked/6, at_link/2, link_requires/2, person/1, agent/1, practice_accepts/1,
+           rests_on_locked/7, carried_from/2, at_link/2, link_requires/2, person/1, agent/1, practice_accepts/1,
            policy_covers/1, policy_set_by/1, checking_setting_set_by/1,
            practice_allows_opening_acceptance/0, opening_setting_set_by/1,
            accepted_opening/2, opening_acceptance_reason/2, audit_certificate/1.
@@ -18,19 +18,22 @@ traceable_provenance(E) :- source(E, _), timestamp(E, _), generated_by(E, _).
 valid_support(E, C) :- linked(E, C), valid(E), \+ superseded(E).
 traceable_support(E, C) :- valid_support(E, C), traceable_provenance(E).
 
-rests_on(R, P) :- rests_on_locked(R, P, _, _, _, _).
-rests_unassessed(R) :- rests_on_locked(R, _, not_assessed, _, _, _).
-rests_failed(R) :- rests_on_locked(R, _, failed, _, _, _).
-rests_trustworthy(R) :- rests_on_locked(R, _, _, _, yes, _).
-rests_untrustworthy(R) :- rests_on_locked(R, _, _, _, no, _).
-locked_accepted(R) :- rests_on_locked(R, _, accepted_with_exceptions, _, _, _).
-link_is_clean(accountable, second_check, yes).
-link_is_clean(accountable, single_hand, no).
-not_clean_link(R) :- rests_on_locked(R, _, A, C, T, _), \+ link_is_clean(A, C, T).
+rests_on(R, P) :- rests_on_locked(R, P, _, _, _, _, _).
+rests_unassessed(R) :- rests_on_locked(R, _, not_assessed, _, _, _, _).
+rests_failed(R) :- rests_on_locked(R, _, failed, _, _, _, _).
+rests_trustworthy(R) :- rests_on_locked(R, _, _, _, yes, _, _).
+rests_untrustworthy(R) :- rests_on_locked(R, _, _, _, no, _, _).
+locked_accepted(R) :- rests_on_locked(R, _, accepted_with_exceptions, _, _, _, _).
+link_is_clean(trustworthy).
+link_is_clean(prepared_not_independently_reviewed).
+not_clean_link(R) :- rests_on_locked(R, _, _, _, _, _, L), \+ link_is_clean(L).
+link_prepared_without_review(R) :- rests_on_locked(R, _, _, _, _, _, prepared_not_independently_reviewed).
 
 support_from_link(C) :-
-    contains(R, C), rests_on_locked(R, _, A, _, _, _), A \== failed, A \== not_assessed.
+    contains(R, C), rests_on_locked(R, _, A, _, _, _, _), A \== failed, A \== not_assessed.
 traceable_from_link(C) :- support_from_link(C).
+carried_from_link(C) :-
+    contains(R, C), carried_from(C, P), rests_on_locked(R, P, _, _, _, _, _), \+ linked(_, C).
 
 % --- 1b. facts that must be recorded ---
 stated_materiality(C) :- material(C).
@@ -61,6 +64,9 @@ judgement_by_another(R) :- judged_by(P, C), is_person(P), contains(R, C), signed
 check_by_another(R) :- counted_check(P, C), contains(R, C), signed_off(Q, R), is_person(Q), P \== Q.
 another_person_involved(R) :- preparer_person(P, C), contains(R, C), signed_off(Q, R), is_person(Q), P \== Q.
 another_person_involved(R) :- responsible_person(P, C), contains(R, C), signed_off(Q, R), is_person(Q), P \== Q.
+another_person_involved(R) :- accepted(P, E), is_person(P), contains(R, C), accepted_exception(C, E), signed_off(Q, R), is_person(Q), P \== Q.
+another_person_involved(R) :- accepted(P, E), is_person(P), report_accepted_exception(R, E), signed_off(Q, R), is_person(Q), P \== Q.
+another_person_involved(R) :- accepted_opening(R, P), is_person(P), signed_off(Q, R), is_person(Q), P \== Q.
 
 % --- 4. checking result ---
 claim_without_judgement(R) :- contains(R, C), material(C), \+ has_judgement(C).
@@ -96,8 +102,8 @@ report_has_valid_accepted(R) :- accepted_opening_balance(R).
 claim_fails(C, materiality_not_stated) :- contains(_, C), \+ stated_materiality(C).
 claim_fails(C, missing_preparer) :- contains(_, C), material(C), \+ has_recorded_preparer(C).
 claim_fails(C, missing_responsible_person) :- contains(_, C), material(C), \+ has_responsible_person(C).
-claim_fails(C, arrival_level_not_stated) :- contains(_, C), material(C), \+ arrival_level(C, _), \+ support_from_link(C).
-claim_fails(C, reading_level_not_stated) :- contains(_, C), material(C), \+ reading_level(C, _), \+ support_from_link(C).
+claim_fails(C, arrival_level_not_stated) :- contains(_, C), material(C), \+ arrival_level(C, _), \+ carried_from_link(C).
+claim_fails(C, reading_level_not_stated) :- contains(_, C), material(C), \+ reading_level(C, _), \+ carried_from_link(C).
 claim_fails(C, missing_supporting_evidence) :- contains(_, C), material(C), \+ has_valid_supporting_evidence(C).
 claim_fails(C, missing_traceable_provenance) :-
     contains(_, C), material(C), has_valid_supporting_evidence(C), \+ has_traceable_supporting_evidence(C).
@@ -153,13 +159,12 @@ checking_value(R, single_hand) :- one_persons_work(R).
 checking_value(R, unchecked_judgements) :- unchecked_judgements(R).
 
 % --- 11. trust and the two top labels ---
-below_floor(C) :- material(C), \+ reading_level(C, 2), \+ arrival_level(C, 1), \+ support_from_link(C).
+below_floor(C) :- material(C), \+ reading_level(C, 2), \+ arrival_level(C, 1), \+ carried_from_link(C).
 report_below_floor(R) :- contains(R, C), below_floor(C).
 report_arrival5(R) :- contains(R, C), material(C), arrival_level(C, 5).
 trustworthy(R) :- eff_acc(R, accountable), checked_by_second(R), practice_accepts('second_check'),
     person_signoff(R), assurance_completed(R),
     \+ provisional_opening(R), \+ report_arrival5(R), \+ report_below_floor(R), \+ rests_untrustworthy(R).
-link_prepared_without_review(R) :- rests_on_locked(R, _, accountable, single_hand, no, _).
 prepared_not_independently_reviewed(R) :- own_acc(R, accountable), one_persons_work(R), person_signoff(R),
     assurance_completed(R), \+ provisional_opening(R), \+ report_arrival5(R), \+ report_below_floor(R),
     \+ not_clean_link(R).
@@ -169,7 +174,7 @@ prepared_not_independently_reviewed(R) :- own_acc(R, accountable), checked_by_se
     \+ not_clean_link(R).
 
 % --- profile ---
-link_at(R, L) :- rests_on_locked(R, P, _, _, _, _), at_link(P, L).
+link_at(R, L) :- rests_on_locked(R, P, _, _, _, _, _), at_link(P, L).
 profile_present :- link_requires(_, _).
 provisional_opening(R) :- at_link(R, ledger), \+ link_at(R, financial_statements).
 opening_setting_attributed :- opening_setting_set_by(A), is_person(A).
@@ -193,7 +198,7 @@ clear :-
                         reading_level/2, judged_by/2, checked_by/2, authorised_to_check/2,
                         check_conflict/2, unresolved_exception/2, accepted_exception/2,
                         report_accepted_exception/2, accepted/2, acceptance_reason/2,
-                        signed_off/2, rests_on_locked/6, at_link/2, link_requires/2,
+                        signed_off/2, rests_on_locked/7, carried_from/2, at_link/2, link_requires/2,
                         person/1, agent/1, practice_accepts/1, policy_covers/1,
                         policy_set_by/1, checking_setting_set_by/1,
                         practice_allows_opening_acceptance/0, opening_setting_set_by/1,

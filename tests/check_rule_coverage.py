@@ -82,20 +82,30 @@ def main() -> int:
     lines = text.split("\n")
     units = conditions(lines)
     unnoticed = []
+    timeouts = []
+    errors = []
     jobs = [(i, first, last, a.le2, text) for i, (first, last) in enumerate(units)]
+    done = 0
     with concurrent.futures.ProcessPoolExecutor(max_workers=a.jobs) as ex:
         for index, rc, first, last in ex.map(check_one, jobs):
+            done += 1
+            rule = next(l for l in reversed(lines[:first]) if l and not l.startswith((" ", "%")))
+            cond = " ".join(x.strip() for x in lines[first:last + 1])
             if rc == 2:
-                continue
-            if rc == 3:
-                continue   # removing the condition blew up the run: counted as noticed
-            if rc == 0:
-                rule = next(l for l in reversed(lines[:first]) if l and not l.startswith((" ", "%")))
-                cond = " ".join(x.strip() for x in lines[first:last + 1])
+                errors.append((rule, cond))
+                print("TOOLING ERROR on removal: %s  |  %s" % (rule, cond), flush=True)
+            elif rc == 3:
+                # a timed-out removal is NOT counted as noticed; it is reported separately
+                timeouts.append((rule, cond))
+                print("TIMEOUT (not noticed): %s  |  %s" % (rule, cond), flush=True)
+            elif rc == 0:
                 unnoticed.append((rule, cond))
                 print("NOT NOTICED: %s  |  %s" % (rule, cond), flush=True)
-    print("%d of %d condition removals were noticed by the cases" % (len(units) - len(unnoticed), len(units)))
-    return 1 if unnoticed else 0
+            if done % 10 == 0:
+                print("progress: %d of %d removals finished" % (done, len(units)), flush=True)
+    print("%d of %d condition removals were noticed by the cases; %d unnoticed; %d timed out; %d tooling errors"
+          % (len(units) - len(unnoticed) - len(timeouts) - len(errors), len(units), len(unnoticed), len(timeouts), len(errors)))
+    return 1 if (unnoticed or timeouts or errors) else 0
 
 
 if __name__ == "__main__":

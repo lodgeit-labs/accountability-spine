@@ -86,12 +86,14 @@ the templates are:
     *a report* has opening acceptance reason *a reason*,
     *a report* has an accepted opening balance,
 % --- core: the chain (D18: locked results only) ---
-    *a report* rests on *a prior report* with locked accountability *an accountability value* and locked checking *a checking value* and locked trustworthy *a trust value* and lock identifier *a lock*,
+    *a report* rests on *a prior report* with locked accountability *an accountability value* and locked checking *a checking value* and locked trustworthy *a trust value* and lock identifier *a lock* and locked top label *a label*,
     *a report* rests on a link that is not assessed,
     *a report* rests on a failed link,
     *a report* rests on a link that is not trustworthy,
     *a claim* has support from a link,
     *a claim* has traceable support from a link,
+    *a claim* is carried from *a prior report*,
+    *a claim* is carried from a link,
     *a report* has a locked accepted exception,
     *a report* has a locked failed link,
     *a report* has an accepted checking result,
@@ -164,34 +166,34 @@ an evidence item provides traceable support for a claim if
 % --- 1a. The chain: locked results only (D18) ---
 
 a report rests on a link that is not assessed if
-    the report rests on a prior report with locked accountability not assessed and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
+    the report rests on a prior report with locked accountability not assessed and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label a label.
 
 a report rests on a failed link if
-    the report rests on a prior report with locked accountability failed and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
+    the report rests on a prior report with locked accountability failed and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label a label.
 
 a report has a locked failed link if
     the report rests on a failed link.
 
 a report rests on a link that is not trustworthy if
-    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy no and lock identifier a lock.
+    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy no and lock identifier a lock and locked top label a label.
 
 a report rests on a clean link if
-    the report rests on a prior report with locked accountability accountable and locked checking second check and locked trustworthy yes and lock identifier a lock.
+    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label trustworthy.
 
 a report rests on a clean link if
-    the report rests on a prior report with locked accountability accountable and locked checking single hand and locked trustworthy no and lock identifier a lock.
+    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label prepared not independently reviewed.
 
 a report rests on a link that is not clean if
-    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock
+    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label a label
     and it is not the case that
         the report rests on a clean link.
 
 a report has a locked accepted exception if
-    the report rests on a prior report with locked accountability accepted with exceptions and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
+    the report rests on a prior report with locked accountability accepted with exceptions and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label a label.
 
 a claim has support from a link if
     a report contains the claim
-    and the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock
+    and the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label a label
     and it is not the case that
         the accountability value is failed
     and it is not the case that
@@ -199,11 +201,21 @@ a claim has support from a link if
 
 a claim has traceable support from a link if
     a report contains the claim
-    and the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock
+    and the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label a label
     and it is not the case that
         the accountability value is failed
     and it is not the case that
         the accountability value is not assessed.
+
+% A carried claim (D27): a per-claim fact names the prior report it is carried from, the
+% report actually rests on that prior through a lock, and the claim has no evidence item of
+% its own. Only such a claim is exempt from its own arrival and reading levels.
+a claim is carried from a link if
+    a report contains the claim
+    and the claim is carried from a prior report
+    and the report rests on the prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label a label
+    and it is not the case that
+        an evidence item is linked to the claim.
 
 % --- 1b. Facts that must be recorded ---
 
@@ -301,6 +313,27 @@ a report has another person involved if
     an actor is responsible for a claim
     and the actor is a natural person
     and the report contains the claim
+    and it is not the case that
+        the actor signed off the report.
+
+a report has another person involved if
+    an actor accepted an exception
+    and the actor is a natural person
+    and the report contains a claim
+    and the claim has accepted exception the exception
+    and it is not the case that
+        the actor signed off the report.
+
+a report has another person involved if
+    an actor accepted an exception
+    and the actor is a natural person
+    and the report has accepted exception for the whole report the exception
+    and it is not the case that
+        the actor signed off the report.
+
+a report has another person involved if
+    an actor accepted the opening balances of the report
+    and the actor is a natural person
     and it is not the case that
         the actor signed off the report.
 
@@ -456,7 +489,7 @@ a claim fails accountability with reason arrival level not stated if
     and it is not the case that
         the claim has arrival level a level
     and it is not the case that
-        the claim has support from a link.
+        the claim is carried from a link.
 
 a claim fails accountability with reason reading level not stated if
     a report contains the claim
@@ -464,7 +497,7 @@ a claim fails accountability with reason reading level not stated if
     and it is not the case that
         the claim has reading level a level
     and it is not the case that
-        the claim has support from a link.
+        the claim is carried from a link.
 
 a claim fails accountability with reason missing supporting evidence if
     a report contains the claim
@@ -551,11 +584,11 @@ a report is rejected as a whole with reason unresolved report exception if
 
 a report is rejected as a whole with reason checking result not accepted if
     the report is under assessment
-    and the report has some checking result
+    and the report has checking result a result
     and the practice states a checking setting
     and the practice checking setting is attributed
     and it is not the case that
-        the report has an accepted checking result.
+        the practice accepts checking result the result.
 
 a report is rejected as a whole with reason checking setting not stated if
     the report is under assessment
@@ -682,7 +715,7 @@ a report is trustworthy if
         the report rests on a link that is not trustworthy.
 
 a report rests on a link prepared without independent review if
-    the report rests on a prior report with locked accountability accountable and locked checking single hand and locked trustworthy no and lock identifier a lock.
+    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label prepared not independently reviewed.
 
 a report is prepared not independently reviewed if
     the report is an accountable report
@@ -731,7 +764,7 @@ a claim is below the reading floor if
     and it is not the case that
         the claim has arrival level 1
     and it is not the case that
-        the claim has support from a link.
+        the claim is carried from a link.
 
 a report has a material claim below the reading floor if
     the report contains a claim
@@ -749,7 +782,7 @@ a report has a material claim below the reading floor if
 % a report is at link L; a report has a link at M if it rests on a report at M.
 
 a report has a link at a link if
-    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock
+    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock and locked top label a label
     and the prior report is at link the link.
 
 a report is missing a required link if

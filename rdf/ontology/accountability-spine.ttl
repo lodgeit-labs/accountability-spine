@@ -80,7 +80,11 @@ acct:acceptedExceptionItem a owl:ObjectProperty ; rdfs:range acct:Exception .
 acct:acceptedBy a owl:ObjectProperty ; rdfs:domain acct:Exception ; rdfs:range acct:Actor .
 acct:acceptanceReason a owl:ObjectProperty ; rdfs:domain acct:Exception .
 acct:signedOffBy a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:Actor .
-acct:restsOn a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:Report .
+acct:restsOn a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:Report ; rdfs:comment "Superseded by restsOnLock; kept for reference." .
+acct:restsOnLock a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:Lock ; rdfs:label "rests on a locked prior link" .
+acct:priorReport a owl:ObjectProperty ; rdfs:domain acct:Lock ; rdfs:range acct:Report ; rdfs:label "prior report" .
+acct:carriedFrom a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:Report ; rdfs:label "is carried from a prior report" .
+acct:lockedTopLabel a owl:DatatypeProperty ; rdfs:domain acct:Lock ; rdfs:range xsd:string ; rdfs:label "locked top label" ; rdfs:comment "trustworthy, prepared_not_independently_reviewed or none." .
 acct:citesAssessedResult a owl:ObjectProperty ; rdfs:domain acct:Claim ; rdfs:range acct:Report .
 acct:requiresLink a owl:ObjectProperty ; rdfs:domain acct:Link ; rdfs:range acct:Link .
 acct:acceptsCheckingResult a owl:ObjectProperty ; rdfs:label "the practice accepts checking result" .

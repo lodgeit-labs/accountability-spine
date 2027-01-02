@@ -16,6 +16,7 @@ ex:link_source_records a acct:Link .
 ex:link_tax_reconciliation a acct:Link .
 ex:link_tax_return a acct:Link .
 ex:link_tax_return_individual a acct:Link .
+ex:lock_000 a acct:Lock .
 ex:prep_agent a acct:Actor, acct:Agent .
 ex:report_r0 a acct:Report .
 ex:report_r1 a acct:Report .
@@ -45,8 +46,10 @@ ex:link_tax_return acct:requiresLink ex:link_tax_reconciliation .
 ex:link_tax_return_individual acct:requiresLink ex:link_source_records .
 ex:report_r1 acct:atLink "ledger" .
 ex:report_r0 acct:atLink "financial_statements" .
-ex:report_r1 acct:restsOn ex:report_r0 .
-ex:report_r1 acct:lockedAccountability "accountable" .
-ex:report_r1 acct:lockedChecking "second_check" .
-ex:report_r1 acct:lockedTrustworthy "yes" .
-ex:report_r1 acct:lockId "lock_000" .
+ex:report_r1 acct:restsOnLock ex:lock_000 .
+ex:lock_000 acct:priorReport ex:report_r0 .
+ex:lock_000 acct:lockedAccountability "accountable" .
+ex:lock_000 acct:lockedChecking "second_check" .
+ex:lock_000 acct:lockedTrustworthy "yes" .
+ex:lock_000 acct:lockedTopLabel "trustworthy" .
+ex:lock_000 acct:lockId "lock_000" .

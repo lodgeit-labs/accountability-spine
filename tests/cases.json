@@ -109,7 +109,8 @@
    "accountability value",
    "checking value",
    "trust value",
-   "lock identifier"
+   "lock identifier",
+   "locked top label"
   ],
   "at_link": [
    "report",
@@ -153,6 +154,10 @@
   "opening_acceptance_reason": [
    "report",
    "reason"
+  ],
+  "carried_from": [
+   "claim",
+   "prior report"
   ]
  },
  "vocabulary": {
@@ -1917,14 +1922,6 @@
     ],
     [
      "practice_accepts",
-     "second_check"
-    ],
-    [
-     "practice_accepts",
-     "single_hand"
-    ],
-    [
-     "practice_accepts",
      "unchecked_judgements"
     ],
     [
@@ -2011,9 +2008,7 @@
     "data_violations": [],
     "shown_as_lodged": [],
     "top_label": {}
-   },
-   "classic_skipped": true,
-   "classic_skipped_reason": "exceeds the pinned classic engine's internal reasoner limit after the v0.7 review rules (measured ~0.5 s CPU; engine not edited per brief); LE2, mirror and data gate agree"
+   }
   },
   {
    "id": "v7_floor_arrival5",
@@ -2953,7 +2948,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_001"
+     "lock_001",
+     "trustworthy"
     ]
    ],
    "expected": {
@@ -3194,7 +3190,8 @@
      "accountable",
      "second_check",
      "no",
-     "lock_001"
+     "lock_001",
+     "none"
     ]
    ],
    "expected": {
@@ -3433,7 +3430,8 @@
      "failed",
      "second_check",
      "no",
-     "lock_001"
+     "lock_001",
+     "none"
     ]
    ],
    "expected": {
@@ -3677,7 +3675,8 @@
      "not_assessed",
      "second_check",
      "no",
-     "lock_001"
+     "lock_001",
+     "none"
     ]
    ],
    "expected": {
@@ -3921,7 +3920,8 @@
      "accepted_with_exceptions",
      "second_check",
      "no",
-     "lock_001"
+     "lock_001",
+     "none"
     ]
    ],
    "expected": {
@@ -5377,7 +5377,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_000"
+     "lock_000",
+     "trustworthy"
     ],
     [
      "at_link",
@@ -5738,7 +5739,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_000"
+     "lock_000",
+     "trustworthy"
     ],
     [
      "at_link",
@@ -7267,7 +7269,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_x"
+     "lock_x",
+     "trustworthy"
     ]
    ],
    "expected": {
@@ -8207,7 +8210,8 @@
      "accountable",
      "unchecked_judgements",
      "no",
-     "lock_101"
+     "lock_101",
+     "none"
     ],
     [
      "practice_accepts",
@@ -8615,7 +8619,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_201"
+     "lock_201",
+     "trustworthy"
     ],
     [
      "link_requires",
@@ -8764,7 +8769,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_a"
+     "lock_a",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -8830,7 +8836,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_b"
+     "lock_b",
+     "trustworthy"
     ],
     [
      "practice_accepts",
@@ -9057,7 +9064,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_002"
+     "lock_002",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -9123,7 +9131,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_003"
+     "lock_003",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -9189,7 +9198,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_004"
+     "lock_004",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -9255,7 +9265,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_005"
+     "lock_005",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -9321,7 +9332,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_006"
+     "lock_006",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -9387,7 +9399,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_007"
+     "lock_007",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -9453,7 +9466,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_008"
+     "lock_008",
+     "trustworthy"
     ]
    ],
    "expected": {
@@ -9702,7 +9716,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_002"
+     "lock_002",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -9768,7 +9783,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_003"
+     "lock_003",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -9834,7 +9850,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_004"
+     "lock_004",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -9900,7 +9917,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_005"
+     "lock_005",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -9966,7 +9984,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_006"
+     "lock_006",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -10032,7 +10051,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_007"
+     "lock_007",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -10098,7 +10118,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_008"
+     "lock_008",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -10164,7 +10185,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_009"
+     "lock_009",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -10230,7 +10252,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_010"
+     "lock_010",
+     "trustworthy"
     ],
     [
      "under_assessment",
@@ -10296,7 +10319,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_011"
+     "lock_011",
+     "trustworthy"
     ]
    ],
    "expected": {
@@ -11367,7 +11391,8 @@
      "accepted_with_exceptions",
      "second_check",
      "yes",
-     "lock_001"
+     "lock_001",
+     "trustworthy"
     ]
    ],
    "expected": {
@@ -11386,12 +11411,14 @@
     "notices": [],
     "data_violations": [
      [
-      "report_r1",
+      "lock_001",
       "lock_values_contradictory"
      ]
     ],
     "shown_as_lodged": [],
-    "top_label": {}
+    "top_label": {
+     "report_r1": "prepared_not_independently_reviewed"
+    }
    }
   },
   {
@@ -11523,7 +11550,8 @@
      "failed",
      "second_check",
      "yes",
-     "lock_001"
+     "lock_001",
+     "trustworthy"
     ]
    ],
    "expected": {
@@ -11547,7 +11575,7 @@
     "notices": [],
     "data_violations": [
      [
-      "report_r1",
+      "lock_001",
       "lock_values_contradictory"
      ]
     ],
@@ -11684,7 +11712,8 @@
      "not_assessed",
      "second_check",
      "yes",
-     "lock_001"
+     "lock_001",
+     "trustworthy"
     ]
    ],
    "expected": {
@@ -11708,7 +11737,7 @@
     "notices": [],
     "data_violations": [
      [
-      "report_r1",
+      "lock_001",
       "lock_values_contradictory"
      ]
     ],
@@ -11845,7 +11874,8 @@
      "accountable",
      "single_hand",
      "yes",
-     "lock_001"
+     "lock_001",
+     "trustworthy"
     ]
    ],
    "expected": {
@@ -11866,7 +11896,7 @@
     "notices": [],
     "data_violations": [
      [
-      "report_r1",
+      "lock_001",
       "lock_values_contradictory"
      ]
     ],
@@ -12005,7 +12035,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_001"
+     "lock_001",
+     "trustworthy"
     ],
     [
      "rests_on_locked",
@@ -12014,7 +12045,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_002"
+     "lock_002",
+     "trustworthy"
     ]
    ],
    "expected": {
@@ -12744,7 +12776,8 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_000"
+     "lock_000",
+     "trustworthy"
     ]
    ],
    "expected": {
@@ -12939,7 +12972,7 @@
   },
   {
    "id": "v7_carried_fact",
-   "title": "Probe (D27): a material claim carried from a locked link needs no arrival or reading level of its own; trust follows the link.",
+   "title": "D27: a material claim carried from a named locked prior link needs no arrival or reading level of its own; trust follows the link.",
    "origin": "v0.7-review-probe",
    "facts": [
     [
@@ -13032,7 +13065,13 @@
      "accountable",
      "second_check",
      "yes",
-     "lock_001"
+     "lock_001",
+     "trustworthy"
+    ],
+    [
+     "carried_from",
+     "claim_c1",
+     "report_r0"
     ]
    ],
    "expected": {
@@ -13330,6 +13369,1121 @@
     "data_violations": [],
     "shown_as_lodged": [],
     "top_label": {}
+   }
+  },
+  {
+   "id": "v7_probe_floor_bypass_with_lock",
+   "title": "Probe (fix 1): own evidence at arrival 4 reading 4 and a good prior lock; the lock does not exempt the claim from the floor.",
+   "origin": "v0.7-review-2-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "4"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "4"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accountable",
+     "second_check",
+     "yes",
+     "lock_001",
+     "trustworthy"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_probe_floor_bypass_no_levels",
+   "title": "Probe (fix 1): no levels stated and a good prior lock; the claim still fails arrival_level_not_stated and reading_level_not_stated.",
+   "origin": "v0.7-review-2-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accountable",
+     "second_check",
+     "yes",
+     "lock_001",
+     "trustworthy"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "arrival_level_not_stated"
+     ],
+     [
+      "report_r1",
+      "claim_c1",
+      "reading_level_not_stated"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [
+     [
+      "claim_c1",
+      "arrival_level_not_stated"
+     ],
+     [
+      "claim_c1",
+      "reading_level_not_stated"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_probe_carried_claim_with_own_evidence",
+   "title": "Probe (fix 1): a claim marked carried but with its own evidence item is never exempt from the floor.",
+   "origin": "v0.7-review-2-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "4"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "4"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accountable",
+     "second_check",
+     "yes",
+     "lock_001",
+     "trustworthy"
+    ],
+    [
+     "carried_from",
+     "claim_c1",
+     "report_r0"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_two_prior_links",
+   "title": "Probe (fix 2, D21): a ledger link resting on both a source_records lock and a financial_statements lock; the gate passes and every prior link is considered.",
+   "origin": "v0.7-review-2-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "link_requires",
+     "financial_statements",
+     "ledger"
+    ],
+    [
+     "link_requires",
+     "tax_reconciliation",
+     "financial_statements"
+    ],
+    [
+     "link_requires",
+     "tax_return",
+     "tax_reconciliation"
+    ],
+    [
+     "link_requires",
+     "tax_return_individual",
+     "source_records"
+    ],
+    [
+     "at_link",
+     "report_r1",
+     "ledger"
+    ],
+    [
+     "at_link",
+     "report_r0",
+     "source_records"
+    ],
+    [
+     "at_link",
+     "report_r2",
+     "financial_statements"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accountable",
+     "second_check",
+     "yes",
+     "lock_src",
+     "trustworthy"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r2",
+     "accountable",
+     "second_check",
+     "yes",
+     "lock_fs",
+     "trustworthy"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [
+     "report_r1"
+    ],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
+   }
+  },
+  {
+   "id": "v7_probe_other_person_accepts_exception",
+   "title": "Probe (fix 3, D19/D26): bob, not the signer, accepts a claim exception with a reason; not single_hand.",
+   "origin": "v0.7-review-2-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "accepted_exception",
+     "claim_c1",
+     "ex_1"
+    ],
+    [
+     "accepted",
+     "bob",
+     "ex_1"
+    ],
+    [
+     "acceptance_reason",
+     "ex_1",
+     "reason_x"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "checking_result": {
+     "report_r1": "unchecked_judgements"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_probe_other_person_accepts_opening",
+   "title": "Probe (fix 3, D19/D26): bob, not the signer, accepts the opening balances; not single_hand.",
+   "origin": "v0.7-review-2-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "accepted_opening",
+     "report_r1",
+     "bob"
+    ],
+    [
+     "opening_acceptance_reason",
+     "report_r1",
+     "reason_y"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "unchecked_judgements"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_chain_weaker_label",
+   "title": "Fix 4: a checked-by-second-person report resting on a link labelled prepared_not_independently_reviewed is shown with the weaker label.",
+   "origin": "v0.7-review-2-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accountable",
+     "single_hand",
+     "no",
+     "lock_001",
+     "prepared_not_independently_reviewed"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "prepared_not_independently_reviewed"
+    }
    }
   }
  ]

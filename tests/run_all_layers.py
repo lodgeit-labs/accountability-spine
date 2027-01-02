@@ -113,7 +113,8 @@ LE_SENTENCES = {
     "person": "{0} is a person.",
     "agent": "{0} is an agent.",
     "signed_off": "{0} signed off {1}.",
-    "rests_on_locked": "{0} rests on {1} with locked accountability {2} and locked checking {3} and locked trustworthy {4} and lock identifier {5}.",
+    "rests_on_locked": "{0} rests on {1} with locked accountability {2} and locked checking {3} and locked trustworthy {4} and lock identifier {5} and locked top label {6}.",
+    "carried_from": "{0} is carried from {1}.",
     "at_link": "{0} is at link {1}.",
     "link_requires": "{0} requires {1}.",
     "practice_accepts": "the practice accepts checking result {0}.",
@@ -238,12 +239,18 @@ def turtle(case: dict) -> str:
         elif k == "signed_off":
             typ(a[0], "Actor"); typ(a[1], "Report"); triples.append((a[1], "acct:signedOffBy", node(a[0])))
         elif k == "rests_on_locked":
-            typ(a[0], "Report"); typ(a[1], "Report")
-            triples.append((a[0], "acct:restsOn", node(a[1])))
-            triples.append((a[0], "acct:lockedAccountability", '"%s"' % a[2]))
-            triples.append((a[0], "acct:lockedChecking", '"%s"' % a[3]))
-            triples.append((a[0], "acct:lockedTrustworthy", '"%s"' % a[4]))
-            triples.append((a[0], "acct:lockId", '"%s"' % a[5]))
+            # each lock is its own node, so one report can hold several locks
+            lock = a[5]
+            typ(a[0], "Report"); typ(a[1], "Report"); typ(lock, "Lock")
+            triples.append((a[0], "acct:restsOnLock", node(lock)))
+            triples.append((lock, "acct:priorReport", node(a[1])))
+            triples.append((lock, "acct:lockedAccountability", '"%s"' % a[2]))
+            triples.append((lock, "acct:lockedChecking", '"%s"' % a[3]))
+            triples.append((lock, "acct:lockedTrustworthy", '"%s"' % a[4]))
+            triples.append((lock, "acct:lockedTopLabel", '"%s"' % a[6]))
+            triples.append((lock, "acct:lockId", '"%s"' % a[5]))
+        elif k == "carried_from":
+            typ(a[0], "Claim"); typ(a[1], "Report"); triples.append((a[0], "acct:carriedFrom", node(a[1])))
         elif k == "at_link":
             typ(a[0], "Report"); triples.append((a[0], "acct:atLink", '"%s"' % a[1]))
         elif k == "link_requires":
@@ -662,7 +669,10 @@ def main() -> int:
 
     ok = not problems and all(not r["problems"] for r in rows)
     order = [n for n in ("le2", "classic", "mirror") if n in layers] + ["data"]
+    classic_rows = [r for r in rows if not r.get("classic_skipped")]
     report = {"status": "agreed" if ok else "disagreement", "version": doc["version"], "layers_run": order,
+              "classic_run": len(classic_rows), "classic_skipped": len(rows) - len(classic_rows),
+              "classic_agreed": sum(1 for r in classic_rows if r["layers"].get("classic")) if "classic" in layers else None,
               "swipl": swipl_version(), "le2_commit": commit_of(a.le2) if a.le2 else None,
               "classic_commit": commit_of(a.classic) if a.classic else None,
               "cases": len(rows), "agreed": sum(not r["problems"] for r in rows),
@@ -680,7 +690,15 @@ def main() -> int:
             print(w)
         for p in problems:
             print("! " + p)
-        print("%d of %d cases agree across %s" % (report["agreed"], len(rows), ", ".join(order)))
+        if "classic" in layers:
+            classic_run = [r for r in rows if not r.get("classic_skipped")]
+            skipped = [r for r in rows if r.get("classic_skipped")]
+            classic_ok = sum(1 for r in classic_run if r["layers"].get("classic"))
+            print("%d of %d cases agree across %s; classic %d of %d run, %d skipped" % (
+                report["agreed"], len(rows), ", ".join(n for n in order if n != "classic"),
+                classic_ok, len(classic_run), len(skipped)))
+        else:
+            print("%d of %d cases agree across %s" % (report["agreed"], len(rows), ", ".join(order)))
         if not a.le2:
             print("NOTE: no Logical English engine was run (give --le2). Only the mirror and the data gate were checked.")
     return 0 if ok else 1

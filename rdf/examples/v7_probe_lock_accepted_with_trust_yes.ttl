@@ -10,6 +10,7 @@ ex:carol a acct:Actor, acct:Person .
 ex:claim_c1 a acct:Claim, acct:MaterialClaim .
 ex:evidence_e1 a acct:EvidenceItem .
 ex:ingestor a acct:Actor, acct:Agent .
+ex:lock_001 a acct:Lock .
 ex:prep_agent a acct:Actor, acct:Agent .
 ex:report_r0 a acct:Report .
 ex:report_r1 a acct:Report .
@@ -31,8 +32,10 @@ ex:practice acct:acceptsCheckingResult "single_hand" .
 ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
 ex:alice acct:setCheckingSetting true .
 ex:claim_c1 acct:judgedBy ex:alice .
-ex:report_r1 acct:restsOn ex:report_r0 .
-ex:report_r1 acct:lockedAccountability "accepted_with_exceptions" .
-ex:report_r1 acct:lockedChecking "second_check" .
-ex:report_r1 acct:lockedTrustworthy "yes" .
-ex:report_r1 acct:lockId "lock_001" .
+ex:report_r1 acct:restsOnLock ex:lock_001 .
+ex:lock_001 acct:priorReport ex:report_r0 .
+ex:lock_001 acct:lockedAccountability "accepted_with_exceptions" .
+ex:lock_001 acct:lockedChecking "second_check" .
+ex:lock_001 acct:lockedTrustworthy "yes" .
+ex:lock_001 acct:lockedTopLabel "trustworthy" .
+ex:lock_001 acct:lockId "lock_001" .

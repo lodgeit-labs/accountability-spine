@@ -1,5 +1,5 @@
 # GENERATED from tests/cases.json (case v7_carried_fact) by tests/run_all_layers.py. Do not edit by hand.
-# Probe (D27): a material claim carried from a locked link needs no arrival or reading level of its own; trust follows the link.
+# D27: a material claim carried from a named locked prior link needs no arrival or reading level of its own; trust follows the link.
 @prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
 @prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -9,6 +9,7 @@ ex:bob a acct:Actor, acct:Person .
 ex:carol a acct:Actor, acct:Person .
 ex:claim_c1 a acct:Claim, acct:MaterialClaim .
 ex:ingestor a acct:Actor, acct:Agent .
+ex:lock_001 a acct:Lock .
 ex:prep_agent a acct:Actor, acct:Agent .
 ex:report_r0 a acct:Report .
 ex:report_r1 a acct:Report .
@@ -24,8 +25,11 @@ ex:practice acct:acceptsCheckingResult "second_check" .
 ex:practice acct:acceptsCheckingResult "single_hand" .
 ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
 ex:alice acct:setCheckingSetting true .
-ex:report_r1 acct:restsOn ex:report_r0 .
-ex:report_r1 acct:lockedAccountability "accountable" .
-ex:report_r1 acct:lockedChecking "second_check" .
-ex:report_r1 acct:lockedTrustworthy "yes" .
-ex:report_r1 acct:lockId "lock_001" .
+ex:report_r1 acct:restsOnLock ex:lock_001 .
+ex:lock_001 acct:priorReport ex:report_r0 .
+ex:lock_001 acct:lockedAccountability "accountable" .
+ex:lock_001 acct:lockedChecking "second_check" .
+ex:lock_001 acct:lockedTrustworthy "yes" .
+ex:lock_001 acct:lockedTopLabel "trustworthy" .
+ex:lock_001 acct:lockId "lock_001" .
+ex:claim_c1 acct:carriedFrom ex:report_r0 .
