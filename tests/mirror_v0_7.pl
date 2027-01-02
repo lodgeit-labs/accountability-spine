@@ -145,6 +145,7 @@ missing_required_link(R) :- at_link(R, L), link_requires(L, M), \+ link_at(R, M)
 report_rejected(R, missing_required_link) :- under_assessment(R), missing_required_link(R).
 report_rejected(R, missing_audit_certificate) :- under_assessment(R), at_link(R, smsf_tax_return), \+ audit_certificate(R).
 shown_as_lodged(R) :- at_link(R, tax_return), eff_acc(R, accepted_with_exceptions).
+shown_as_lodged(R) :- at_link(R, tax_return_individual), eff_acc(R, accepted_with_exceptions).
 
 % --- runner ---
 clear :-

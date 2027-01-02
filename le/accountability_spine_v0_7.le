@@ -384,54 +384,54 @@ a report has a validly accepted exception if
 
 % --- 7. Claim failure reasons ---
 
-a claim fails accountability with reason materiality_not_stated if
+a claim fails accountability with reason materiality not stated if
     a report contains the claim
     and it is not the case that
         the claim has stated materiality.
 
-a claim fails accountability with reason missing_preparer if
+a claim fails accountability with reason missing preparer if
     a report contains the claim
     and the claim is material
     and it is not the case that
         the claim has a recorded preparer.
 
-a claim fails accountability with reason missing_responsible_person if
+a claim fails accountability with reason missing responsible person if
     a report contains the claim
     and the claim is material
     and it is not the case that
         the claim has a responsible person.
 
-a claim fails accountability with reason arrival_level_not_stated if
+a claim fails accountability with reason arrival level not stated if
     a report contains the claim
     and the claim is material
     and it is not the case that
         the claim has arrival level a level.
 
-a claim fails accountability with reason reading_level_not_stated if
+a claim fails accountability with reason reading level not stated if
     a report contains the claim
     and the claim is material
     and it is not the case that
         the claim has reading level a level.
 
-a claim fails accountability with reason missing_supporting_evidence if
+a claim fails accountability with reason missing supporting evidence if
     a report contains the claim
     and the claim is material
     and it is not the case that
         the claim has valid supporting evidence.
 
-a claim fails accountability with reason missing_traceable_provenance if
+a claim fails accountability with reason missing traceable provenance if
     a report contains the claim
     and the claim is material
     and the claim has valid supporting evidence
     and it is not the case that
         the claim has traceable supporting evidence.
 
-a claim fails accountability with reason unresolved_exception if
+a claim fails accountability with reason unresolved exception if
     a report contains the claim
     and the claim is material
     and the claim has an open exception.
 
-a claim fails accountability with reason judgement_missing if
+a claim fails accountability with reason judgement missing if
     a report contains the claim
     and the claim is material
     and it is not the case that
@@ -487,26 +487,26 @@ a report fails accountability on a claim with reason a reason if
     and the report contains the claim
     and the claim fails accountability with reason the reason.
 
-a report is rejected as a whole with reason missing_material_claim if
+a report is rejected as a whole with reason missing material claim if
     the report is under assessment
     and it is not the case that
         the report has a material claim.
 
-a report is rejected as a whole with reason unresolved_report_exception if
+a report is rejected as a whole with reason unresolved report exception if
     the report is under assessment
     and the report has an open report exception.
 
-a report is rejected as a whole with reason checking_result_not_accepted if
+a report is rejected as a whole with reason checking result not accepted if
     the report is under assessment
     and the report has some checking result
     and it is not the case that
         the report has an accepted checking result.
 
-a report is rejected as a whole with reason rests_on_unassessed_link if
+a report is rejected as a whole with reason rests on unassessed link if
     the report is under assessment
     and the report rests on a link that is not assessed.
 
-a report is rejected as a whole with reason rests_on_failed_link if
+a report is rejected as a whole with reason rests on failed link if
     the report is under assessment
     and the report rests on a failed link.
 
@@ -540,11 +540,9 @@ a report is an accountable report if
     and it is not the case that
         the report is missing a required link
     and it is not the case that
-        the report is rejected as a whole with reason missing_audit_certificate
+        the report is rejected as a whole with reason missing audit certificate
     and it is not the case that
-        the report has a validly accepted exception
-    and it is not the case that
-        the report has a locked accepted exception.
+        the report has a validly accepted exception.
 
 a report is accepted with exceptions if
     the report is under assessment
@@ -563,7 +561,7 @@ a report is accepted with exceptions if
     and it is not the case that
         the report is missing a required link
     and it is not the case that
-        the report is rejected as a whole with reason missing_audit_certificate
+        the report is rejected as a whole with reason missing audit certificate
     and the report has a validly accepted exception.
 
 a report is accepted with exceptions if
@@ -583,7 +581,7 @@ a report is accepted with exceptions if
     and it is not the case that
         the report is missing a required link
     and it is not the case that
-        the report is rejected as a whole with reason missing_audit_certificate
+        the report is rejected as a whole with reason missing audit certificate
     and the report has a locked accepted exception.
 
 a report has own accountability value accountable if
@@ -597,25 +595,30 @@ a report has own accountability value failed if
     the report fails accountability.
 
 a report has effective accountability value failed if
-    the report has own accountability value failed.
+    the report is under assessment
+    and the report has own accountability value failed.
 
 a report has effective accountability value failed if
-    the report has a locked failed link.
+    the report is under assessment
+    and the report has a locked failed link.
 
 a report has effective accountability value accepted with exceptions if
-    the report has own accountability value accepted with exceptions
+    the report is under assessment
+    and the report has own accountability value accepted with exceptions
     and it is not the case that
         the report has a locked failed link.
 
 a report has effective accountability value accepted with exceptions if
-    the report has a locked accepted exception
+    the report is under assessment
+    and the report has a locked accepted exception
     and it is not the case that
         the report has own accountability value failed
     and it is not the case that
         the report has a locked failed link.
 
 a report has effective accountability value accountable if
-    the report has own accountability value accountable
+    the report is under assessment
+    and the report has own accountability value accountable
     and it is not the case that
         the report has a locked accepted exception
     and it is not the case that
@@ -667,9 +670,9 @@ a report has a material claim below the reading floor if
 %   link tax return individual requires link source records.
 % a report is at link L; a report has a link at M if it rests on a report at M.
 
-a report has a link at a prior link if
+a report has a link at a link if
     the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock
-    and the prior report is at link a prior link.
+    and the prior report is at link the link.
 
 a report is missing a required link if
     the report is at link a link
@@ -677,14 +680,14 @@ a report is missing a required link if
     and it is not the case that
         the report has a link at the prior link.
 
-a report is rejected as a whole with reason missing_required_link if
+a report is rejected as a whole with reason missing required link if
     the report is under assessment
     and the report is missing a required link.
 
 a report is an SMSF return if
     the report is at link smsf tax return.
 
-a report is rejected as a whole with reason missing_audit_certificate if
+a report is rejected as a whole with reason missing audit certificate if
     the report is under assessment
     and the report is an SMSF return
     and it is not the case that
@@ -692,7 +695,11 @@ a report is rejected as a whole with reason missing_audit_certificate if
 
 a report is shown as lodged with accepted exceptions if
     the report is at link tax return
-    and the report has effective accountability accepted with exceptions.
+    and the report has effective accountability value accepted with exceptions.
+
+a report is shown as lodged with accepted exceptions if
+    the report is at link tax return individual
+    and the report has effective accountability value accepted with exceptions.
 
 % =====================================================================
 % QUERIES

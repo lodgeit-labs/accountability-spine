@@ -447,9 +447,9 @@ def vocabulary_problems(doc: dict) -> list[str]:
             problems.append("%s: has %s, vocabulary says %s" % (label, sorted(found), sorted(wanted)))
 
     le = LE_RULES.read_text(encoding="utf-8")
-    same(".le claim failure reasons", re.findall(r"^a claim fails accountability with reason (\w+) if", le, re.M), v["claim_failure_reasons"])
-    same(".le report failure reasons", re.findall(r"^a report is rejected as a whole with reason (\w+) if", le, re.M), v["report_failure_reasons"])
-    same(".le notices", re.findall(r"^a claim carries notice (\w+) if", le, re.M), v["notices"])
+    same(".le claim failure reasons", [norm(x) for x in re.findall(r"^a claim fails accountability with reason (.+?) if", le, re.M)], v["claim_failure_reasons"])
+    same(".le report failure reasons", [norm(x) for x in re.findall(r"^a report is rejected as a whole with reason (.+?) if", le, re.M)], v["report_failure_reasons"])
+    same(".le notices", [norm(x) for x in re.findall(r"^a claim carries notice (.+?) if", le, re.M)], v["notices"])
     mirror = MIRROR.read_text(encoding="utf-8")
     same("mirror claim failure reasons", re.findall(r"^claim_fails\(C, (\w+)\)", mirror, re.M), v["claim_failure_reasons"])
     same("mirror report failure reasons", re.findall(r"^report_rejected\(R, (\w+)\)", mirror, re.M), v["report_failure_reasons"])
@@ -468,7 +468,7 @@ def vocabulary_problems(doc: dict) -> list[str]:
     for msg_code in re.findall(r'sh:message "(\w+):', shapes):
         if msg_code not in v["data_violations"]:
             problems.append("SHACL message uses a code that is not in the vocabulary: %s" % msg_code)
-    same(".le checking result values", re.findall(r"^a report has checking result (\w+) if", le, re.M), v["checking_results"])
+    same(".le checking result values", [norm(x) for x in re.findall(r"^a report has checking result (.+?) if", le, re.M)], v["checking_results"])
     same("mirror checking result values", re.findall(r"^checking_value\(R, (\w+)\)", mirror, re.M), v["checking_results"])
     used = {"claim_failure_reasons": set(), "report_failure_reasons": set(), "notices": set(), "data_violations": set()}
     for c in doc["cases"]:
