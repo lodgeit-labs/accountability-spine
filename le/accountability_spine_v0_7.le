@@ -371,9 +371,6 @@ a person made every judgement on a report if
 
 a report is work by one person if
     the report is under assessment
-    and the report has a material claim
-    and it is not the case that
-        the report is checked by second person
     and a person made every judgement on the report
     and the report has been signed off by a person
     and it is not the case that
@@ -383,7 +380,6 @@ a report is work by one person if
 
 a report has unchecked judgements if
     the report is under assessment
-    and the report has a material claim
     and it is not the case that
         the report is checked by second person
     and it is not the case that

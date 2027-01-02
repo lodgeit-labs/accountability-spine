@@ -56,12 +56,53 @@ jobs:
         run: python tests/run_all_layers.py --le2 le2 --classic classic --require-engines --check-generated
 
       # The pinned classic engine is NOT edited in CI (no sed on its time limits).
-      # The long chains (q12 8 links, q13 11 links) and one case that exceeds the
-      # pinned engine's internal 0.5 s reasoner limit after the v0.7 review rules
-      # (v7_two_people_unchecked) are marked "classic_skipped" in tests/cases.json;
-      # they still run in LE2, the mirror and the data gate. A classic timeout is
-      # never accepted as an answer: the runner raises a tooling error on the
-      # engine's "Time limit" warning or on an answer with an unbound variable.
+      # Only the two long chains (q12 8 links, q13 11 links) are marked
+      # "classic_skipped" in tests/cases.json; they still run in LE2, the mirror
+      # and the data gate. A classic timeout is never accepted as an answer: the
+      # runner raises a tooling error on the engine's "Time limit" warning or on
+      # an answer with an unbound variable.
 
       - name: File hashes
         run: sha256sum -c SHA256SUMS.txt
+
+  # Rule coverage: removes each rule condition in turn and checks that some case
+  # notices. Slow: runs LE2 only. Triggered by workflow_dispatch, or by a push to
+  # the accountability-spine v0.7 branch (workflow_dispatch needs the workflow on
+  # the default branch first). Uploads coverage.txt and its exit status.
+  coverage:
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    env:
+      LE2_COMMIT: a3c2da760d0f319edca802622c46350816ca374f
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install SWI-Prolog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends swi-prolog-nox
+          swipl --version
+
+      - name: Check out Logical English 2 at the pinned commit
+        run: |
+          git clone --quiet https://github.com/LogicalContractsOrg/LogicalEnglish2 le2
+          git -C le2 checkout --quiet "$LE2_COMMIT"
+          git -C le2 log --oneline -1
+
+      - name: Rule coverage (jobs 4)
+        run: |
+          set +e
+          python tests/check_rule_coverage.py --le2 le2 --jobs 4 > coverage.txt 2>&1
+          echo "coverage_exit=$?" | tee -a coverage.txt
+
+      - name: Upload coverage output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rule-coverage
+          path: coverage.txt

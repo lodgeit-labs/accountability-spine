@@ -26,11 +26,11 @@ rather than a ruling, this file says so.
 ## Ruled by Andrew, 2 January 2027, afternoon (D26 to D31)
 
 - **D26.** A second person who prepares a claim, or is named responsible for it, means the job is not "one person's work".
-- **D27.** A fact carried from an earlier locked link needs no arrival or reading level of its own. It takes that link's trust.
+- **D27.** A fact carried from an earlier locked link needs no arrival or reading level of its own. It takes that link's trust. Built as a per-claim input fact `a claim is carried from a prior report`; only a claim whose report rests on that prior through a lock and which has no evidence item of its own is exempt (review-2 fix 1).
 - **D28.** A sole practitioner makes the judgements and gets a clean sign-off. The job is recorded as "Prepared, not independently reviewed". That is not a failure and not an exception.
 - **D29.** Where opening balances cannot be verified against last year's closing balances, a practice setting (Owner or Admin) may allow a person to accept the opening balances. The acceptance is recorded with who and why. Ruled outcome (same day, 16:32): accepted opening balances show as "accepted with exceptions".
 - **D30.** "Has unchecked judgements" can never be trustworthy, whatever the practice accepts. (Ruled 2 January 2027, 16:32; raised as W-H.)
-- **D31.** "One person's work" is shown as "Prepared, not independently reviewed": a clean result and a separate label from Trustworthy. (Ruled 2 January 2027, 16:32; raised as W-I.) Trustworthy needs the checking result "checked by a second person"; a report that is "Prepared, not independently reviewed" meets every other trust condition; a chain shows the weaker of its links' labels.
+- **D31.** "One person's work" is shown as "Prepared, not independently reviewed": a clean result and a separate label from Trustworthy. (Ruled 2 January 2027, 16:32; raised as W-I.) Trustworthy needs the checking result "checked by a second person"; a report that is "Prepared, not independently reviewed" meets every other trust condition; a chain shows the weaker of its links' labels. The lock record carries the locked top label (trustworthy / prepared_not_independently_reviewed / none); "rests on a link prepared without independent review" reads that label; the data gate rejects a label that contradicts the lock's other values (review-2 fix 4).
 
 ## Working design for v0.7 (W-A to W-K). Where working, NOT ruled by Andrew.
 

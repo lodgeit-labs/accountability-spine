@@ -14485,6 +14485,2003 @@
      "report_r1": "prepared_not_independently_reviewed"
     }
    }
+  },
+  {
+   "id": "v7_evidence_not_valid",
+   "title": "Evidence is linked with provenance but not marked valid: missing supporting evidence.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "missing_supporting_evidence"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_failed_link_no_support",
+   "title": "A claim in a report resting on a failed lock, with no evidence of its own: the failed link gives no support.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "failed",
+     "second_check",
+     "no",
+     "lock_f001",
+     "none"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "missing_supporting_evidence"
+     ]
+    ],
+    "report_failures": [
+     [
+      "report_r1",
+      "rests_on_failed_link"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_failed_link_no_traceable_support",
+   "title": "An own evidence item without provenance, in a report resting on a failed lock: the failed link gives no traceable support.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "failed",
+     "second_check",
+     "no",
+     "lock_f002",
+     "none"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "missing_traceable_provenance"
+     ]
+    ],
+    "report_failures": [
+     [
+      "report_r1",
+      "rests_on_failed_link"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_agent_records_judgement",
+   "title": "An agent recorded the judgement: not a person, so no judgement.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "prep_agent",
+     "claim_c1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "unchecked_judgements"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "judgement_missing"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_agent_sets_policy",
+   "title": "The evidence policy is set by an agent: not a natural person, so no policy judgement.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "policy_covers",
+     "claim_c1"
+    ],
+    [
+     "policy_set_by",
+     "prep_agent"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "unchecked_judgements"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "judgement_missing"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_cov_other_claim_outside_report",
+   "title": "Coverage: a claim that is not in the report has a judgement, preparer, responsible person and accepted exception by bob; does not affect report_r1.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "material",
+     "claim_c9"
+    ],
+    [
+     "prepared",
+     "bob",
+     "claim_c9"
+    ],
+    [
+     "responsible",
+     "bob",
+     "claim_c9"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c9"
+    ],
+    [
+     "arrival_level",
+     "claim_c9",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c9",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e9",
+     "claim_c9"
+    ],
+    [
+     "valid",
+     "evidence_e9"
+    ],
+    [
+     "source",
+     "evidence_e9",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e9",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e9",
+     "ingestor"
+    ],
+    [
+     "accepted_exception",
+     "claim_c9",
+     "ex9"
+    ],
+    [
+     "accepted",
+     "bob",
+     "ex9"
+    ],
+    [
+     "acceptance_reason",
+     "ex9",
+     "r9"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "single_hand"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "prepared_not_independently_reviewed"
+    }
+   }
+  },
+  {
+   "id": "v7_cov_agent_judgement_alongside",
+   "title": "Coverage: an agent recorded the judgement on a second material claim; not a person, so not 'another person'.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c2"
+    ],
+    [
+     "material",
+     "claim_c2"
+    ],
+    [
+     "arrival_level",
+     "claim_c2",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c2",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e2",
+     "claim_c2"
+    ],
+    [
+     "valid",
+     "evidence_e2"
+    ],
+    [
+     "source",
+     "evidence_e2",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e2",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e2",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "prep_agent",
+     "claim_c2"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c2"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c2"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "single_hand"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c2",
+      "judgement_missing"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_cov_agent_signs_off",
+   "title": "Coverage: an agent signed off the report; not a natural person, so no valid sign-off.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "prep_agent",
+     "report_r1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "unchecked_judgements"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_cov_immaterial_claim_unchecked",
+   "title": "Coverage: an immaterial claim with an unchecked judgement does not make the report unchecked.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c2"
+    ],
+    [
+     "immaterial",
+     "claim_c2"
+    ],
+    [
+     "arrival_level",
+     "claim_c2",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c2",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e2",
+     "claim_c2"
+    ],
+    [
+     "valid",
+     "evidence_e2"
+    ],
+    [
+     "source",
+     "evidence_e2",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e2",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e2",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c2"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c2"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c2"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "unchecked_judgements"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_cov_carried_without_resting",
+   "title": "Coverage: a claim names a prior report the report does not rest on; not exempt from levels.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "carried_from",
+     "claim_c1",
+     "report_r0"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [
+     [
+      "report_r1",
+      "claim_c1",
+      "arrival_level_not_stated"
+     ],
+     [
+      "report_r1",
+      "claim_c1",
+      "missing_supporting_evidence"
+     ],
+     [
+      "report_r1",
+      "claim_c1",
+      "reading_level_not_stated"
+     ]
+    ],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [
+     [
+      "claim_c1",
+      "arrival_level_not_stated"
+     ],
+     [
+      "claim_c1",
+      "reading_level_not_stated"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_cov_check_outside_report",
+   "title": "Coverage: a valid check by another person on a claim not in the report does not count.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "checked_by",
+     "bob",
+     "claim_c9"
+    ],
+    [
+     "authorised_to_check",
+     "bob",
+     "claim_c9"
+    ],
+    [
+     "material",
+     "claim_c9"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c9"
+    ],
+    [
+     "arrival_level",
+     "claim_c9",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c9",
+     "2"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "single_hand"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "prepared_not_independently_reviewed"
+    }
+   }
+  },
+  {
+   "id": "v7_cov_report_exception_other_report",
+   "title": "Coverage: a whole-report exception accepted by bob on another report does not affect report_r1.",
+   "origin": "v0.7-review-2-coverage",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "under_assessment",
+     "report_r2"
+    ],
+    [
+     "contains",
+     "report_r2",
+     "claim_c2"
+    ],
+    [
+     "material",
+     "claim_c2"
+    ],
+    [
+     "arrival_level",
+     "claim_c2",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c2",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e2",
+     "claim_c2"
+    ],
+    [
+     "valid",
+     "evidence_e2"
+    ],
+    [
+     "source",
+     "evidence_e2",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e2",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e2",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c2"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c2"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r2"
+    ],
+    [
+     "assurance_completed",
+     "report_r2"
+    ],
+    [
+     "report_accepted_exception",
+     "report_r2",
+     "exr"
+    ],
+    [
+     "accepted",
+     "bob",
+     "exr"
+    ],
+    [
+     "acceptance_reason",
+     "exr",
+     "rr"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable",
+     "report_r2": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable",
+     "report_r2": "accepted_with_exceptions"
+    },
+    "checking_result": {
+     "report_r1": "single_hand",
+     "report_r2": "unchecked_judgements"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "prepared_not_independently_reviewed"
+    }
+   }
   }
  ]
 }

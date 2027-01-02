@@ -45,21 +45,15 @@ python3 tests/check_rule_coverage.py --le2 <LogicalEnglish2>
 ```
 
 The original Logical English engine has a built-in 0.5 s reasoner limit and 0.4 s
-answer limit. The 11-link chain needs them raised (the CI workflow raises both to
-5 s in its checkout of the engine; no other engine change).
+answer limit. The pinned engine is NOT edited in CI. Only the two long chains
+(q12 8 links, q13 11 links) are skipped for the classic run; every other case
+runs there.
 
-## What has been verified (2 January 2027, after the v0.7 review fixes)
+## What has been verified (2 January 2027, after the v0.7 review-2 fixes)
 
-- 73 of 73 cases agree across LogicalEnglish2 (a3c2da7), the Prolog mirror and
-  the SHACL data gate. The original Logical English engine (1b31805) agrees on
-  every case except three marked `classic_skipped`: the 8-link chain
-  (q12_chain_of_8_links), the 11-link chain (q13_chain_of_11_links) and
-  v7_two_people_unchecked, which exceed the pinned engine's internal reasoner
-  limit. The pinned classic engine is NOT edited in CI. A classic timeout is
-  detected from the engine's "Time limit" warning or an unbound-variable answer
-  and raised as a tooling error, never treated as an empty answer.
-- Zero LE unread_value warnings (zero warnings of any kind from LE2).
-- Chain timing: 12 links through the mirror in 0.026 s (limit 2 s).
-- Rule coverage: NOT to zero. The 2 January 2027 run was started but did not
-  finish in the session; see the handoff. (The earlier v0.7 run reported 113 of
-  146 condition removals noticed; the rule set has since grown.)
+- 85 of 85 cases agree across LogicalEnglish2 (a3c2da7), the Prolog mirror and
+  the SHACL data gate; classic 83 of 83 run, 2 skipped (the two long chains).
+- Zero LE2 warnings (zero unread_value warnings).
+- Chain timing: 12 links through the mirror in ~0.03 s (limit 2 s).
+- Rule coverage: see the handoff; the workflow_dispatch coverage job runs
+  tests/check_rule_coverage.py --jobs 4 and uploads coverage.txt.

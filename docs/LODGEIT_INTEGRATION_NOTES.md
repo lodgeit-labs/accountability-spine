@@ -59,3 +59,9 @@ confirmed against LodgeiT before the spine relies on them.
 - W-J (the checker's queue) is working design, not ruled: the rules treat every
   person-made judgement as one the second person checks until a judgement-kind is
   recorded.
+- Review-2 facts: each lock is its own record (prior report, locked accountability,
+  checking, trustworthy, lock identifier, and the locked top label — trustworthy,
+  prepared_not_independently_reviewed or none) so a report can rest on several prior
+  links; and a carried claim names the prior report it is carried from (D27). A
+  natural person other than the signer who accepts an exception or accepts the
+  opening balances is another person involved (D26).

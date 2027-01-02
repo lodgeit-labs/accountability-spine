@@ -121,6 +121,17 @@ the two ladders, the floor, the practice setting and the Australian chain
 | cov_acceptance_untyped_actor | Actor-kind not stated covered by `v7_actor_kind_not_stated`. |
 | cov_authorized_preparer_reviews | v0.6 review ladder removed. |
 
+## New cases added by the 2 January 2027 review-2 fixes (73 to 85)
+
+v7_probe_floor_bypass_with_lock, v7_probe_floor_bypass_no_levels,
+v7_probe_carried_claim_with_own_evidence, v7_two_prior_links,
+v7_probe_other_person_accepts_exception, v7_probe_other_person_accepts_opening,
+v7_chain_weaker_label, v7_evidence_not_valid, v7_failed_link_no_support,
+v7_failed_link_no_traceable_support, v7_agent_records_judgement,
+v7_agent_sets_policy. v7_carried_fact now uses the per-claim `carried_from` fact.
+v7_two_people_unchecked is back in the classic run (practice accepts only
+unchecked_judgements in that case).
+
 ## New cases added by the 2 January 2027 review fixes
 
 v7_probe_judgement_by_other_signed_by_alice, v7_probe_policy_setter_checks_own,

@@ -74,11 +74,10 @@ claim_unchecked(R) :- contains(R, C), material(C), unchecked_judgement(C).
 checked_by_second(R) :- under_assessment(R),
     \+ claim_without_judgement(R), \+ claim_unchecked(R).
 made_every_judgement(P, R) :- made_judgement(P, C), contains(R, C), \+ judgement_by_another(R).
-one_persons_work(R) :- under_assessment(R), has_material_claim(R),
-    \+ checked_by_second(R),
+one_persons_work(R) :- under_assessment(R),
     made_every_judgement(_, R), person_signoff(R),
     \+ check_by_another(R), \+ another_person_involved(R).
-unchecked_judgements(R) :- under_assessment(R), has_material_claim(R),
+unchecked_judgements(R) :- under_assessment(R),
     \+ checked_by_second(R), \+ one_persons_work(R).
 
 % --- 5. practice setting ---
