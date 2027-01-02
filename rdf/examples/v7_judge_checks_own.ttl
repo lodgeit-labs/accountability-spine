@@ -26,8 +26,8 @@ ex:evidence_e1 acct:generatedBy ex:ingestor .
 ex:claim_c1 acct:judgedBy ex:bob .
 ex:report_r1 acct:signedOffBy ex:alice .
 ex:report_r1 acct:assuranceProceduresCompleted true .
-ex:practice acct:acceptsCheckingResult "checked_by_second_person" .
-ex:practice acct:acceptsCheckingResult "one_persons_work" .
-ex:practice acct:acceptsCheckingResult "has_unchecked_judgements" .
+ex:practice acct:acceptsCheckingResult "second_check" .
+ex:practice acct:acceptsCheckingResult "single_hand" .
+ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
 ex:claim_c1 acct:checkedBy ex:bob .
 ex:claim_c1 acct:authorisedChecker ex:bob .

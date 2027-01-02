@@ -27,5 +27,5 @@ ex:claim_c1 acct:judgedBy ex:bob .
 ex:claim_c1 acct:authorisedChecker ex:carol .
 ex:report_r1 acct:signedOffBy ex:alice .
 ex:report_r1 acct:assuranceProceduresCompleted true .
-ex:practice acct:acceptsCheckingResult "checked_by_second_person" .
-ex:practice acct:acceptsCheckingResult "checked_by_second_person" .
+ex:practice acct:acceptsCheckingResult "second_check" .
+ex:practice acct:acceptsCheckingResult "second_check" .

@@ -20,9 +20,9 @@ ex:report_r1 a acct:Report .
 ex:src a acct:Source .
 ex:zed a acct:Actor, acct:Person .
 ex:report_r1 acct:assuranceProceduresCompleted true .
-ex:practice acct:acceptsCheckingResult "checked_by_second_person" .
-ex:practice acct:acceptsCheckingResult "one_persons_work" .
-ex:practice acct:acceptsCheckingResult "has_unchecked_judgements" .
+ex:practice acct:acceptsCheckingResult "second_check" .
+ex:practice acct:acceptsCheckingResult "single_hand" .
+ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
 ex:report_r1 acct:containsClaim ex:claim_c1 .
 ex:claim_c1 acct:preparedBy ex:prep_agent .
 ex:claim_c1 acct:responsibleActor ex:alice .

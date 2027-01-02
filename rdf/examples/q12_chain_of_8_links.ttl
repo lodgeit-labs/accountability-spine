@@ -27,9 +27,9 @@ ex:report_r7 a acct:Report .
 ex:report_r8 a acct:Report .
 ex:src a acct:Source .
 ex:zed a acct:Actor, acct:Person .
-ex:practice acct:acceptsCheckingResult "checked_by_second_person" .
-ex:practice acct:acceptsCheckingResult "one_persons_work" .
-ex:practice acct:acceptsCheckingResult "has_unchecked_judgements" .
+ex:practice acct:acceptsCheckingResult "second_check" .
+ex:practice acct:acceptsCheckingResult "single_hand" .
+ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
 ex:report_r1 acct:signedOffBy ex:alice .
 ex:report_r1 acct:assuranceProceduresCompleted true .
 ex:report_r1 acct:containsClaim ex:claim_c1 .
@@ -57,7 +57,7 @@ ex:claim_c2 acct:checkedBy ex:zed .
 ex:claim_c2 acct:authorisedChecker ex:zed .
 ex:report_r2 acct:restsOn ex:report_r1 .
 ex:report_r2 acct:lockedAccountability "accountable" .
-ex:report_r2 acct:lockedChecking "checked_by_second_person" .
+ex:report_r2 acct:lockedChecking "second_check" .
 ex:report_r2 acct:lockedTrustworthy "yes" .
 ex:report_r2 acct:lockId "lock_002" .
 ex:report_r3 acct:signedOffBy ex:alice .
@@ -72,7 +72,7 @@ ex:claim_c3 acct:checkedBy ex:zed .
 ex:claim_c3 acct:authorisedChecker ex:zed .
 ex:report_r3 acct:restsOn ex:report_r2 .
 ex:report_r3 acct:lockedAccountability "accountable" .
-ex:report_r3 acct:lockedChecking "checked_by_second_person" .
+ex:report_r3 acct:lockedChecking "second_check" .
 ex:report_r3 acct:lockedTrustworthy "yes" .
 ex:report_r3 acct:lockId "lock_003" .
 ex:report_r4 acct:signedOffBy ex:alice .
@@ -87,7 +87,7 @@ ex:claim_c4 acct:checkedBy ex:zed .
 ex:claim_c4 acct:authorisedChecker ex:zed .
 ex:report_r4 acct:restsOn ex:report_r3 .
 ex:report_r4 acct:lockedAccountability "accountable" .
-ex:report_r4 acct:lockedChecking "checked_by_second_person" .
+ex:report_r4 acct:lockedChecking "second_check" .
 ex:report_r4 acct:lockedTrustworthy "yes" .
 ex:report_r4 acct:lockId "lock_004" .
 ex:report_r5 acct:signedOffBy ex:alice .
@@ -102,7 +102,7 @@ ex:claim_c5 acct:checkedBy ex:zed .
 ex:claim_c5 acct:authorisedChecker ex:zed .
 ex:report_r5 acct:restsOn ex:report_r4 .
 ex:report_r5 acct:lockedAccountability "accountable" .
-ex:report_r5 acct:lockedChecking "checked_by_second_person" .
+ex:report_r5 acct:lockedChecking "second_check" .
 ex:report_r5 acct:lockedTrustworthy "yes" .
 ex:report_r5 acct:lockId "lock_005" .
 ex:report_r6 acct:signedOffBy ex:alice .
@@ -117,7 +117,7 @@ ex:claim_c6 acct:checkedBy ex:zed .
 ex:claim_c6 acct:authorisedChecker ex:zed .
 ex:report_r6 acct:restsOn ex:report_r5 .
 ex:report_r6 acct:lockedAccountability "accountable" .
-ex:report_r6 acct:lockedChecking "checked_by_second_person" .
+ex:report_r6 acct:lockedChecking "second_check" .
 ex:report_r6 acct:lockedTrustworthy "yes" .
 ex:report_r6 acct:lockId "lock_006" .
 ex:report_r7 acct:signedOffBy ex:alice .
@@ -132,7 +132,7 @@ ex:claim_c7 acct:checkedBy ex:zed .
 ex:claim_c7 acct:authorisedChecker ex:zed .
 ex:report_r7 acct:restsOn ex:report_r6 .
 ex:report_r7 acct:lockedAccountability "accountable" .
-ex:report_r7 acct:lockedChecking "checked_by_second_person" .
+ex:report_r7 acct:lockedChecking "second_check" .
 ex:report_r7 acct:lockedTrustworthy "yes" .
 ex:report_r7 acct:lockId "lock_007" .
 ex:report_r8 acct:signedOffBy ex:alice .
@@ -147,6 +147,6 @@ ex:claim_c8 acct:checkedBy ex:zed .
 ex:claim_c8 acct:authorisedChecker ex:zed .
 ex:report_r8 acct:restsOn ex:report_r7 .
 ex:report_r8 acct:lockedAccountability "accountable" .
-ex:report_r8 acct:lockedChecking "checked_by_second_person" .
+ex:report_r8 acct:lockedChecking "second_check" .
 ex:report_r8 acct:lockedTrustworthy "yes" .
 ex:report_r8 acct:lockId "lock_008" .

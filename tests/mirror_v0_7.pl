@@ -66,9 +66,9 @@ unchecked_judgements(R) :- under_assessment(R), has_material_claim(R),
     \+ checked_by_second(R), \+ one_persons_work(R).
 
 % --- 5. practice setting ---
-accepted_checking(R) :- checked_by_second(R), practice_accepts(checked_by_second_person).
-accepted_checking(R) :- one_persons_work(R), practice_accepts(one_persons_work).
-accepted_checking(R) :- unchecked_judgements(R), practice_accepts(has_unchecked_judgements).
+accepted_checking(R) :- checked_by_second(R), practice_accepts('second_check').
+accepted_checking(R) :- one_persons_work(R), practice_accepts('single_hand').
+accepted_checking(R) :- unchecked_judgements(R), practice_accepts('unchecked_judgements').
 
 % --- 6. exceptions ---
 validly_accepted(X) :- accepted(A, X), is_person(A), acceptance_reason(X, _).
@@ -128,9 +128,9 @@ eff_acc(R, failed) :- rests_failed(R).
 eff_acc(R, accepted_with_exceptions) :- base_ok(R), report_has_valid_accepted(R), \+ rests_failed(R).
 eff_acc(R, accepted_with_exceptions) :- base_ok(R), locked_accepted(R), \+ report_fails(R), \+ rests_failed(R).
 eff_acc(R, accountable) :- base_ok(R), \+ report_has_valid_accepted(R), \+ locked_accepted(R), \+ rests_failed(R).
-checking_value(R, checked_by_second_person) :- checked_by_second(R).
-checking_value(R, one_persons_work) :- one_persons_work(R).
-checking_value(R, has_unchecked_judgements) :- unchecked_judgements(R).
+checking_value(R, second_check) :- checked_by_second(R).
+checking_value(R, single_hand) :- one_persons_work(R).
+checking_value(R, unchecked_judgements) :- unchecked_judgements(R).
 
 % --- 11. trust ---
 below_floor(C) :- material(C), \+ reading_level(C, 2), \+ arrival_level(C, 1).

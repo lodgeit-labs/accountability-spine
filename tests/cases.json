@@ -198,9 +198,9 @@
    "failed"
   ],
   "checking_results": [
-   "checked_by_second_person",
-   "one_persons_work",
-   "has_unchecked_judgements"
+   "second_check",
+   "single_hand",
+   "unchecked_judgements"
   ]
  },
  "cases": [
@@ -312,15 +312,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -331,7 +331,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -446,15 +446,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -465,7 +465,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [
@@ -584,15 +584,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -603,7 +603,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [
@@ -722,15 +722,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -741,7 +741,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [],
     "failures": [
@@ -850,15 +850,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "policy_covers",
@@ -877,7 +877,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [
      "report_r1"
@@ -992,15 +992,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "policy_covers",
@@ -1029,7 +1029,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -1144,11 +1144,11 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ]
    ],
    "expected": {
@@ -1159,7 +1159,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [],
     "failures": [],
@@ -1267,15 +1267,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "judged_by",
@@ -1291,7 +1291,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "one_persons_work"
+     "report_r1": "single_hand"
     },
     "trustworthy": [
      "report_r1"
@@ -1406,15 +1406,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -1425,7 +1425,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [
      "report_r1"
@@ -1551,15 +1551,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "check_conflict",
@@ -1575,7 +1575,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [
      "report_r1"
@@ -1691,15 +1691,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "checked_by",
@@ -1720,7 +1720,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [
      "report_r1"
@@ -1846,15 +1846,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "contains",
@@ -1927,7 +1927,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [
      "report_r1"
@@ -2042,15 +2042,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "arrival_level",
@@ -2066,7 +2066,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -2180,15 +2180,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "reading_level",
@@ -2209,7 +2209,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -2322,15 +2322,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "reading_level",
@@ -2346,7 +2346,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -2461,15 +2461,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "arrival_level",
@@ -2485,7 +2485,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -2595,15 +2595,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "arrival_level",
@@ -2624,7 +2624,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -2744,15 +2744,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "under_assessment",
@@ -2840,7 +2840,7 @@
      "report_r2",
      "report_r1",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_001"
     ]
@@ -2855,8 +2855,8 @@
      "report_r2": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person",
-     "report_r2": "checked_by_second_person"
+     "report_r1": "second_check",
+     "report_r2": "second_check"
     },
     "trustworthy": [
      "report_r1",
@@ -2977,15 +2977,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "under_assessment",
@@ -3073,7 +3073,7 @@
      "report_r2",
      "report_r1",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "no",
      "lock_001"
     ]
@@ -3088,8 +3088,8 @@
      "report_r2": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person",
-     "report_r2": "checked_by_second_person"
+     "report_r1": "second_check",
+     "report_r2": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -3209,15 +3209,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "under_assessment",
@@ -3305,7 +3305,7 @@
      "report_r2",
      "report_r1",
      "failed",
-     "checked_by_second_person",
+     "second_check",
      "no",
      "lock_001"
     ]
@@ -3320,8 +3320,8 @@
      "report_r2": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person",
-     "report_r2": "checked_by_second_person"
+     "report_r1": "second_check",
+     "report_r2": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -3446,15 +3446,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "under_assessment",
@@ -3542,7 +3542,7 @@
      "report_r2",
      "report_r1",
      "not_assessed",
-     "checked_by_second_person",
+     "second_check",
      "no",
      "lock_001"
     ]
@@ -3557,8 +3557,8 @@
      "report_r2": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person",
-     "report_r2": "checked_by_second_person"
+     "report_r1": "second_check",
+     "report_r2": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -3683,15 +3683,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "under_assessment",
@@ -3779,7 +3779,7 @@
      "report_r2",
      "report_r1",
      "accepted_with_exceptions",
-     "checked_by_second_person",
+     "second_check",
      "no",
      "lock_001"
     ]
@@ -3794,8 +3794,8 @@
      "report_r2": "accepted_with_exceptions"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person",
-     "report_r2": "checked_by_second_person"
+     "report_r1": "second_check",
+     "report_r2": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -3915,15 +3915,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "accepted_exception",
@@ -3949,7 +3949,7 @@
      "report_r1": "accepted_with_exceptions"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -4067,15 +4067,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "unresolved_exception",
@@ -4091,7 +4091,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [
@@ -4215,15 +4215,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "report_accepted_exception",
@@ -4249,7 +4249,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -4372,15 +4372,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "provisional",
@@ -4395,7 +4395,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -4509,15 +4509,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -4528,7 +4528,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -4646,15 +4646,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "at_link",
@@ -4690,7 +4690,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -4813,15 +4813,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "at_link",
@@ -4857,7 +4857,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -4980,15 +4980,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "at_link",
@@ -5024,7 +5024,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -5147,15 +5147,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "at_link",
@@ -5167,7 +5167,7 @@
      "report_r1",
      "report_r0",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_000"
     ],
@@ -5205,7 +5205,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -5325,15 +5325,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "at_link",
@@ -5369,7 +5369,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -5492,15 +5492,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "at_link",
@@ -5516,7 +5516,7 @@
      "report_r1",
      "report_r0",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_000"
     ],
@@ -5559,7 +5559,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -5675,15 +5675,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -5694,7 +5694,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [
@@ -5823,15 +5823,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -5842,7 +5842,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [
@@ -5966,15 +5966,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -5985,7 +5985,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [
@@ -6104,15 +6104,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -6123,7 +6123,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [
@@ -6247,15 +6247,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -6266,7 +6266,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [
@@ -6391,15 +6391,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -6410,7 +6410,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [
      "report_r1"
@@ -6541,15 +6541,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "agent",
@@ -6564,7 +6564,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [
      "report_r1"
@@ -6690,15 +6690,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "arrival_level",
@@ -6714,7 +6714,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -6839,15 +6839,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "cites_assessed_result",
@@ -6980,22 +6980,22 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "rests_on_locked",
      "report_r1",
      "report_r1",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_x"
     ]
@@ -7125,15 +7125,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "linked",
@@ -7153,7 +7153,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -7279,15 +7279,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "contains",
@@ -7312,7 +7312,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -7365,15 +7365,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "contains",
@@ -7442,7 +7442,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [],
     "failures": [
@@ -7499,15 +7499,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "contains",
@@ -7586,7 +7586,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements"
+     "report_r1": "unchecked_judgements"
     },
     "trustworthy": [],
     "failures": [
@@ -7643,11 +7643,11 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "contains",
@@ -7721,7 +7721,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "one_persons_work"
+     "report_r1": "single_hand"
     },
     "trustworthy": [],
     "failures": [],
@@ -7905,21 +7905,21 @@
      "report_r2",
      "report_r1",
      "accountable",
-     "has_unchecked_judgements",
+     "unchecked_judgements",
      "no",
      "lock_101"
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -7932,8 +7932,8 @@
      "report_r2": "accountable"
     },
     "checking_result": {
-     "report_r1": "has_unchecked_judgements",
-     "report_r2": "checked_by_second_person"
+     "report_r1": "unchecked_judgements",
+     "report_r2": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -7978,15 +7978,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "contains",
@@ -8090,7 +8090,7 @@
      "report_r1": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -8303,7 +8303,7 @@
      "report_r2",
      "report_r1",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_201"
     ],
@@ -8319,15 +8319,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -8340,8 +8340,8 @@
      "report_r2": "failed"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person",
-     "report_r2": "checked_by_second_person"
+     "report_r1": "second_check",
+     "report_r2": "second_check"
     },
     "trustworthy": [],
     "failures": [],
@@ -8447,7 +8447,7 @@
      "report_r1",
      "report_r2",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_a"
     ],
@@ -8513,21 +8513,21 @@
      "report_r2",
      "report_r1",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_b"
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ]
    ],
    "expected": {
@@ -8578,15 +8578,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "under_assessment",
@@ -8731,7 +8731,7 @@
      "report_r2",
      "report_r1",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_002"
     ],
@@ -8797,7 +8797,7 @@
      "report_r3",
      "report_r2",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_003"
     ],
@@ -8863,7 +8863,7 @@
      "report_r4",
      "report_r3",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_004"
     ],
@@ -8929,7 +8929,7 @@
      "report_r5",
      "report_r4",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_005"
     ],
@@ -8995,7 +8995,7 @@
      "report_r6",
      "report_r5",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_006"
     ],
@@ -9061,7 +9061,7 @@
      "report_r7",
      "report_r6",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_007"
     ],
@@ -9127,7 +9127,7 @@
      "report_r8",
      "report_r7",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_008"
     ]
@@ -9154,14 +9154,14 @@
      "report_r8": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person",
-     "report_r2": "checked_by_second_person",
-     "report_r3": "checked_by_second_person",
-     "report_r4": "checked_by_second_person",
-     "report_r5": "checked_by_second_person",
-     "report_r6": "checked_by_second_person",
-     "report_r7": "checked_by_second_person",
-     "report_r8": "checked_by_second_person"
+     "report_r1": "second_check",
+     "report_r2": "second_check",
+     "report_r3": "second_check",
+     "report_r4": "second_check",
+     "report_r5": "second_check",
+     "report_r6": "second_check",
+     "report_r7": "second_check",
+     "report_r8": "second_check"
     },
     "trustworthy": [
      "report_r1",
@@ -9207,15 +9207,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "under_assessment",
@@ -9360,7 +9360,7 @@
      "report_r2",
      "report_r1",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_002"
     ],
@@ -9426,7 +9426,7 @@
      "report_r3",
      "report_r2",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_003"
     ],
@@ -9492,7 +9492,7 @@
      "report_r4",
      "report_r3",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_004"
     ],
@@ -9558,7 +9558,7 @@
      "report_r5",
      "report_r4",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_005"
     ],
@@ -9624,7 +9624,7 @@
      "report_r6",
      "report_r5",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_006"
     ],
@@ -9690,7 +9690,7 @@
      "report_r7",
      "report_r6",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_007"
     ],
@@ -9756,7 +9756,7 @@
      "report_r8",
      "report_r7",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_008"
     ],
@@ -9822,7 +9822,7 @@
      "report_r9",
      "report_r8",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_009"
     ],
@@ -9888,7 +9888,7 @@
      "report_r10",
      "report_r9",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_010"
     ],
@@ -9954,7 +9954,7 @@
      "report_r11",
      "report_r10",
      "accountable",
-     "checked_by_second_person",
+     "second_check",
      "yes",
      "lock_011"
     ]
@@ -9987,17 +9987,17 @@
      "report_r11": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person",
-     "report_r2": "checked_by_second_person",
-     "report_r3": "checked_by_second_person",
-     "report_r4": "checked_by_second_person",
-     "report_r5": "checked_by_second_person",
-     "report_r6": "checked_by_second_person",
-     "report_r7": "checked_by_second_person",
-     "report_r8": "checked_by_second_person",
-     "report_r9": "checked_by_second_person",
-     "report_r10": "checked_by_second_person",
-     "report_r11": "checked_by_second_person"
+     "report_r1": "second_check",
+     "report_r2": "second_check",
+     "report_r3": "second_check",
+     "report_r4": "second_check",
+     "report_r5": "second_check",
+     "report_r6": "second_check",
+     "report_r7": "second_check",
+     "report_r8": "second_check",
+     "report_r9": "second_check",
+     "report_r10": "second_check",
+     "report_r11": "second_check"
     },
     "trustworthy": [
      "report_r1",
@@ -10127,15 +10127,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "asserted_derived_type",
@@ -10151,7 +10151,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"
@@ -10276,15 +10276,15 @@
     ],
     [
      "practice_accepts",
-     "checked_by_second_person"
+     "second_check"
     ],
     [
      "practice_accepts",
-     "one_persons_work"
+     "single_hand"
     ],
     [
      "practice_accepts",
-     "has_unchecked_judgements"
+     "unchecked_judgements"
     ],
     [
      "material",
@@ -10303,7 +10303,7 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "checked_by_second_person"
+     "report_r1": "second_check"
     },
     "trustworthy": [
      "report_r1"

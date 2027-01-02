@@ -35,27 +35,26 @@ the templates are:
     *an actor* recorded a check on *a claim*,
     *an actor* is authorised to check *a claim*,
     *an actor* has a conflict of interest on checking *a claim*,
-    *a person* made the judgement on *a claim*,
-    *a other person* made the judgement on *a claim*,
-    *a other person* signed off *a report*,
-    *a other person* counted as checking *a claim*,
+    *a person* authored the judgement on *a claim*,
+    *a other person* also authored the judgement on *a claim*,
+    *a other person* also signed off *a report*,
+    *a other person* also validly checked *a claim*,
     *a report* is provisional,
-    *a person* counted as checking *a claim*,
+    *a person* validly checked *a claim*,
     *a claim* has a judgement,
     *a claim* has a counted check,
     *a claim* has an unchecked judgement,
-    *a claim* has no judgement,
     *a claim* is below the reading floor,
     *an actor* is a person,
     *an actor* is an agent,
     *an actor* signed off *a report*,
-    *a person* signed off *a report*,
+    *a person* validly signed off *a report*,
     *a report* has been signed off by a person,
     *a report* has a judgement made by another person,
     *a report* has a check by another person,
     *a person* made every judgement on *a report*,
     *a report* is checked by second person,
-    *a report* is one person's work,
+    *a report* is work by one person,
     *a report* has unchecked judgements,
     *a report* has some checking result,
     *a report* has checking result *a value*,
@@ -92,6 +91,12 @@ the templates are:
     *a claim* fails accountability with reason *a reason*,
     *a claim* carries notice *a notice*,
     *a report* has a material claim,
+    *a report* has a material claim without a judgement,
+    *a report* has a material claim with an unchecked judgement,
+    *a report* has a material claim with arrival level 5,
+    *a report* has a material claim below the reading floor,
+    *a report* is an accountable report,
+    *a report* is accepted with exceptions,
     *a report* has an unaccountable material claim,
     *a report* has a claim without stated materiality,
     *a report* is rejected as a whole with reason *a reason*,
@@ -140,7 +145,7 @@ a report rests on a prior report if
     the report rests on the prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
 
 a report rests on a link that is not assessed if
-    the report rests on a prior report with locked accountability not_assessed and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
+    the report rests on a prior report with locked accountability not assessed and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
 
 a report rests on a failed link if
     the report rests on a prior report with locked accountability failed and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
@@ -155,7 +160,7 @@ a report rests on a link that is not trustworthy if
     the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy no and lock identifier a lock.
 
 a report has a locked accepted exception if
-    the report rests on a prior report with locked accountability accepted_with_exceptions and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
+    the report rests on a prior report with locked accountability accepted with exceptions and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
 
 a claim has support from a link if
     a report contains the claim
@@ -163,7 +168,7 @@ a claim has support from a link if
     and it is not the case that
         the accountability value is failed
     and it is not the case that
-        the accountability value is not_assessed.
+        the accountability value is not assessed.
 
 a claim has traceable support from a link if
     a report contains the claim
@@ -171,7 +176,7 @@ a claim has traceable support from a link if
     and it is not the case that
         the accountability value is failed
     and it is not the case that
-        the accountability value is not_assessed.
+        the accountability value is not assessed.
 
 % --- 1b. Facts that must be recorded ---
 
@@ -204,39 +209,39 @@ a claim has traceable supporting evidence if
 
 % --- 2. Judgements and checks (D19, D20, W-A, W-C) ---
 
-a person made the judgement on a claim if
+a person authored the judgement on a claim if
     an actor recorded the judgement on the claim
     and the actor is a person
     and it is not the case that
         the actor is an agent.
 
-a person made the judgement on a claim if
+a person authored the judgement on a claim if
     the practice evidence policy covers the claim
     and an actor set the practice evidence policy
     and the actor is a person
     and it is not the case that
         the actor is an agent.
 
-a other person made the judgement on a claim if
+a other person also authored the judgement on a claim if
     an actor recorded the judgement on the claim
     and the actor is a person
     and it is not the case that
         the actor is an agent.
 
-a other person made the judgement on a claim if
+a other person also authored the judgement on a claim if
     the practice evidence policy covers the claim
     and an actor set the practice evidence policy
     and the actor is a person
     and it is not the case that
         the actor is an agent.
 
-a other person signed off a report if
+a other person also signed off a report if
     an actor signed off the report
     and the actor is a person
     and it is not the case that
         the actor is an agent.
 
-a person counted as checking a claim if
+a person validly checked a claim if
     an actor recorded a check on the claim
     and the actor is a person
     and it is not the case that
@@ -247,7 +252,7 @@ a person counted as checking a claim if
     and it is not the case that
         the actor recorded the judgement on the claim.
 
-a other person counted as checking a claim if
+a other person also validly checked a claim if
     an actor recorded a check on the claim
     and the actor is a person
     and it is not the case that
@@ -259,35 +264,31 @@ a other person counted as checking a claim if
         the actor recorded the judgement on the claim.
 
 a claim has a judgement if
-    a person made the judgement on the claim.
+    a person authored the judgement on the claim.
 
 a claim has a counted check if
-    a person counted as checking the claim.
+    a person validly checked the claim.
 
 a claim has an unchecked judgement if
     the claim has a judgement
     and it is not the case that
         the claim has a counted check.
 
-a claim has no judgement if
-    it is not the case that
-        the claim has a judgement.
-
 % --- 3. People and sign-off (D17) ---
 
-a person signed off a report if
+a person validly signed off a report if
     an actor signed off the report
     and the actor is a person
     and it is not the case that
         the actor is an agent.
 
 a report has been signed off by a person if
-    a person signed off the report.
+    a person validly signed off the report.
 
 a report has a judgement made by another person if
-    a person made the judgement on a claim
+    a person authored the judgement on a claim
     and the report contains the claim
-    and a other person signed off the report
+    and a other person also signed off the report
     and the person is different from the other person.
 
 % --- 4. The checking result of a report (W-B) ---
@@ -311,24 +312,24 @@ a report is checked by second person if
         the report has a material claim with an unchecked judgement.
 
 a report has a check by another person if
-    a person counted as checking a claim
+    a person validly checked a claim
     and the report contains the claim
-    and a other person signed off the report
+    and a other person also signed off the report
     and the person is different from the other person.
 
 a person made every judgement on a report if
-    a person made the judgement on a claim
+    a person authored the judgement on a claim
     and the report contains the claim
     and it is not the case that
         the report has a judgement made by another person.
 
-a report is one person's work if
+a report is work by one person if
     the report is under assessment
     and the report has a material claim
     and it is not the case that
         the report is checked by second person
     and a person made every judgement on the report
-    and a person signed off the report
+    and a person validly signed off the report
     and it is not the case that
         the report has a check by another person.
 
@@ -338,39 +339,39 @@ a report has unchecked judgements if
     and it is not the case that
         the report is checked by second person
     and it is not the case that
-        the report is one person's work.
+        the report is work by one person.
 
 a report has some checking result if
     the report is checked by second person.
 
 a report has some checking result if
-    the report is one person's work.
+    the report is work by one person.
 
 a report has some checking result if
     the report has unchecked judgements.
 
-a report has checking result checked_by_second_person if
+a report has checking result second check if
     the report is checked by second person.
 
-a report has checking result one_persons_work if
-    the report is one person's work.
+a report has checking result single hand if
+    the report is work by one person.
 
-a report has checking result has_unchecked_judgements if
+a report has checking result unchecked judgements if
     the report has unchecked judgements.
 
 % --- 5. The practice setting and the evidence policy (D16, D25) ---
 
 a report has an accepted checking result if
     the report is checked by second person
-    and the practice accepts checking result checked by second person.
+    and the practice accepts checking result second check.
 
 a report has an accepted checking result if
-    the report is one person's work
-    and the practice accepts checking result one persons work.
+    the report is work by one person
+    and the practice accepts checking result single hand.
 
 a report has an accepted checking result if
     the report has unchecked judgements
-    and the practice accepts checking result has unchecked judgements.
+    and the practice accepts checking result unchecked judgements.
 
 % --- 6. Exceptions (W7 carried) ---
 
@@ -689,10 +690,10 @@ a report has a material claim below the reading floor if
 % =====================================================================
 
 % link requirements, as facts in the scenario:
-%   link financial_statements requires link ledger.
-%   link tax_reconciliation requires link financial_statements.
-%   link tax_return requires link tax_reconciliation.
-%   link tax_return_individual requires link source_records.
+%   link financial statements requires link ledger.
+%   link tax reconciliation requires link financial statements.
+%   link tax return requires link tax reconciliation.
+%   link tax return individual requires link source records.
 % a report is at link L; a report has a link at M if it rests on a report at M.
 
 a report has a link at a prior link if
@@ -710,7 +711,7 @@ a report is rejected as a whole with reason missing_required_link if
     and the report is missing a required link.
 
 a report is an SMSF return if
-    the report is at link smsf_tax_return.
+    the report is at link smsf tax return.
 
 a report is rejected as a whole with reason missing_audit_certificate if
     the report is under assessment
@@ -719,7 +720,7 @@ a report is rejected as a whole with reason missing_audit_certificate if
         the report has an audit certificate.
 
 a report is shown as lodged with accepted exceptions if
-    the report is at link tax_return
+    the report is at link tax return
     and the report has effective accountability accepted with exceptions.
 
 % =====================================================================

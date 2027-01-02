@@ -600,7 +600,7 @@ def main() -> int:
                     row["problems"].append("%s: %s own accountability %s is not 'not failed and not accepted'" % (name, r, v))
             # check 6: a checking result is one of the three names
             for pair in got["check_checking_result"]:
-                if pair[1] not in ("checked_by_second_person", "one_persons_work", "has_unchecked_judgements"):
+                if pair[1] not in ("second_check", "single_hand", "unchecked_judgements"):
                     row["problems"].append("%s: unknown checking result %s" % (name, pair[1]))
             # check 3: shared checks agree with the data gate
             rule_side = {(f[1], f[2]) for f in got["check_failure_reasons"] if f[2] in shared}
@@ -614,7 +614,7 @@ def main() -> int:
             row["problems"].append("data gate: got %s, expected %s" % (data[c["id"]], want_data))
         row["data_complete"] = not want_data
         row["gate"] = "pass" if (not want_data and all(v == "accountable" for v in c["expected"]["accountability_effective"].values())
-                                 and all(v == "checked_by_second_person" for v in c["expected"]["checking_result"].values())
+                                 and all(v == "second_check" for v in c["expected"]["checking_result"].values())
                                  and not c["expected"]["failures"]
                                  and not c["expected"]["report_failures"]) else "fail"
         rows.append(row)

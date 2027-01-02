@@ -43,9 +43,9 @@ ex:claim_c2 acct:checkedBy ex:alice .
 ex:claim_c2 acct:authorisedChecker ex:alice .
 ex:report_r2 acct:restsOn ex:report_r1 .
 ex:report_r2 acct:lockedAccountability "accountable" .
-ex:report_r2 acct:lockedChecking "has_unchecked_judgements" .
+ex:report_r2 acct:lockedChecking "unchecked_judgements" .
 ex:report_r2 acct:lockedTrustworthy "no" .
 ex:report_r2 acct:lockId "lock_101" .
-ex:practice acct:acceptsCheckingResult "checked_by_second_person" .
-ex:practice acct:acceptsCheckingResult "one_persons_work" .
-ex:practice acct:acceptsCheckingResult "has_unchecked_judgements" .
+ex:practice acct:acceptsCheckingResult "second_check" .
+ex:practice acct:acceptsCheckingResult "single_hand" .
+ex:practice acct:acceptsCheckingResult "unchecked_judgements" .

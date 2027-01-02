@@ -25,7 +25,7 @@ ex:report_r1 acct:signedOffBy ex:alice .
 ex:report_r1 acct:assuranceProceduresCompleted true .
 ex:report_r1 acct:restsOn ex:report_r2 .
 ex:report_r1 acct:lockedAccountability "accountable" .
-ex:report_r1 acct:lockedChecking "checked_by_second_person" .
+ex:report_r1 acct:lockedChecking "second_check" .
 ex:report_r1 acct:lockedTrustworthy "yes" .
 ex:report_r1 acct:lockId "lock_a" .
 ex:report_r2 acct:containsClaim ex:claim_c2 .
@@ -40,9 +40,9 @@ ex:report_r2 acct:signedOffBy ex:alice .
 ex:report_r2 acct:assuranceProceduresCompleted true .
 ex:report_r2 acct:restsOn ex:report_r1 .
 ex:report_r2 acct:lockedAccountability "accountable" .
-ex:report_r2 acct:lockedChecking "checked_by_second_person" .
+ex:report_r2 acct:lockedChecking "second_check" .
 ex:report_r2 acct:lockedTrustworthy "yes" .
 ex:report_r2 acct:lockId "lock_b" .
-ex:practice acct:acceptsCheckingResult "checked_by_second_person" .
-ex:practice acct:acceptsCheckingResult "one_persons_work" .
-ex:practice acct:acceptsCheckingResult "has_unchecked_judgements" .
+ex:practice acct:acceptsCheckingResult "second_check" .
+ex:practice acct:acceptsCheckingResult "single_hand" .
+ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
