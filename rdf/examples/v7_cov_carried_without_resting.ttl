@@ -1,0 +1,27 @@
+# GENERATED from tests/cases.json (case v7_cov_carried_without_resting) by tests/run_all_layers.py. Do not edit by hand.
+# Coverage: a claim names a prior report the report does not rest on; not exempt from levels.
+@prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
+@prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:alice a acct:Actor, acct:Person .
+ex:bob a acct:Actor, acct:Person .
+ex:carol a acct:Actor, acct:Person .
+ex:claim_c1 a acct:Claim, acct:MaterialClaim .
+ex:ingestor a acct:Actor, acct:Agent .
+ex:prep_agent a acct:Actor, acct:Agent .
+ex:report_r0 a acct:Report .
+ex:report_r1 a acct:Report .
+ex:report_r1 acct:containsClaim ex:claim_c1 .
+ex:claim_c1 acct:preparedBy ex:prep_agent .
+ex:claim_c1 acct:responsibleActor ex:alice .
+ex:claim_c1 acct:judgedBy ex:bob .
+ex:claim_c1 acct:checkedBy ex:carol .
+ex:claim_c1 acct:authorisedChecker ex:carol .
+ex:report_r1 acct:signedOffBy ex:alice .
+ex:report_r1 acct:assuranceProceduresCompleted true .
+ex:practice acct:acceptsCheckingResult "second_check" .
+ex:practice acct:acceptsCheckingResult "single_hand" .
+ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
+ex:alice acct:setCheckingSetting true .
+ex:claim_c1 acct:carriedFrom ex:report_r0 .

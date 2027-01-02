@@ -2,15 +2,9 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Accountability Spine v0.5: SHACL data gate. Candidate; not LodgeiT canon.
-#
-# Job of this layer: check that the input data is complete and well formed
-# BEFORE the rules run. It does not decide accountability.
-#
-# Every shape carries acct:violationCode. The codes are listed in
-# tests/cases.json under vocabulary.data_violations.
-
-# --- Materiality must be stated, exactly once (decision D3) ---
+# Accountability Spine v0.7: SHACL data gate. Candidate; not LodgeiT canon.
+# Checks that input data is complete and well formed BEFORE the rules run.
+# Every shape carries acct:violationCode; codes are listed in tests/cases.json.
 
 acct:ClaimMaterialityStatedShape
     a sh:NodeShape ;
@@ -39,8 +33,6 @@ acct:ClaimMaterialityConsistentShape
         """
     ] .
 
-# --- The preparer of a material claim must be recorded (decision D1) ---
-
 acct:MaterialClaimPreparerShape
     a sh:NodeShape ;
     acct:violationCode "missing_preparer" ;
@@ -56,24 +48,47 @@ acct:MaterialClaimPreparerShape
         """
     ] .
 
-# --- Evidence level on a material claim (decision D7, carried into v0.5) ---
-
-acct:ClaimEvidenceLevelStatedShape
+acct:MaterialClaimArrivalLevelShape
     a sh:NodeShape ;
-    acct:violationCode "evidence_level_not_stated" ;
+    acct:violationCode "arrival_level_not_stated" ;
     sh:targetObjectsOf acct:containsClaim ;
     sh:sparql [
-        sh:message "evidence_level_not_stated: this material claim has no evidence level." ;
+        sh:message "arrival_level_not_stated: this material claim has no arrival level." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
             SELECT $this WHERE {
                 $this a acct:MaterialClaim .
-                FILTER NOT EXISTS { $this acct:evidenceLevel ?level . }
+                FILTER NOT EXISTS { $this acct:arrivalLevel ?l . }
+                FILTER NOT EXISTS {
+                    $this acct:carriedFrom ?prior .
+                    ?report acct:containsClaim $this ; acct:restsOnLock ?lock .
+                    ?lock acct:priorReport ?prior .
+                    FILTER NOT EXISTS { $this acct:evidence ?e . }
+                }
             }
         """
     ] .
 
-# --- Every actor is marked as a person or an agent (decision D9) ---
+acct:MaterialClaimReadingLevelShape
+    a sh:NodeShape ;
+    acct:violationCode "reading_level_not_stated" ;
+    sh:targetObjectsOf acct:containsClaim ;
+    sh:sparql [
+        sh:message "reading_level_not_stated: this material claim has no reading level." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this a acct:MaterialClaim .
+                FILTER NOT EXISTS { $this acct:readingLevel ?l . }
+                FILTER NOT EXISTS {
+                    $this acct:carriedFrom ?prior .
+                    ?report acct:containsClaim $this ; acct:restsOnLock ?lock .
+                    ?lock acct:priorReport ?prior .
+                    FILTER NOT EXISTS { $this acct:evidence ?e . }
+                }
+            }
+        """
+    ] .
 
 acct:ActorKindStatedShape
     a sh:NodeShape ;
@@ -102,8 +117,6 @@ acct:ActorKindConsistentShape
         """
     ] .
 
-# --- Derived facts must not be asserted in the input ---
-
 acct:NoDerivedTypeOnReportShape
     a sh:NodeShape ;
     acct:violationCode "derived_fact_asserted" ;
@@ -115,8 +128,8 @@ acct:NoDerivedTypeOnReportShape
             SELECT DISTINCT $this WHERE {
                 { $this a acct:AccountableReport . } UNION { $this a acct:TrustworthyReport . }
                 UNION { $this a acct:AcceptedWithExceptionsReport . }
-                UNION { $this a acct:PreparedNotReviewedReport . }
                 UNION { $this acct:rejectedWithReason ?x . }
+                UNION { $this acct:provisional ?x . }
             }
         """
     ] .
@@ -136,6 +149,35 @@ acct:NoDerivedTypeOnClaimShape
         """
     ] .
 
+# --- W10: circular input is rejected by the data gate itself ---
+
+acct:SelfCitationShape
+    a sh:NodeShape ;
+    acct:violationCode "self_citation" ;
+    sh:targetClass acct:Claim ;
+    sh:sparql [
+        sh:message "self_citation: the claim cites the assessed result of its own report." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this acct:citesAssessedResult ?r .
+                ?r acct:containsClaim $this .
+            }
+        """
+    ] .
+
+acct:CircularChainShape
+    a sh:NodeShape ;
+    acct:violationCode "circular_chain" ;
+    sh:targetClass acct:Report ;
+    sh:sparql [
+        sh:message "circular_chain: the report rests on itself through its locks." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE { $this (acct:restsOnLock/acct:priorReport)+ $this . }
+        """
+    ] .
+
 # --- Values that are present must be well formed ---
 
 acct:ReportWellFormedShape
@@ -143,23 +185,24 @@ acct:ReportWellFormedShape
     acct:violationCode "malformed_value" ;
     sh:targetClass acct:Report ;
     sh:property [ sh:path acct:containsClaim ; sh:class acct:Claim ; sh:message "malformed_value: containsClaim must point to a Claim." ] ;
-    sh:property [ sh:path acct:restsOn ; sh:class acct:Report ; sh:message "malformed_value: restsOn must point to a Report." ] ;
+    sh:property [ sh:path acct:restsOnLock ; sh:class acct:Lock ; sh:message "malformed_value: restsOnLock must point to a Lock." ] ;
     sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: assuranceProceduresCompleted must be a single boolean." ] ;
-    sh:property [ sh:path acct:onePersonDeclaration ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: onePersonDeclaration must be a single boolean." ] ;
-    sh:property [ sh:path acct:atLink ; sh:in ( "source_records" "ledger" "financial_statements" "tax_return" "lodgement" ) ; sh:message "malformed_value: atLink must be one of the five profile link names." ] .
+    sh:property [ sh:path acct:atLink ; sh:in ( "source_records" "ledger" "financial_statements" "tax_reconciliation" "tax_return" "tax_return_individual" "smsf_tax_return" ) ; sh:message "malformed_value: atLink must be an Australian profile link name." ] .
 
 acct:ClaimWellFormedShape
     a sh:NodeShape ;
     acct:violationCode "malformed_value" ;
     sh:targetClass acct:Claim ;
+    sh:property [ sh:path acct:arrivalLevel ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 5 ; sh:maxCount 1 ; sh:message "malformed_value: arrivalLevel must be an integer 1 to 5." ] ;
+    sh:property [ sh:path acct:readingLevel ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 4 ; sh:maxCount 1 ; sh:message "malformed_value: readingLevel must be an integer 1 to 4." ] ;
     sh:property [ sh:path acct:preparedBy ; sh:class acct:Actor ; sh:message "malformed_value: preparedBy must point to an Actor." ] ;
     sh:property [ sh:path acct:responsibleActor ; sh:class acct:Actor ; sh:message "malformed_value: responsibleActor must point to an Actor." ] ;
-    sh:property [ sh:path acct:reviewedBy ; sh:class acct:Actor ; sh:message "malformed_value: reviewedBy must point to an Actor." ] ;
-    sh:property [ sh:path acct:authorizedReviewer ; sh:class acct:Actor ; sh:message "malformed_value: authorizedReviewer must point to an Actor." ] ;
-    sh:property [ sh:path acct:reviewerConflict ; sh:class acct:Actor ; sh:message "malformed_value: reviewerConflict must point to an Actor." ] ;
+    sh:property [ sh:path acct:judgedBy ; sh:class acct:Actor ; sh:message "malformed_value: judgedBy must point to an Actor." ] ;
+    sh:property [ sh:path acct:checkedBy ; sh:class acct:Actor ; sh:message "malformed_value: checkedBy must point to an Actor." ] ;
+    sh:property [ sh:path acct:authorisedChecker ; sh:class acct:Actor ; sh:message "malformed_value: authorisedChecker must point to an Actor." ] ;
+    sh:property [ sh:path acct:checkConflict ; sh:class acct:Actor ; sh:message "malformed_value: checkConflict must point to an Actor." ] ;
     sh:property [ sh:path acct:evidence ; sh:class acct:EvidenceItem ; sh:message "malformed_value: evidence must point to an EvidenceItem." ] ;
     sh:property [ sh:path acct:unresolvedExceptionItem ; sh:class acct:Exception ; sh:message "malformed_value: unresolvedExceptionItem must point to an Exception." ] ;
-    sh:property [ sh:path acct:evidenceLevel ; sh:in ( acct:ledgerOnly acct:clientConfirmed acct:documentHeld acct:connectedSystem ) ; sh:maxCount 1 ; sh:message "malformed_value: evidenceLevel must be one of the four levels." ] ;
     sh:property [ sh:path acct:citesAssessedResult ; sh:class acct:Report ; sh:message "malformed_value: citesAssessedResult must point to a Report." ] .
 
 acct:EvidenceItemWellFormedShape
@@ -171,3 +214,56 @@ acct:EvidenceItemWellFormedShape
     sh:property [ sh:path acct:generatedAtTime ; sh:datatype xsd:dateTime ; sh:message "malformed_value: generatedAtTime must be an xsd:dateTime." ] ;
     sh:property [ sh:path acct:source ; sh:class acct:Source ; sh:message "malformed_value: source must point to a Source." ] ;
     sh:property [ sh:path acct:generatedBy ; sh:class acct:Actor ; sh:message "malformed_value: generatedBy must point to an Actor." ] .
+
+# --- v0.7 review fixes: locks that contradict themselves, and two locks for one report ---
+
+acct:LockWellFormedShape
+    a sh:NodeShape ;
+    acct:violationCode "malformed_value" ;
+    sh:targetClass acct:Lock ;
+    sh:property [ sh:path acct:priorReport ; sh:class acct:Report ; sh:maxCount 1 ; sh:message "malformed_value: priorReport must point to one Report." ] ;
+    sh:property [ sh:path acct:lockedAccountability ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:message "malformed_value: lockedAccountability must be one string." ] ;
+    sh:property [ sh:path acct:lockedChecking ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:message "malformed_value: lockedChecking must be one string." ] ;
+    sh:property [ sh:path acct:lockedTrustworthy ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:message "malformed_value: lockedTrustworthy must be one string." ] ;
+    sh:property [ sh:path acct:lockedTopLabel ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:in ( "trustworthy" "prepared_not_independently_reviewed" "none" ) ; sh:message "malformed_value: lockedTopLabel must be trustworthy, prepared_not_independently_reviewed or none." ] ;
+    sh:property [ sh:path acct:lockId ; sh:datatype xsd:string ; sh:maxCount 1 ; sh:message "malformed_value: lockId must be one string." ] .
+
+acct:LockValuesContradictoryShape
+    a sh:NodeShape ;
+    acct:violationCode "lock_values_contradictory" ;
+    sh:targetClass acct:Lock ;
+    sh:sparql [
+        sh:message "lock_values_contradictory: the lock's values and its locked top label contradict each other." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this acct:lockedTopLabel ?label ;
+                      acct:lockedAccountability ?a ;
+                      acct:lockedChecking ?c ;
+                      acct:lockedTrustworthy ?t .
+                FILTER (
+                    (?label = "trustworthy" && (STR(?a) != "accountable" || STR(?c) != "second_check" || STR(?t) != "yes"))
+                 || (?label = "prepared_not_independently_reviewed" && (STR(?a) != "accountable" || STR(?t) != "no" || STR(?c) = "unchecked_judgements"))
+                 || (?label = "none" && (STR(?a) = "accountable" && STR(?c) = "second_check" && STR(?t) = "yes"))
+                )
+            }
+        """
+    ] .
+
+acct:ConflictingLocksShape
+    a sh:NodeShape ;
+    acct:violationCode "conflicting_locks" ;
+    sh:targetClass acct:Report ;
+    sh:sparql [
+        sh:message "conflicting_locks: the report carries two different locks on the same prior report." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this acct:restsOnLock ?l1 .
+                $this acct:restsOnLock ?l2 .
+                ?l1 acct:priorReport ?p .
+                ?l2 acct:priorReport ?p .
+                FILTER (?l1 != ?l2)
+            }
+        """
+    ] .

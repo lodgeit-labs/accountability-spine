@@ -1,66 +1,59 @@
 # Accountability Spine (Logical English kit)
 
-**Status: experimental constraint candidate, v0.5. Not LodgeiT canon.**
+**Status: experimental constraint candidate, v0.7. Not LodgeiT canon.**
 
-A small gate that decides whether a report may be relied on, and names the
-reason when it may not. The rules are written in Logical English. One set of
-test cases is run through every layer of the kit, and any disagreement between
-layers fails the build.
-
-The primary engine is [Logical English 2](https://github.com/LogicalContractsOrg/LogicalEnglish2)
-(LE2). The same rules also run on the
-[original Logical English engine](https://github.com/LogicalContracts/LogicalEnglish).
-
-v0.5 is built on Andrew's direction of 1 January 2027 (D10 to D14) and on the
-working design F-a to F-f recorded in `docs/DECISIONS.md` (proposed, not
-decided).
+Built on Andrew's rulings D15 to D25 (2 January 2027) and the proposed working
+design W-A to W-G. See `docs/DECISIONS.md`.
 
 ## What it says
 
-The file has a **core** with no country in it, and an **Australian profile**
-on top.
+Every report under assessment gets an **own** and an **effective** accountability
+value (accountable, accepted with exceptions, failed) and a **checking result**
+(checked by a second person, one person's work, has unchecked judgements).
 
-Core results (stage-neutral; no core result contains the word "lodged"):
+- A **judgement** is a point where a named person decided something; an agent's
+  output becomes a judgement when a person adopts it (D19). A judgement covered
+  by the practice evidence policy belongs to whoever set the policy (D25, W-F).
+- A **check** counts only from a different natural person who is authorised and
+  has no conflict (W-A, W-C). A report is "checked by a second person" when no
+  material claim has a missing or unchecked judgement.
+- The **practice** accepts a set of checking results, set by the Owner or Admin
+  and recorded with who set it (D16); the practice evidence policy is set in the
+  same way, with its dollar threshold (D25). A job cannot state either.
+- **Two ladders** on every material claim (D23): **arrival** 1 direct feed, 2
+  auto-captured from a known sender, 3 client portal upload, 4 attached by hand,
+  5 no document; **reading** 1 structured data, 2 AI-read and matched to a second
+  source, 3 AI-read unmatched, 4 read and typed by a person. The floor for
+  trustworthy is arrival 1 or reading 2 (D24): below it is not a failure, only
+  not trustworthy.
+- **Trustworthy** needs an accountable report, an accepted checking result, a
+  person's sign-off, completed assurance, no provisional opening, the floor met,
+  and no link it rests on untrustworthy (D15).
+- **The chain** (D18): a report rests on a prior report only through a frozen
+  locked result with a lock identifier. Rules never recompute an earlier link.
+  The Australian chain (D21) is profile data: source records, ledger, financial
+  statements, tax reconciliation, tax return (and the individual-return and SMSF
+  profile facts: audit certificate, provisional opening).
 
-- **Accountable** — every material claim has a recorded preparer, a responsible
-  actor, an evidence level, traceable supporting evidence, a valid independent
-  review, and no open exception; the report has no accepted exception and
-  rests on a link that is at least as strong.
-- **Accepted with exceptions** — the same, except that a material claim or the
-  whole report has an exception accepted by a person, with a reason.
-- **Prepared, not independently reviewed** — a declared one-person job, with a
-  consistent declaration, every material claim accountable apart from review,
-  and no independent review.
-- **Failed** — a claim fails accountability with a named reason, or the report
-  is rejected as a whole with a named reason.
-
-**Trust is derived from these conditions. It is never asserted as a fact.**
-
-The chain: a report may rest on a prior report and cite its assessed result as
-evidence. A link cannot have a better result than the link it rests on, and a
-report resting on an untrustworthy link is not trustworthy.
-
-The Australian profile names the links (`source_records`, `ledger`,
-`financial_statements`, `tax_return`, `lodgement`), requires a tax return to
-rest on financial statements unless it is an individual return with no
-accounts, and shows "Lodged, with accepted exceptions" at the lodgement link
-only.
-
-The full list of names is in [`docs/DECISIONS.md`](docs/DECISIONS.md).
-
-## What has been verified
-
-See `results/` for the recorded run. The commands are:
+## Checks
 
 ```
 python3 tests/run_all_layers.py --le2 <LogicalEnglish2> --classic <LogicalEnglish> --require-engines --check-generated
+python3 tests/check_chain_timing.py
 sha256sum -c SHA256SUMS.txt
 python3 tests/check_rule_coverage.py --le2 <LogicalEnglish2>
 ```
 
-## What is not updated for v0.5
+The original Logical English engine has a built-in 0.5 s reasoner limit and 0.4 s
+answer limit. The pinned engine is NOT edited in CI. Only the two long chains
+(q12 8 links, q13 11 links) are skipped for the classic run; every other case
+runs there.
 
-- `schemas/` are the v0.4 JSON schemas and have not been updated for the v0.5
-  fact forms.
-- `rdf/mappings/le-to-rdf-crosswalk.md` is the v0.4 crosswalk; the new v0.5
-  properties are in the ontology and the shapes but not yet in the crosswalk.
+## What has been verified (2 January 2027, after the v0.7 review-2 fixes)
+
+- 107 of 107 cases agree across LogicalEnglish2 (a3c2da7), the Prolog mirror and
+  the SHACL data gate; classic 105 of 105 run, 2 skipped (the two long chains).
+- Zero LE2 warnings (zero unread_value warnings).
+- Chain timing: 12 links through the mirror in ~0.03 s (limit 2 s).
+- Rule coverage: see the handoff; the workflow_dispatch coverage job runs
+  tests/check_rule_coverage.py --jobs 4 and uploads coverage.txt.

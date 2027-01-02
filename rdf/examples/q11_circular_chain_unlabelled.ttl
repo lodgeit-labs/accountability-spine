@@ -1,0 +1,55 @@
+# GENERATED from tests/cases.json (case q11_circular_chain_unlabelled) by tests/run_all_layers.py. Do not edit by hand.
+# q11: two reports rest on each other; the case does not say rules are skipped.
+@prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
+@prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:alice a acct:Actor, acct:Person .
+ex:bob a acct:Actor, acct:Person .
+ex:claim_c1 a acct:Claim, acct:MaterialClaim .
+ex:claim_c2 a acct:Claim, acct:MaterialClaim .
+ex:ingestor a acct:Actor, acct:Agent .
+ex:lock_a a acct:Lock .
+ex:lock_b a acct:Lock .
+ex:prep_agent a acct:Actor, acct:Agent .
+ex:report_r1 a acct:Report .
+ex:report_r2 a acct:Report .
+ex:zed a acct:Actor, acct:Person .
+ex:report_r1 acct:containsClaim ex:claim_c1 .
+ex:claim_c1 acct:preparedBy ex:prep_agent .
+ex:claim_c1 acct:responsibleActor ex:alice .
+ex:claim_c1 acct:arrivalLevel "2"^^xsd:integer .
+ex:claim_c1 acct:readingLevel "2"^^xsd:integer .
+ex:claim_c1 acct:judgedBy ex:bob .
+ex:claim_c1 acct:checkedBy ex:zed .
+ex:claim_c1 acct:authorisedChecker ex:zed .
+ex:report_r1 acct:signedOffBy ex:alice .
+ex:report_r1 acct:assuranceProceduresCompleted true .
+ex:report_r1 acct:restsOnLock ex:lock_a .
+ex:lock_a acct:priorReport ex:report_r2 .
+ex:lock_a acct:lockedAccountability "accountable" .
+ex:lock_a acct:lockedChecking "second_check" .
+ex:lock_a acct:lockedTrustworthy "yes" .
+ex:lock_a acct:lockedTopLabel "trustworthy" .
+ex:lock_a acct:lockId "lock_a" .
+ex:report_r2 acct:containsClaim ex:claim_c2 .
+ex:claim_c2 acct:preparedBy ex:prep_agent .
+ex:claim_c2 acct:responsibleActor ex:alice .
+ex:claim_c2 acct:arrivalLevel "2"^^xsd:integer .
+ex:claim_c2 acct:readingLevel "2"^^xsd:integer .
+ex:claim_c2 acct:judgedBy ex:bob .
+ex:claim_c2 acct:checkedBy ex:zed .
+ex:claim_c2 acct:authorisedChecker ex:zed .
+ex:report_r2 acct:signedOffBy ex:alice .
+ex:report_r2 acct:assuranceProceduresCompleted true .
+ex:report_r2 acct:restsOnLock ex:lock_b .
+ex:lock_b acct:priorReport ex:report_r1 .
+ex:lock_b acct:lockedAccountability "accountable" .
+ex:lock_b acct:lockedChecking "second_check" .
+ex:lock_b acct:lockedTrustworthy "yes" .
+ex:lock_b acct:lockedTopLabel "trustworthy" .
+ex:lock_b acct:lockId "lock_b" .
+ex:practice acct:acceptsCheckingResult "second_check" .
+ex:practice acct:acceptsCheckingResult "single_hand" .
+ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
+ex:alice acct:setCheckingSetting true .
