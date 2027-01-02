@@ -8,7 +8,7 @@ Layers
   rules   Logical English rules, run in a Logical English engine.
           --le2 <folder>      Logical English 2 (primary)
           --classic <folder>  the original Logical English engine
-  mirror  tests/mirror_v0_6.pl, the same rules restated in plain Prolog.
+  mirror  tests/mirror_v0_7.pl, the same rules restated in plain Prolog.
           It catches engine faults. It is not independent proof of the rules.
   data    rdf/shapes, the SHACL data gate. It checks that the input is
           complete and well formed. It does not decide accountability.
@@ -59,25 +59,22 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 CASES = HERE / "cases.json"
-LE_RULES = ROOT / "le" / "accountability_spine_v0_6.le"
-LE_WITH_CASES = ROOT / "le" / "accountability_spine_v0_6_with_cases.le"
-MIRROR = HERE / "mirror_v0_6.pl"
+LE_RULES = ROOT / "le" / "accountability_spine_v0_7.le"
+LE_WITH_CASES = ROOT / "le" / "accountability_spine_v0_7_with_cases.le"
+MIRROR = HERE / "mirror_v0_7.pl"
 SHAPES = ROOT / "rdf" / "shapes" / "accountability-spine.shacl.ttl"
 ONTOLOGY = ROOT / "rdf" / "ontology" / "accountability-spine.ttl"
 EXAMPLES = ROOT / "rdf" / "examples"
 NS = "https://lodgeit.org/ns/accountability-spine#"
 EX = "https://lodgeit.org/examples/accountability-spine/"
 
-QUERIES = ["check_accountability_own", "check_accountability_effective", "check_review_own",
-           "check_review_effective", "check_trustworthy", "check_failure_reasons",
-           "check_report_failure_reasons", "check_failed_reports", "check_notices",
-           "check_shown_as_lodged"]
-# Words of each query's template. In an LE2 answer, the other items are the arguments.
+QUERIES = ["check_accountability_own", "check_accountability_effective", "check_checking_result",
+           "check_trustworthy", "check_failure_reasons", "check_report_failure_reasons",
+           "check_failed_reports", "check_notices", "check_shown_as_lodged"]
 TEMPLATE_WORDS = {
-    "check_accountability_own": {"has", "own", "accountability"},
-    "check_accountability_effective": {"has", "effective", "accountability"},
-    "check_review_own": {"has", "own", "review", "value"},
-    "check_review_effective": {"has", "effective", "review", "value"},
+    "check_accountability_own": {"has", "own", "accountability", "value"},
+    "check_accountability_effective": {"has", "effective", "accountability", "value"},
+    "check_checking_result": {"has", "checking", "result"},
     "check_trustworthy": {"is", "trustworthy"},
     "check_failure_reasons": {"fails", "accountability", "on", "with", "reason"},
     "check_report_failure_reasons": {"is", "rejected", "as", "a", "whole", "with", "reason"},
@@ -101,27 +98,31 @@ LE_SENTENCES = {
     "source": "{0} has source {1}.",
     "timestamp": "{0} has timestamp {1}.",
     "generated_by": "{0} has system or actor {1}.",
-    "reviewed": "{0} reviewed {1}.",
-    "authorized": "{0} is authorized to review {1}.",
-    "conflict": "{0} has a conflict of interest on {1}.",
+    "arrival_level": "{0} has arrival level {1}.",
+    "reading_level": "{0} has reading level {1}.",
+    "judged_by": "{0} recorded the judgement on {1}.",
+    "checked_by": "{0} recorded a check on {1}.",
+    "authorised_to_check": "{0} is authorised to check {1}.",
+    "check_conflict": "{0} has a conflict of interest on checking {1}.",
     "unresolved_exception": "{0} has unresolved exception {1}.",
     "accepted_exception": "{0} has accepted exception {1}.",
     "report_accepted_exception": "{0} has accepted exception for the whole report {1}.",
     "accepted": "{0} accepted {1}.",
     "acceptance_reason": "{0} has acceptance reason {1}.",
-    "evidence_level": "{0} has evidence level {1}.",
-    "required_review": "{0} requires review {1}.",
     "person": "{0} is a person.",
     "agent": "{0} is an agent.",
     "signed_off": "{0} signed off {1}.",
-    "rests_on": "{0} rests on {1}.",
-    "assessed_result_linked": "{0} has its assessed result linked to {1}.",
+    "rests_on_locked": "{0} rests on {1} with locked accountability {2} and locked checking {3} and locked trustworthy {4} and lock identifier {5}.",
     "at_link": "{0} is at link {1}.",
-    "individual_return_no_accounts": "{0} is an individual return with no accounts.",
+    "link_requires": "{0} requires {1}.",
+    "practice_accepts": "the practice accepts checking result {0}.",
+    "policy_covers": "the practice evidence policy covers {0}.",
+    "policy_set_by": "{0} set the practice evidence policy.",
+    "checking_setting_set_by": "{0} set the practice checking setting.",
+    "provisional": "{0} is provisional.",
+    "audit_certificate": "{0} has an audit certificate.",
 }
-EVIDENCE_LEVELS = {"ledger_only": "acct:ledgerOnly", "client_confirmed": "acct:clientConfirmed",
-                   "document_held": "acct:documentHeld", "connected_system": "acct:connectedSystem"}
-RDF_ONLY = {"asserted_derived_type"}
+RDF_ONLY = {"asserted_derived_type", "cites_assessed_result"}
 
 
 class Tooling(Exception):
@@ -138,7 +139,7 @@ def le_name(value: str) -> str:
 
 
 def rdf_only(fact) -> bool:
-    return fact[0] in RDF_ONLY or (fact[0] == "evidence_level" and fact[2] not in EVIDENCE_LEVELS)
+    return fact[0] in RDF_ONLY
 
 
 def le_scenario(case: dict) -> str:
@@ -162,10 +163,14 @@ def pl_atom(value: str) -> str:
     return "'" + value.replace("\\", "\\\\").replace("'", "\\'") + "'"
 
 
+def pl_value(a: str) -> str:
+    return a if a.isdigit() else pl_atom(a)
+
+
 def mirror_cases(cases: list[dict]) -> str:
     out = []
     for c in cases:
-        facts = ["%s(%s)" % (f[0], ",".join(pl_atom(a) for a in f[1:]))
+        facts = ["%s(%s)" % (f[0], ",".join(pl_value(a) for a in f[1:]))
                  for f in c["facts"] if not rdf_only(f)]
         out.append("case(%s, [%s])." % (pl_atom(c["id"]), ", ".join(facts)))
     return "\n".join(out) + "\n"
@@ -191,9 +196,10 @@ def turtle(case: dict) -> str:
             typ(a[0], "Claim"); typ(a[0], "MaterialClaim")
         elif k == "immaterial":
             typ(a[0], "Claim"); typ(a[0], "ImmaterialClaim")
-        elif k in ("prepared", "responsible", "reviewed", "authorized", "conflict"):
-            prop = {"prepared": "preparedBy", "responsible": "responsibleActor", "reviewed": "reviewedBy",
-                    "authorized": "authorizedReviewer", "conflict": "reviewerConflict"}[k]
+        elif k in ("prepared", "responsible", "judged_by", "checked_by", "authorised_to_check", "check_conflict"):
+            prop = {"prepared": "preparedBy", "responsible": "responsibleActor", "judged_by": "judgedBy",
+                    "checked_by": "checkedBy", "authorised_to_check": "authorisedChecker",
+                    "check_conflict": "checkConflict"}[k]
             typ(a[0], "Actor"); typ(a[1], "Claim"); triples.append((a[1], "acct:" + prop, node(a[0])))
         elif k == "linked":
             typ(a[0], "EvidenceItem"); typ(a[1], "Claim"); triples.append((a[1], "acct:evidence", node(a[0])))
@@ -207,34 +213,52 @@ def turtle(case: dict) -> str:
             typ(a[0], "EvidenceItem"); triples.append((a[0], "acct:generatedAtTime", '"%s"^^xsd:dateTime' % a[1]))
         elif k == "generated_by":
             typ(a[0], "EvidenceItem"); typ(a[1], "Actor"); triples.append((a[0], "acct:generatedBy", node(a[1])))
+        elif k == "arrival_level":
+            typ(a[0], "Claim"); triples.append((a[0], "acct:arrivalLevel", '"%s"^^xsd:integer' % a[1]))
+        elif k == "reading_level":
+            typ(a[0], "Claim"); triples.append((a[0], "acct:readingLevel", '"%s"^^xsd:integer' % a[1]))
         elif k == "unresolved_exception":
             typ(a[0], "Claim"); typ(a[1], "Exception"); triples.append((a[0], "acct:unresolvedExceptionItem", node(a[1])))
         elif k == "accepted_exception":
             typ(a[0], "Claim"); typ(a[1], "Exception"); triples.append((a[0], "acct:acceptedExceptionItem", node(a[1])))
         elif k == "report_accepted_exception":
             typ(a[0], "Report"); typ(a[1], "Exception"); triples.append((a[0], "acct:acceptedExceptionItem", node(a[1])))
-        elif k == "evidence_level":
-            typ(a[0], "Claim"); triples.append((a[0], "acct:evidenceLevel", EVIDENCE_LEVELS.get(a[1], "acct:" + a[1])))
         elif k == "accepted":
             typ(a[0], "Actor"); typ(a[1], "Exception"); triples.append((a[1], "acct:acceptedBy", node(a[0])))
         elif k == "acceptance_reason":
             typ(a[0], "Exception"); triples.append((a[0], "acct:acceptanceReason", node(a[1])))
-        elif k == "required_review":
-            typ(a[0], "Report"); triples.append((a[0], "acct:requiredReview", '"' + a[1] + '"'))
-        elif k == "rests_on":
-            typ(a[0], "Report"); typ(a[1], "Report"); triples.append((a[0], "acct:restsOn", node(a[1])))
-        elif k == "assessed_result_linked":
-            typ(a[0], "Report"); typ(a[1], "Claim"); triples.append((a[1], "acct:citesAssessedResult", node(a[0])))
-        elif k == "at_link":
-            typ(a[0], "Report"); triples.append((a[0], "acct:atLink", '"%s"' % a[1]))
-        elif k == "individual_return_no_accounts":
-            typ(a[0], "Report"); triples.append((a[0], "acct:individualReturnNoAccounts", "true"))
         elif k == "person":
             typ(a[0], "Actor"); typ(a[0], "Person")
         elif k == "agent":
             typ(a[0], "Actor"); typ(a[0], "Agent")
         elif k == "signed_off":
             typ(a[0], "Actor"); typ(a[1], "Report"); triples.append((a[1], "acct:signedOffBy", node(a[0])))
+        elif k == "rests_on_locked":
+            typ(a[0], "Report"); typ(a[1], "Report")
+            triples.append((a[0], "acct:restsOn", node(a[1])))
+            triples.append((a[0], "acct:lockedAccountability", '"%s"' % a[2]))
+            triples.append((a[0], "acct:lockedChecking", '"%s"' % a[3]))
+            triples.append((a[0], "acct:lockedTrustworthy", '"%s"' % a[4]))
+            triples.append((a[0], "acct:lockId", '"%s"' % a[5]))
+        elif k == "at_link":
+            typ(a[0], "Report"); triples.append((a[0], "acct:atLink", '"%s"' % a[1]))
+        elif k == "link_requires":
+            typ("link_" + a[0], "Link"); typ("link_" + a[1], "Link")
+            triples.append(("link_" + a[0], "acct:requiresLink", node("link_" + a[1])))
+        elif k == "practice_accepts":
+            triples.append(("practice", "acct:acceptsCheckingResult", '"%s"' % a[0]))
+        elif k == "policy_covers":
+            typ(a[0], "Claim"); triples.append((a[0], "acct:policyCovers", "true"))
+        elif k == "policy_set_by":
+            typ(a[0], "Actor"); triples.append((a[0], "acct:setEvidencePolicy", "true"))
+        elif k == "checking_setting_set_by":
+            typ(a[0], "Actor"); triples.append((a[0], "acct:setCheckingSetting", "true"))
+        elif k == "provisional":
+            typ(a[0], "Report"); triples.append((a[0], "acct:provisional", "true"))
+        elif k == "audit_certificate":
+            typ(a[0], "Report"); triples.append((a[0], "acct:auditCertificate", "true"))
+        elif k == "cites_assessed_result":
+            typ(a[0], "Report"); typ(a[1], "Claim"); triples.append((a[1], "acct:citesAssessedResult", node(a[0])))
         elif k == "asserted_derived_type":
             typ(a[0], a[1])
         else:
@@ -402,8 +426,7 @@ def expected_rules(case: dict) -> dict:
     failed = sorted({f[0] for f in e["failures"]} | {f[0] for f in e["report_failures"]})
     return {"check_accountability_own": pairs(e["accountability_own"]),
             "check_accountability_effective": pairs(e["accountability_effective"]),
-            "check_review_own": pairs(e["review_own"]),
-            "check_review_effective": pairs(e["review_effective"]),
+            "check_checking_result": pairs(e["checking_result"]),
             "check_trustworthy": sorted([r] for r in e["trustworthy"]),
             "check_failure_reasons": sorted(e["failures"]),
             "check_report_failure_reasons": sorted(e["report_failures"]),
@@ -412,33 +435,7 @@ def expected_rules(case: dict) -> dict:
             "check_shown_as_lodged": sorted([r] for r in e.get("shown_as_lodged", []))}
 
 
-def gate_chain_violations(case: dict) -> list[list[str]]:
-    """Data violations the SHACL shapes cannot express: cycles in the input graph (W10)."""
-    out = set()
-    contains = {(f[1], f[2]) for f in case["facts"] if f[0] == "contains"}
-    cites = [(f[1], f[2]) for f in case["facts"] if f[0] == "assessed_result_linked"]
-    for report, claim in cites:
-        if (report, claim) in contains:
-            out.add((claim, "self_citation"))
-    rests = {}
-    for f in case["facts"]:
-        if f[0] == "rests_on":
-            rests.setdefault(f[1], set()).add(f[2])
-    state = {}
-
-    def visit(n):
-        state[n] = 1
-        for m in rests.get(n, ()):
-            if state.get(m) == 1:
-                return True
-            if state.get(m) is None and visit(m):
-                return True
-        state[n] = 2
-        return False
-
-    if any(state.get(n) is None and visit(n) for n in list(rests)):
-        out.add((sorted(rests)[0], "circular_chain"))
-    return sorted([list(x) for x in out])
+BLOCKING_VIOLATIONS = {"self_citation", "circular_chain"}
 
 
 def vocabulary_problems(doc: dict) -> list[str]:
@@ -467,19 +464,12 @@ def vocabulary_problems(doc: dict) -> list[str]:
     same("RDF vocabulary ReportFailureReason terms", re.findall(r"^acct:(\w+) a acct:ReportFailureReason ", onto, re.M), [camel(x) for x in v["report_failure_reasons"]])
     same("RDF vocabulary Notice terms", re.findall(r"^acct:(\w+) a acct:Notice ", onto, re.M), [camel(x) for x in v["notices"]])
     shapes = SHAPES.read_text(encoding="utf-8")
-    gate_only = {"self_citation", "circular_chain"}
-    same("SHACL violation codes", re.findall(r'acct:violationCode "(\w+)"', shapes),
-         [x for x in v["data_violations"] if x not in gate_only])
+    same("SHACL violation codes", re.findall(r'acct:violationCode "(\w+)"', shapes), v["data_violations"])
     for msg_code in re.findall(r'sh:message "(\w+):', shapes):
         if msg_code not in v["data_violations"]:
             problems.append("SHACL message uses a code that is not in the vocabulary: %s" % msg_code)
-    for label, names, pat in (
-        (".le accountability values", v["accountability_values"], r"has (?:own|effective) accountability (accepted with exceptions|\w+) if"),
-        (".le review values", v["review_values"], r"has (?:own|effective) review value ([\w-]+) if"),
-        (".le required review values", v["required_review_values"], r"requires review (single.principal|independent)")):
-        found = {x.replace("-", "_").replace(" ", "_").replace("__", "_") for x in re.findall(pat, le)}
-        if found != set(names):
-            problems.append("%s: has %s, vocabulary says %s" % (label, sorted(found), sorted(names)))
+    same(".le checking result values", re.findall(r"^a report has checking result (\w+) if", le, re.M), v["checking_results"])
+    same("mirror checking result values", re.findall(r"^checking_value\(R, (\w+)\)", mirror, re.M), v["checking_results"])
     used = {"claim_failure_reasons": set(), "report_failure_reasons": set(), "notices": set(), "data_violations": set()}
     for c in doc["cases"]:
         e = c["expected"]
@@ -536,10 +526,14 @@ def main() -> int:
 
         layers: dict[str, dict] = {}
         warnings: list[str] = []
-        blocked = {c["id"] for c in cases if c["expected"].get("rules_skipped")}
+        # The data gate runs FIRST. Rules are skipped only when the gate itself
+        # rejected the input (a cycle in restsOn or a self-citation), never
+        # because a case's expected block says so.
+        data = run_shacl(cases)
+        blocked = {cid for cid, v in data.items() if any(x[1] in BLOCKING_VIOLATIONS for x in v)}
         rule_cases = [c for c in cases if c["id"] not in blocked]
         for cid in sorted(blocked):
-            print("rules skipped for %s: the data gate rejects the input (W10)" % cid, file=sys.stderr if a.json else sys.stdout)
+            print("rules skipped for %s: the data gate rejected the input" % cid, file=sys.stderr if a.json else sys.stdout)
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             le_file = tmp / "cases.le"
@@ -551,13 +545,7 @@ def main() -> int:
                 layers["le2"], warnings = run_le2(Path(a.le2).resolve(), le_file, [c["id"] for c in rule_cases])
             if a.classic:
                 layers["classic"] = run_classic(Path(a.classic).resolve(), le_file)
-        data = run_shacl(cases)
-        for cid, v in data.items():
-            gate = gate_chain_violations(next(c for c in cases if c["id"] == cid))
-            if gate:
-                data[cid] = sorted([list(x) for x in set(map(tuple, v)) | set(map(tuple, gate))])
-        # the generated with_cases file keeps every case (the rules never see the blocked ones at run time)
-        generated[LE_WITH_CASES] = le_with_cases(rules, [c for c in all_cases if not c["expected"].get("rules_skipped")])
+        generated[LE_WITH_CASES] = le_with_cases(rules, [c for c in all_cases if c["id"] not in blocked])
     except Tooling as e:
         print("TOOLING ERROR: %s" % e, file=sys.stderr)
         return 2
@@ -567,7 +555,7 @@ def main() -> int:
     for c in cases:
         want = expected_rules(c)
         row = {"id": c["id"], "title": c["title"], "layers": {}, "problems": []}
-        if c["expected"].get("rules_skipped"):
+        if c["id"] in blocked:
             for name in layers:
                 row["layers"][name] = True
             want_data = sorted(c["expected"]["data_violations"])
@@ -587,13 +575,11 @@ def main() -> int:
             row["layers"][name] = not diffs
             for q in diffs:
                 row["problems"].append("%s %s: got %s, expected %s" % (name, q, got[q], want[q]))
-            # check 4: every report under assessment has exactly one own and one effective value
-            # on each of the two results (W1, W2)
+            # check 4: every report under assessment has exactly one value on each result
             under = sorted({f[1] for f in c["facts"] if f[0] == "under_assessment"})
             for q, label in (("check_accountability_own", "accountability own"),
                              ("check_accountability_effective", "accountability effective"),
-                             ("check_review_own", "review own"),
-                             ("check_review_effective", "review effective")):
+                             ("check_checking_result", "checking result")):
                 vals = {}
                 for pair in got[q]:
                     vals.setdefault(pair[0], []).append(pair[1])
@@ -604,6 +590,18 @@ def main() -> int:
                 for r in vals:
                     if r not in under:
                         row["problems"].append("%s: %s has a %s value but is not under assessment" % (name, r, label))
+            # check 5: accountable equals (not failed and not accepted with exceptions)
+            own = dict((a[0], a[1]) for a in got["check_accountability_own"])
+            for r in under:
+                v = own.get(r)
+                if v is None:
+                    continue
+                if (v == "accountable") != (v not in ("failed", "accepted_with_exceptions")):
+                    row["problems"].append("%s: %s own accountability %s is not 'not failed and not accepted'" % (name, r, v))
+            # check 6: a checking result is one of the three names
+            for pair in got["check_checking_result"]:
+                if pair[1] not in ("checked_by_second_person", "one_persons_work", "has_unchecked_judgements"):
+                    row["problems"].append("%s: unknown checking result %s" % (name, pair[1]))
             # check 3: shared checks agree with the data gate
             rule_side = {(f[1], f[2]) for f in got["check_failure_reasons"] if f[2] in shared}
             data_side = {(f[0], f[1]) for f in data[c["id"]] if f[1] in shared}
@@ -616,7 +614,7 @@ def main() -> int:
             row["problems"].append("data gate: got %s, expected %s" % (data[c["id"]], want_data))
         row["data_complete"] = not want_data
         row["gate"] = "pass" if (not want_data and all(v == "accountable" for v in c["expected"]["accountability_effective"].values())
-                                 and all(v == "independent" for v in c["expected"]["review_effective"].values())
+                                 and all(v == "checked_by_second_person" for v in c["expected"]["checking_result"].values())
                                  and not c["expected"]["failures"]
                                  and not c["expected"]["report_failures"]) else "fail"
         rows.append(row)

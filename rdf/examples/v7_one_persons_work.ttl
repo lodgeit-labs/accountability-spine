@@ -1,0 +1,31 @@
+# GENERATED from tests/cases.json (case v7_one_persons_work) by tests/run_all_layers.py. Do not edit by hand.
+# One person judged and signed off; nobody else involved.
+@prefix acct: <https://lodgeit.org/ns/accountability-spine#> .
+@prefix ex: <https://lodgeit.org/examples/accountability-spine/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:alice a acct:Actor, acct:Person .
+ex:bob a acct:Actor, acct:Person .
+ex:carol a acct:Actor, acct:Person .
+ex:claim_c1 a acct:Claim, acct:MaterialClaim .
+ex:evidence_e1 a acct:EvidenceItem .
+ex:ingestor a acct:Actor, acct:Agent .
+ex:prep_agent a acct:Actor, acct:Agent .
+ex:report_r1 a acct:Report .
+ex:xero a acct:Source .
+ex:report_r1 acct:containsClaim ex:claim_c1 .
+ex:claim_c1 acct:preparedBy ex:prep_agent .
+ex:claim_c1 acct:responsibleActor ex:alice .
+ex:claim_c1 acct:arrivalLevel "1"^^xsd:integer .
+ex:claim_c1 acct:readingLevel "2"^^xsd:integer .
+ex:claim_c1 acct:evidence ex:evidence_e1 .
+ex:evidence_e1 acct:valid true .
+ex:evidence_e1 acct:source ex:xero .
+ex:evidence_e1 acct:generatedAtTime "2026-12-04T09:00:00Z"^^xsd:dateTime .
+ex:evidence_e1 acct:generatedBy ex:ingestor .
+ex:report_r1 acct:signedOffBy ex:alice .
+ex:report_r1 acct:assuranceProceduresCompleted true .
+ex:practice acct:acceptsCheckingResult "checked_by_second_person" .
+ex:practice acct:acceptsCheckingResult "one_persons_work" .
+ex:practice acct:acceptsCheckingResult "has_unchecked_judgements" .
+ex:claim_c1 acct:judgedBy ex:alice .

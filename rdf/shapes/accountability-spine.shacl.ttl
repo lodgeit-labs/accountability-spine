@@ -2,15 +2,9 @@
 @prefix sh: <http://www.w3.org/ns/shacl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-# Accountability Spine v0.6: SHACL data gate. Candidate; not LodgeiT canon.
-#
-# Job of this layer: check that the input data is complete and well formed
-# BEFORE the rules run. It does not decide accountability.
-#
-# Every shape carries acct:violationCode. The codes are listed in
-# tests/cases.json under vocabulary.data_violations.
-
-# --- Materiality must be stated, exactly once (decision D3) ---
+# Accountability Spine v0.7: SHACL data gate. Candidate; not LodgeiT canon.
+# Checks that input data is complete and well formed BEFORE the rules run.
+# Every shape carries acct:violationCode; codes are listed in tests/cases.json.
 
 acct:ClaimMaterialityStatedShape
     a sh:NodeShape ;
@@ -39,8 +33,6 @@ acct:ClaimMaterialityConsistentShape
         """
     ] .
 
-# --- The preparer of a material claim must be recorded (decision D1) ---
-
 acct:MaterialClaimPreparerShape
     a sh:NodeShape ;
     acct:violationCode "missing_preparer" ;
@@ -56,24 +48,35 @@ acct:MaterialClaimPreparerShape
         """
     ] .
 
-# --- Evidence level on a material claim (decision D7, carried into v0.6) ---
-
-acct:ClaimEvidenceLevelStatedShape
+acct:MaterialClaimArrivalLevelShape
     a sh:NodeShape ;
-    acct:violationCode "evidence_level_not_stated" ;
+    acct:violationCode "arrival_level_not_stated" ;
     sh:targetObjectsOf acct:containsClaim ;
     sh:sparql [
-        sh:message "evidence_level_not_stated: this material claim has no evidence level." ;
+        sh:message "arrival_level_not_stated: this material claim has no arrival level." ;
         sh:select """
             PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
             SELECT $this WHERE {
                 $this a acct:MaterialClaim .
-                FILTER NOT EXISTS { $this acct:evidenceLevel ?level . }
+                FILTER NOT EXISTS { $this acct:arrivalLevel ?l . }
             }
         """
     ] .
 
-# --- Every actor is marked as a person or an agent (decision D9) ---
+acct:MaterialClaimReadingLevelShape
+    a sh:NodeShape ;
+    acct:violationCode "reading_level_not_stated" ;
+    sh:targetObjectsOf acct:containsClaim ;
+    sh:sparql [
+        sh:message "reading_level_not_stated: this material claim has no reading level." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this a acct:MaterialClaim .
+                FILTER NOT EXISTS { $this acct:readingLevel ?l . }
+            }
+        """
+    ] .
 
 acct:ActorKindStatedShape
     a sh:NodeShape ;
@@ -102,8 +105,6 @@ acct:ActorKindConsistentShape
         """
     ] .
 
-# --- Derived facts must not be asserted in the input ---
-
 acct:NoDerivedTypeOnReportShape
     a sh:NodeShape ;
     acct:violationCode "derived_fact_asserted" ;
@@ -115,7 +116,6 @@ acct:NoDerivedTypeOnReportShape
             SELECT DISTINCT $this WHERE {
                 { $this a acct:AccountableReport . } UNION { $this a acct:TrustworthyReport . }
                 UNION { $this a acct:AcceptedWithExceptionsReport . }
-                UNION { $this a acct:PreparedNotReviewedReport . }
                 UNION { $this acct:rejectedWithReason ?x . }
             }
         """
@@ -136,6 +136,35 @@ acct:NoDerivedTypeOnClaimShape
         """
     ] .
 
+# --- W10: circular input is rejected by the data gate itself ---
+
+acct:SelfCitationShape
+    a sh:NodeShape ;
+    acct:violationCode "self_citation" ;
+    sh:targetClass acct:Claim ;
+    sh:sparql [
+        sh:message "self_citation: the claim cites the assessed result of its own report." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this acct:citesAssessedResult ?r .
+                ?r acct:containsClaim $this .
+            }
+        """
+    ] .
+
+acct:CircularChainShape
+    a sh:NodeShape ;
+    acct:violationCode "circular_chain" ;
+    sh:targetClass acct:Report ;
+    sh:sparql [
+        sh:message "circular_chain: the report rests on itself through acct:restsOn." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE { $this acct:restsOn+ $this . }
+        """
+    ] .
+
 # --- Values that are present must be well formed ---
 
 acct:ReportWellFormedShape
@@ -145,21 +174,22 @@ acct:ReportWellFormedShape
     sh:property [ sh:path acct:containsClaim ; sh:class acct:Claim ; sh:message "malformed_value: containsClaim must point to a Claim." ] ;
     sh:property [ sh:path acct:restsOn ; sh:class acct:Report ; sh:message "malformed_value: restsOn must point to a Report." ] ;
     sh:property [ sh:path acct:assuranceProceduresCompleted ; sh:datatype xsd:boolean ; sh:maxCount 1 ; sh:message "malformed_value: assuranceProceduresCompleted must be a single boolean." ] ;
-    sh:property [ sh:path acct:requiredReview ; sh:in ( "independent" "single_principal" ) ; sh:maxCount 1 ; sh:message "malformed_value: requiredReview must be independent or single_principal." ] ;
-    sh:property [ sh:path acct:atLink ; sh:in ( "source_records" "ledger" "financial_statements" "tax_return" "lodgement" ) ; sh:message "malformed_value: atLink must be one of the five profile link names." ] .
+    sh:property [ sh:path acct:atLink ; sh:in ( "source_records" "ledger" "financial_statements" "tax_reconciliation" "tax_return" "tax_return_individual" "smsf_tax_return" ) ; sh:message "malformed_value: atLink must be an Australian profile link name." ] .
 
 acct:ClaimWellFormedShape
     a sh:NodeShape ;
     acct:violationCode "malformed_value" ;
     sh:targetClass acct:Claim ;
+    sh:property [ sh:path acct:arrivalLevel ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 5 ; sh:maxCount 1 ; sh:message "malformed_value: arrivalLevel must be an integer 1 to 5." ] ;
+    sh:property [ sh:path acct:readingLevel ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 4 ; sh:maxCount 1 ; sh:message "malformed_value: readingLevel must be an integer 1 to 4." ] ;
     sh:property [ sh:path acct:preparedBy ; sh:class acct:Actor ; sh:message "malformed_value: preparedBy must point to an Actor." ] ;
     sh:property [ sh:path acct:responsibleActor ; sh:class acct:Actor ; sh:message "malformed_value: responsibleActor must point to an Actor." ] ;
-    sh:property [ sh:path acct:reviewedBy ; sh:class acct:Actor ; sh:message "malformed_value: reviewedBy must point to an Actor." ] ;
-    sh:property [ sh:path acct:authorizedReviewer ; sh:class acct:Actor ; sh:message "malformed_value: authorizedReviewer must point to an Actor." ] ;
-    sh:property [ sh:path acct:reviewerConflict ; sh:class acct:Actor ; sh:message "malformed_value: reviewerConflict must point to an Actor." ] ;
+    sh:property [ sh:path acct:judgedBy ; sh:class acct:Actor ; sh:message "malformed_value: judgedBy must point to an Actor." ] ;
+    sh:property [ sh:path acct:checkedBy ; sh:class acct:Actor ; sh:message "malformed_value: checkedBy must point to an Actor." ] ;
+    sh:property [ sh:path acct:authorisedChecker ; sh:class acct:Actor ; sh:message "malformed_value: authorisedChecker must point to an Actor." ] ;
+    sh:property [ sh:path acct:checkConflict ; sh:class acct:Actor ; sh:message "malformed_value: checkConflict must point to an Actor." ] ;
     sh:property [ sh:path acct:evidence ; sh:class acct:EvidenceItem ; sh:message "malformed_value: evidence must point to an EvidenceItem." ] ;
     sh:property [ sh:path acct:unresolvedExceptionItem ; sh:class acct:Exception ; sh:message "malformed_value: unresolvedExceptionItem must point to an Exception." ] ;
-    sh:property [ sh:path acct:evidenceLevel ; sh:in ( acct:ledgerOnly acct:clientConfirmed acct:documentHeld acct:connectedSystem ) ; sh:maxCount 1 ; sh:message "malformed_value: evidenceLevel must be one of the four levels." ] ;
     sh:property [ sh:path acct:citesAssessedResult ; sh:class acct:Report ; sh:message "malformed_value: citesAssessedResult must point to a Report." ] .
 
 acct:EvidenceItemWellFormedShape
