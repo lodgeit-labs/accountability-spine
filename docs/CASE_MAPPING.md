@@ -128,7 +128,17 @@ v7_probe_carried_claim_with_own_evidence, v7_two_prior_links,
 v7_probe_other_person_accepts_exception, v7_probe_other_person_accepts_opening,
 v7_chain_weaker_label, v7_evidence_not_valid, v7_failed_link_no_support,
 v7_failed_link_no_traceable_support, v7_agent_records_judgement,
-v7_agent_sets_policy. v7_carried_fact now uses the per-claim `carried_from` fact.
+v7_agent_sets_policy, v7_cov_other_claim_outside_report, v7_cov_agent_judgement_alongside,
+v7_cov_agent_signs_off, v7_cov_immaterial_claim_unchecked, v7_cov_carried_without_resting,
+v7_cov_check_outside_report, v7_cov_report_exception_other_report,
+v7_cov_agent_accepts_claim_exception, v7_cov_agent_accepts_report_exception,
+v7_cov_agent_accepts_opening, v7_cov_agent_responsible, v7_cov_immaterial_unchecked_complete,
+v7_cov_check_outside_report_hp, v7_cov_judgement_outside_report,
+v7_cov_no_signoff, v7_cov_immaterial_accepted_exception,
+v7_cov_immaterial_not_traceable, v7_cov_immaterial_not_counted_check,
+v7_cov_immaterial_unusable_evidence, v7_cov_immaterial_ledger_accepted,
+v7_cov_check_outside_report_op, v7_cov_judgement_outside_report_op (107 cases in total).
+v7_carried_fact now uses the per-claim `carried_from` fact.
 v7_two_people_unchecked is back in the classic run (practice accepts only
 unchecked_judgements in that case).
 
