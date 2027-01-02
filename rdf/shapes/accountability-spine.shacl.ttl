@@ -59,6 +59,12 @@ acct:MaterialClaimArrivalLevelShape
             SELECT $this WHERE {
                 $this a acct:MaterialClaim .
                 FILTER NOT EXISTS { $this acct:arrivalLevel ?l . }
+                FILTER NOT EXISTS {
+                    ?report acct:containsClaim $this ;
+                            acct:restsOn ?prior ;
+                            acct:lockedAccountability ?a .
+                    FILTER (?a != "failed" && ?a != "not_assessed")
+                }
             }
         """
     ] .
@@ -74,6 +80,12 @@ acct:MaterialClaimReadingLevelShape
             SELECT $this WHERE {
                 $this a acct:MaterialClaim .
                 FILTER NOT EXISTS { $this acct:readingLevel ?l . }
+                FILTER NOT EXISTS {
+                    ?report acct:containsClaim $this ;
+                            acct:restsOn ?prior ;
+                            acct:lockedAccountability ?a .
+                    FILTER (?a != "failed" && ?a != "not_assessed")
+                }
             }
         """
     ] .
@@ -117,6 +129,7 @@ acct:NoDerivedTypeOnReportShape
                 { $this a acct:AccountableReport . } UNION { $this a acct:TrustworthyReport . }
                 UNION { $this a acct:AcceptedWithExceptionsReport . }
                 UNION { $this acct:rejectedWithReason ?x . }
+                UNION { $this acct:provisional ?x . }
             }
         """
     ] .
@@ -201,3 +214,38 @@ acct:EvidenceItemWellFormedShape
     sh:property [ sh:path acct:generatedAtTime ; sh:datatype xsd:dateTime ; sh:message "malformed_value: generatedAtTime must be an xsd:dateTime." ] ;
     sh:property [ sh:path acct:source ; sh:class acct:Source ; sh:message "malformed_value: source must point to a Source." ] ;
     sh:property [ sh:path acct:generatedBy ; sh:class acct:Actor ; sh:message "malformed_value: generatedBy must point to an Actor." ] .
+
+# --- v0.7 review fixes: locks that contradict themselves, and two locks for one report ---
+
+acct:LockValuesContradictoryShape
+    a sh:NodeShape ;
+    acct:violationCode "lock_values_contradictory" ;
+    sh:targetClass acct:Report ;
+    sh:sparql [
+        sh:message "lock_values_contradictory: the locked values contradict each other (trustworthy yes needs accountable and second_check)." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this acct:lockedTrustworthy "yes" .
+                { $this acct:lockedAccountability ?a . FILTER (?a != "accountable") }
+                UNION
+                { $this acct:lockedChecking ?c . FILTER (?c != "second_check") }
+            }
+        """
+    ] .
+
+acct:ConflictingLocksShape
+    a sh:NodeShape ;
+    acct:violationCode "conflicting_locks" ;
+    sh:targetClass acct:Report ;
+    sh:sparql [
+        sh:message "conflicting_locks: the report carries two different lock identifiers (two locks for the same prior link)." ;
+        sh:select """
+            PREFIX acct: <https://lodgeit.org/ns/accountability-spine#>
+            SELECT $this WHERE {
+                $this acct:lockId ?x .
+                $this acct:lockId ?y .
+                FILTER (STR(?x) != STR(?y))
+            }
+        """
+    ] .

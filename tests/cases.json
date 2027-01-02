@@ -131,9 +131,6 @@
   "checking_setting_set_by": [
    "actor"
   ],
-  "provisional": [
-   "report"
-  ],
   "audit_certificate": [
    "report"
   ],
@@ -144,6 +141,18 @@
   "cites_assessed_result": [
    "report",
    "claim (RDF input only)"
+  ],
+  "practice_allows_opening_acceptance": [],
+  "opening_setting_set_by": [
+   "actor"
+  ],
+  "accepted_opening": [
+   "report",
+   "actor"
+  ],
+  "opening_acceptance_reason": [
+   "report",
+   "reason"
   ]
  },
  "vocabulary": {
@@ -165,7 +174,10 @@
    "rests_on_unassessed_link",
    "rests_on_failed_link",
    "missing_required_link",
-   "missing_audit_certificate"
+   "missing_audit_certificate",
+   "checking_setting_not_stated",
+   "checking_setting_not_attributed",
+   "link_not_stated"
   ],
   "notices": [
    "check_not_counted",
@@ -184,7 +196,9 @@
    "derived_fact_asserted",
    "malformed_value",
    "self_citation",
-   "circular_chain"
+   "circular_chain",
+   "lock_values_contradictory",
+   "conflicting_locks"
   ],
   "data_violations_shared_with_rules": [
    "materiality_not_stated",
@@ -201,6 +215,10 @@
    "second_check",
    "single_hand",
    "unchecked_judgements"
+  ],
+  "top_labels": [
+   "trustworthy",
+   "prepared_not_independently_reviewed"
   ]
  },
  "cases": [
@@ -321,6 +339,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -340,7 +362,10 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -455,6 +480,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -478,7 +507,8 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -593,6 +623,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -616,7 +650,8 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -731,6 +766,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -754,7 +793,8 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -861,6 +901,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "policy_covers",
      "claim_c1"
     ],
@@ -877,16 +921,17 @@
      "report_r1": "accountable"
     },
     "checking_result": {
-     "report_r1": "unchecked_judgements"
+     "report_r1": "single_hand"
     },
-    "trustworthy": [
-     "report_r1"
-    ],
+    "trustworthy": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "prepared_not_independently_reviewed"
+    }
    }
   },
   {
@@ -1003,6 +1048,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "policy_covers",
      "claim_c1"
     ],
@@ -1038,7 +1087,10 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -1149,6 +1201,10 @@
     [
      "practice_accepts",
      "second_check"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -1171,7 +1227,8 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -1278,6 +1335,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "judged_by",
      "alice",
      "claim_c1"
@@ -1293,14 +1354,15 @@
     "checking_result": {
      "report_r1": "single_hand"
     },
-    "trustworthy": [
-     "report_r1"
-    ],
+    "trustworthy": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "prepared_not_independently_reviewed"
+    }
    }
   },
   {
@@ -1415,6 +1477,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -1427,9 +1493,7 @@
     "checking_result": {
      "report_r1": "unchecked_judgements"
     },
-    "trustworthy": [
-     "report_r1"
-    ],
+    "trustworthy": [],
     "failures": [],
     "report_failures": [],
     "notices": [
@@ -1440,7 +1504,8 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -1562,6 +1627,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "check_conflict",
      "carol",
      "claim_c1"
@@ -1577,9 +1646,7 @@
     "checking_result": {
      "report_r1": "unchecked_judgements"
     },
-    "trustworthy": [
-     "report_r1"
-    ],
+    "trustworthy": [],
     "failures": [],
     "report_failures": [],
     "notices": [
@@ -1590,7 +1657,8 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -1702,6 +1770,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "checked_by",
      "bob",
      "claim_c1"
@@ -1722,9 +1794,7 @@
     "checking_result": {
      "report_r1": "unchecked_judgements"
     },
-    "trustworthy": [
-     "report_r1"
-    ],
+    "trustworthy": [],
     "failures": [],
     "report_failures": [],
     "notices": [
@@ -1735,7 +1805,8 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -1857,6 +1928,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "contains",
      "report_r1",
      "claim_c2"
@@ -1929,15 +2004,16 @@
     "checking_result": {
      "report_r1": "unchecked_judgements"
     },
-    "trustworthy": [
-     "report_r1"
-    ],
+    "trustworthy": [],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
-   }
+    "shown_as_lodged": [],
+    "top_label": {}
+   },
+   "classic_skipped": true,
+   "classic_skipped_reason": "exceeds the pinned classic engine's internal reasoner limit after the v0.7 review rules (measured ~0.5 s CPU; engine not edited per brief); LE2, mirror and data gate agree"
   },
   {
    "id": "v7_floor_arrival5",
@@ -2053,6 +2129,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "arrival_level",
      "claim_c1",
      "5"
@@ -2079,7 +2159,8 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -2191,6 +2272,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "reading_level",
      "claim_c1",
      "3"
@@ -2216,7 +2301,8 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -2333,6 +2419,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "reading_level",
      "claim_c1",
      "4"
@@ -2355,7 +2445,10 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -2472,6 +2565,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "arrival_level",
      "claim_c1",
      "2"
@@ -2494,7 +2591,10 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -2606,6 +2706,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "arrival_level",
      "claim_c1",
      "2"
@@ -2633,7 +2737,10 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -2755,6 +2862,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "under_assessment",
      "report_r2"
     ],
@@ -2866,7 +2977,11 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy",
+     "report_r2": "trustworthy"
+    }
    }
   },
   {
@@ -2988,6 +3103,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "under_assessment",
      "report_r2"
     ],
@@ -3098,7 +3217,10 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -3220,6 +3342,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "under_assessment",
      "report_r2"
     ],
@@ -3335,7 +3461,10 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -3457,6 +3586,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "under_assessment",
      "report_r2"
     ],
@@ -3572,7 +3705,10 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -3694,6 +3830,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "under_assessment",
      "report_r2"
     ],
@@ -3804,7 +3944,10 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -3926,6 +4069,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "accepted_exception",
      "claim_c1",
      "ex_1"
@@ -3956,7 +4103,8 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -4078,6 +4226,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "unresolved_exception",
      "claim_c1",
      "ex_1"
@@ -4104,7 +4256,8 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -4226,6 +4379,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "report_accepted_exception",
      "report_r1",
      "ex_1"
@@ -4261,12 +4418,13 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
    "id": "v7_provisional_opening",
-   "title": "A provisional opening: not a failure, not trustworthy.",
+   "title": "A ledger link with no locked prior-year financial statements link: provisional, not a failure, not trustworthy.",
    "origin": "v0.7",
    "facts": [
     [
@@ -4383,8 +4541,33 @@
      "unchecked_judgements"
     ],
     [
-     "provisional",
-     "report_r1"
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "at_link",
+     "report_r1",
+     "ledger"
+    ],
+    [
+     "link_requires",
+     "financial_statements",
+     "ledger"
+    ],
+    [
+     "link_requires",
+     "tax_reconciliation",
+     "financial_statements"
+    ],
+    [
+     "link_requires",
+     "tax_return",
+     "tax_reconciliation"
+    ],
+    [
+     "link_requires",
+     "tax_return_individual",
+     "source_records"
     ]
    ],
    "expected": {
@@ -4402,7 +4585,8 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -4518,6 +4702,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -4535,7 +4723,8 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -4657,6 +4846,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "at_link",
      "report_r1",
      "tax_return"
@@ -4702,7 +4895,8 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -4824,6 +5018,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "at_link",
      "report_r1",
      "financial_statements"
@@ -4869,7 +5067,8 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -4991,6 +5190,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "at_link",
      "report_r1",
      "tax_return_individual"
@@ -5036,7 +5239,8 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -5158,6 +5362,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "at_link",
      "report_r1",
      "tax_return_individual"
@@ -5214,7 +5422,10 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -5336,6 +5547,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "at_link",
      "report_r1",
      "smsf_tax_return"
@@ -5381,7 +5596,8 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -5503,6 +5719,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "at_link",
      "report_r1",
      "smsf_tax_return"
@@ -5568,7 +5788,10 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -5684,6 +5907,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -5717,7 +5944,8 @@
       "materiality_not_stated"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -5832,6 +6060,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -5860,7 +6092,8 @@
       "missing_preparer"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -5975,6 +6208,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -5998,7 +6235,8 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -6113,6 +6351,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -6141,7 +6383,8 @@
       "arrival_level_not_stated"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -6256,6 +6499,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -6284,7 +6531,8 @@
       "reading_level_not_stated"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -6400,6 +6648,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -6412,9 +6664,7 @@
     "checking_result": {
      "report_r1": "unchecked_judgements"
     },
-    "trustworthy": [
-     "report_r1"
-    ],
+    "trustworthy": [],
     "failures": [],
     "report_failures": [],
     "notices": [
@@ -6430,7 +6680,8 @@
       "actor_kind_not_stated"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -6552,6 +6803,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "agent",
      "carol"
     ]
@@ -6566,9 +6821,7 @@
     "checking_result": {
      "report_r1": "unchecked_judgements"
     },
-    "trustworthy": [
-     "report_r1"
-    ],
+    "trustworthy": [],
     "failures": [],
     "report_failures": [],
     "notices": [
@@ -6584,7 +6837,8 @@
       "actor_kind_contradictory"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -6701,6 +6955,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "arrival_level",
      "claim_c1",
      "7"
@@ -6728,7 +6986,10 @@
       "malformed_value"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -6850,6 +7111,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "cites_assessed_result",
      "report_r1",
      "claim_c1"
@@ -6869,7 +7134,8 @@
       "self_citation"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -6991,6 +7257,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "rests_on_locked",
      "report_r1",
      "report_r1",
@@ -7014,7 +7284,8 @@
       "circular_chain"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -7136,6 +7407,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "linked",
      "evidence_e9",
      "claim_c1"
@@ -7168,7 +7443,10 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -7290,6 +7568,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "contains",
      "report_r1",
      "claim_c2"
@@ -7327,7 +7609,10 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -7374,6 +7659,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ],
     [
      "contains",
@@ -7461,7 +7750,8 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -7508,6 +7798,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ],
     [
      "contains",
@@ -7605,7 +7899,8 @@
      ]
     ],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -7648,6 +7943,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ],
     [
      "contains",
@@ -7733,7 +8032,8 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -7920,6 +8220,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -7940,7 +8244,8 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -7987,6 +8292,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ],
     [
      "contains",
@@ -8102,7 +8411,8 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -8328,6 +8638,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -8357,7 +8671,8 @@
     ],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -8528,6 +8843,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ]
    ],
    "expected": {
@@ -8548,7 +8867,8 @@
       "circular_chain"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   },
   {
@@ -8587,6 +8907,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ],
     [
      "under_assessment",
@@ -9177,8 +9501,20 @@
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
-   }
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy",
+     "report_r2": "trustworthy",
+     "report_r3": "trustworthy",
+     "report_r4": "trustworthy",
+     "report_r5": "trustworthy",
+     "report_r6": "trustworthy",
+     "report_r7": "trustworthy",
+     "report_r8": "trustworthy"
+    }
+   },
+   "classic_skipped": true,
+   "classic_skipped_reason": "8-link chain exceeds the pinned classic engine's internal limits (not edited); the mirror timing test covers a 12-link chain"
   },
   {
    "id": "q13_chain_of_11_links",
@@ -9216,6 +9552,10 @@
     [
      "practice_accepts",
      "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
     ],
     [
      "under_assessment",
@@ -9962,6 +10302,8 @@
    "expected": {
     "accountability_own": {
      "report_r1": "accountable",
+     "report_r10": "accountable",
+     "report_r11": "accountable",
      "report_r2": "accountable",
      "report_r3": "accountable",
      "report_r4": "accountable",
@@ -9969,12 +10311,12 @@
      "report_r6": "accountable",
      "report_r7": "accountable",
      "report_r8": "accountable",
-     "report_r9": "accountable",
-     "report_r10": "accountable",
-     "report_r11": "accountable"
+     "report_r9": "accountable"
     },
     "accountability_effective": {
      "report_r1": "accountable",
+     "report_r10": "accountable",
+     "report_r11": "accountable",
      "report_r2": "accountable",
      "report_r3": "accountable",
      "report_r4": "accountable",
@@ -9982,12 +10324,12 @@
      "report_r6": "accountable",
      "report_r7": "accountable",
      "report_r8": "accountable",
-     "report_r9": "accountable",
-     "report_r10": "accountable",
-     "report_r11": "accountable"
+     "report_r9": "accountable"
     },
     "checking_result": {
      "report_r1": "second_check",
+     "report_r10": "second_check",
+     "report_r11": "second_check",
      "report_r2": "second_check",
      "report_r3": "second_check",
      "report_r4": "second_check",
@@ -9995,12 +10337,12 @@
      "report_r6": "second_check",
      "report_r7": "second_check",
      "report_r8": "second_check",
-     "report_r9": "second_check",
-     "report_r10": "second_check",
-     "report_r11": "second_check"
+     "report_r9": "second_check"
     },
     "trustworthy": [
      "report_r1",
+     "report_r10",
+     "report_r11",
      "report_r2",
      "report_r3",
      "report_r4",
@@ -10008,16 +10350,29 @@
      "report_r6",
      "report_r7",
      "report_r8",
-     "report_r9",
-     "report_r10",
-     "report_r11"
+     "report_r9"
     ],
     "failures": [],
     "report_failures": [],
     "notices": [],
     "data_violations": [],
-    "shown_as_lodged": []
-   }
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy",
+     "report_r10": "trustworthy",
+     "report_r11": "trustworthy",
+     "report_r2": "trustworthy",
+     "report_r3": "trustworthy",
+     "report_r4": "trustworthy",
+     "report_r5": "trustworthy",
+     "report_r6": "trustworthy",
+     "report_r7": "trustworthy",
+     "report_r8": "trustworthy",
+     "report_r9": "trustworthy"
+    }
+   },
+   "classic_skipped": true,
+   "classic_skipped_reason": "11-link chain exceeds the pinned classic engine's internal limits (not edited); timing covered by the mirror timing test"
   },
   {
    "id": "v7_dg_derived_type",
@@ -10138,6 +10493,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "asserted_derived_type",
      "report_r1",
      "AccountableReport"
@@ -10165,7 +10524,10 @@
       "derived_fact_asserted"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
    }
   },
   {
@@ -10287,6 +10649,10 @@
      "unchecked_judgements"
     ],
     [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
      "material",
      "claim_c1"
     ],
@@ -10317,7 +10683,2653 @@
       "materiality_contradictory"
      ]
     ],
-    "shown_as_lodged": []
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
+   }
+  },
+  {
+   "id": "v7_probe_judgement_by_other_signed_by_alice",
+   "title": "Probe (D31): alice signs off, but the judgement was recorded by bob. Not trustworthy.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "unchecked_judgements"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_probe_policy_setter_checks_own",
+   "title": "Probe (W-F): the policy setter checks his own policy judgement; the check does not count.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "policy_covers",
+     "claim_c1"
+    ],
+    [
+     "policy_set_by",
+     "bob"
+    ],
+    [
+     "checked_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "bob",
+     "claim_c1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "single_hand"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [
+     [
+      "report_r1",
+      "claim_c1",
+      "check_not_counted"
+     ]
+    ],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "prepared_not_independently_reviewed"
+    }
+   }
+  },
+  {
+   "id": "v7_probe_second_preparer",
+   "title": "Probe (D26): bob, a person, also prepared the claim; not one person's work.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "bob",
+     "claim_c1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "unchecked_judgements"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_probe_second_responsible",
+   "title": "Probe (D26): bob, a person, is also responsible for the claim; not one person's work.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "bob",
+     "claim_c1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "unchecked_judgements"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_probe_lock_accepted_with_trust_yes",
+   "title": "Probe (fix 5): a lock locked accepted_with_exceptions with trustworthy yes. Trust uses the effective result.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "judged_by",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accepted_with_exceptions",
+     "second_check",
+     "yes",
+     "lock_001"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "checking_result": {
+     "report_r1": "single_hand"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [
+     [
+      "report_r1",
+      "lock_values_contradictory"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_dg_lock_failed_trust_yes",
+   "title": "Data gate: a lock locked failed with trustworthy yes contradicts itself.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "failed",
+     "second_check",
+     "yes",
+     "lock_001"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "rests_on_failed_link"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [
+     [
+      "report_r1",
+      "lock_values_contradictory"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_dg_lock_unassessed_trust_yes",
+   "title": "Data gate: a lock locked not_assessed with trustworthy yes contradicts itself.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "not_assessed",
+     "second_check",
+     "yes",
+     "lock_001"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "rests_on_unassessed_link"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [
+     [
+      "report_r1",
+      "lock_values_contradictory"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_dg_lock_single_hand_trust_yes",
+   "title": "Data gate: a lock locked single_hand with trustworthy yes contradicts W-I.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accountable",
+     "single_hand",
+     "yes",
+     "lock_001"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [
+     "report_r1"
+    ],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [
+     [
+      "report_r1",
+      "lock_values_contradictory"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
+   }
+  },
+  {
+   "id": "v7_dg_two_locks_same_prior",
+   "title": "Data gate: two different locks for the same prior link.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accountable",
+     "second_check",
+     "yes",
+     "lock_001"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accountable",
+     "second_check",
+     "yes",
+     "lock_002"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [
+     "report_r1"
+    ],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [
+     [
+      "report_r1",
+      "conflicting_locks"
+     ]
+    ],
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
+   }
+  },
+  {
+   "id": "v7_opening_accepted_allowed",
+   "title": "D29: the practice allows a person to accept opening balances and a person accepts with a reason; accepted with exceptions, not trustworthy.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "link_requires",
+     "financial_statements",
+     "ledger"
+    ],
+    [
+     "link_requires",
+     "tax_reconciliation",
+     "financial_statements"
+    ],
+    [
+     "link_requires",
+     "tax_return",
+     "tax_reconciliation"
+    ],
+    [
+     "link_requires",
+     "tax_return_individual",
+     "source_records"
+    ],
+    [
+     "at_link",
+     "report_r1",
+     "ledger"
+    ],
+    [
+     "practice_allows_opening_acceptance"
+    ],
+    [
+     "opening_setting_set_by",
+     "alice"
+    ],
+    [
+     "accepted_opening",
+     "report_r1",
+     "bob"
+    ],
+    [
+     "opening_acceptance_reason",
+     "report_r1",
+     "opening_not_verified"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "accountability_effective": {
+     "report_r1": "accepted_with_exceptions"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_opening_acceptance_not_allowed",
+   "title": "D29: opening balances accepted, but the practice setting does not allow it; remains provisional.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "link_requires",
+     "financial_statements",
+     "ledger"
+    ],
+    [
+     "link_requires",
+     "tax_reconciliation",
+     "financial_statements"
+    ],
+    [
+     "link_requires",
+     "tax_return",
+     "tax_reconciliation"
+    ],
+    [
+     "link_requires",
+     "tax_return_individual",
+     "source_records"
+    ],
+    [
+     "at_link",
+     "report_r1",
+     "ledger"
+    ],
+    [
+     "accepted_opening",
+     "report_r1",
+     "bob"
+    ],
+    [
+     "opening_acceptance_reason",
+     "report_r1",
+     "opening_not_verified"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_opening_acceptance_no_reason",
+   "title": "D29: allowed setting, acceptance without a reason is not an acceptance; remains provisional.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "link_requires",
+     "financial_statements",
+     "ledger"
+    ],
+    [
+     "link_requires",
+     "tax_reconciliation",
+     "financial_statements"
+    ],
+    [
+     "link_requires",
+     "tax_return",
+     "tax_reconciliation"
+    ],
+    [
+     "link_requires",
+     "tax_return_individual",
+     "source_records"
+    ],
+    [
+     "at_link",
+     "report_r1",
+     "ledger"
+    ],
+    [
+     "practice_allows_opening_acceptance"
+    ],
+    [
+     "opening_setting_set_by",
+     "alice"
+    ],
+    [
+     "accepted_opening",
+     "report_r1",
+     "bob"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_opening_with_prior_statements",
+   "title": "W-K: a ledger link resting on a locked prior-year financial statements link is not provisional.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "link_requires",
+     "financial_statements",
+     "ledger"
+    ],
+    [
+     "link_requires",
+     "tax_reconciliation",
+     "financial_statements"
+    ],
+    [
+     "link_requires",
+     "tax_return",
+     "tax_reconciliation"
+    ],
+    [
+     "link_requires",
+     "tax_return_individual",
+     "source_records"
+    ],
+    [
+     "at_link",
+     "report_r1",
+     "ledger"
+    ],
+    [
+     "at_link",
+     "report_r0",
+     "financial_statements"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accountable",
+     "second_check",
+     "yes",
+     "lock_000"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [
+     "report_r1"
+    ],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
+   }
+  },
+  {
+   "id": "v7_profile_without_link",
+   "title": "Probe (fix 7): profile facts present, report does not state its link; rejected with its own reason.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "link_requires",
+     "financial_statements",
+     "ledger"
+    ],
+    [
+     "link_requires",
+     "tax_reconciliation",
+     "financial_statements"
+    ],
+    [
+     "link_requires",
+     "tax_return",
+     "tax_reconciliation"
+    ],
+    [
+     "link_requires",
+     "tax_return_individual",
+     "source_records"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "link_not_stated"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_carried_fact",
+   "title": "Probe (D27): a material claim carried from a locked link needs no arrival or reading level of its own; trust follows the link.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ],
+    [
+     "checking_setting_set_by",
+     "alice"
+    ],
+    [
+     "rests_on_locked",
+     "report_r1",
+     "report_r0",
+     "accountable",
+     "second_check",
+     "yes",
+     "lock_001"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "accountable"
+    },
+    "accountability_effective": {
+     "report_r1": "accountable"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [
+     "report_r1"
+    ],
+    "failures": [],
+    "report_failures": [],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {
+     "report_r1": "trustworthy"
+    }
+   }
+  },
+  {
+   "id": "v7_checking_setting_no_setter",
+   "title": "Probe (D16): practice setting present but no one recorded as setting it; rejected with its own reason.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ],
+    [
+     "practice_accepts",
+     "second_check"
+    ],
+    [
+     "practice_accepts",
+     "single_hand"
+    ],
+    [
+     "practice_accepts",
+     "unchecked_judgements"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "checking_setting_not_attributed"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
+   }
+  },
+  {
+   "id": "v7_checking_setting_not_stated",
+   "title": "Probe (D16): no practice checking setting at all; rejected with its own reason.",
+   "origin": "v0.7-review-probe",
+   "facts": [
+    [
+     "person",
+     "alice"
+    ],
+    [
+     "person",
+     "bob"
+    ],
+    [
+     "person",
+     "carol"
+    ],
+    [
+     "agent",
+     "prep_agent"
+    ],
+    [
+     "agent",
+     "ingestor"
+    ],
+    [
+     "under_assessment",
+     "report_r1"
+    ],
+    [
+     "contains",
+     "report_r1",
+     "claim_c1"
+    ],
+    [
+     "material",
+     "claim_c1"
+    ],
+    [
+     "prepared",
+     "prep_agent",
+     "claim_c1"
+    ],
+    [
+     "responsible",
+     "alice",
+     "claim_c1"
+    ],
+    [
+     "arrival_level",
+     "claim_c1",
+     "1"
+    ],
+    [
+     "reading_level",
+     "claim_c1",
+     "2"
+    ],
+    [
+     "linked",
+     "evidence_e1",
+     "claim_c1"
+    ],
+    [
+     "valid",
+     "evidence_e1"
+    ],
+    [
+     "source",
+     "evidence_e1",
+     "xero"
+    ],
+    [
+     "timestamp",
+     "evidence_e1",
+     "2026-12-04T09:00:00Z"
+    ],
+    [
+     "generated_by",
+     "evidence_e1",
+     "ingestor"
+    ],
+    [
+     "judged_by",
+     "bob",
+     "claim_c1"
+    ],
+    [
+     "checked_by",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "authorised_to_check",
+     "carol",
+     "claim_c1"
+    ],
+    [
+     "signed_off",
+     "alice",
+     "report_r1"
+    ],
+    [
+     "assurance_completed",
+     "report_r1"
+    ]
+   ],
+   "expected": {
+    "accountability_own": {
+     "report_r1": "failed"
+    },
+    "accountability_effective": {
+     "report_r1": "failed"
+    },
+    "checking_result": {
+     "report_r1": "second_check"
+    },
+    "trustworthy": [],
+    "failures": [],
+    "report_failures": [
+     [
+      "report_r1",
+      "checking_setting_not_stated"
+     ]
+    ],
+    "notices": [],
+    "data_violations": [],
+    "shown_as_lodged": [],
+    "top_label": {}
    }
   }
  ]

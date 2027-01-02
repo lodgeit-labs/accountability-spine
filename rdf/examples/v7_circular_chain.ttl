@@ -31,6 +31,7 @@ ex:report_r1 acct:assuranceProceduresCompleted true .
 ex:practice acct:acceptsCheckingResult "second_check" .
 ex:practice acct:acceptsCheckingResult "single_hand" .
 ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
+ex:alice acct:setCheckingSetting true .
 ex:report_r1 acct:restsOn ex:report_r1 .
 ex:report_r1 acct:lockedAccountability "accountable" .
 ex:report_r1 acct:lockedChecking "second_check" .

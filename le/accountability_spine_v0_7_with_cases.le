@@ -36,10 +36,14 @@ the templates are:
     *an actor* is authorised to check *a claim*,
     *an actor* has a conflict of interest on checking *a claim*,
     *a person* authored the judgement on *a claim*,
-    *a report* is provisional,
+    *a report* has another person involved,
+    *a report* rests on a clean link,
+    *a report* rests on a link that is not clean,
+    *a report* rests on a link prepared without independent review,
     *a person* validly checked *a claim*,
     *a claim* has a judgement,
     *a claim* has a counted check,
+    *an actor* made the policy judgement on *a claim*,
     *a claim* has an unchecked judgement,
     *a claim* is below the reading floor,
     *an actor* is a person,
@@ -70,14 +74,21 @@ the templates are:
     *a report* has a validly accepted exception,
 % --- core: the practice (organisation) ---
     the practice accepts checking result *a result*,
+    the practice states a checking setting,
+    the practice checking setting is attributed,
+    *an actor* set the practice checking setting,
     the practice evidence policy covers *a claim*,
     *an actor* set the practice evidence policy,
+    the practice allows a person to accept opening balances,
+    *an actor* set the practice opening balance setting,
+    the practice opening balance setting is attributed,
+    *an actor* accepted the opening balances of *a report*,
+    *a report* has opening acceptance reason *a reason*,
+    *a report* has an accepted opening balance,
 % --- core: the chain (D18: locked results only) ---
     *a report* rests on *a prior report* with locked accountability *an accountability value* and locked checking *a checking value* and locked trustworthy *a trust value* and lock identifier *a lock*,
-    *a report* rests on *a prior report*,
     *a report* rests on a link that is not assessed,
     *a report* rests on a failed link,
-    *a report* rests on a trustworthy link,
     *a report* rests on a link that is not trustworthy,
     *a claim* has support from a link,
     *a claim* has traceable support from a link,
@@ -106,12 +117,17 @@ the templates are:
     *a report* has own accountability value *a value*,
     *a report* has effective accountability value *a value*,
     *a report* is trustworthy,
+    *a report* is prepared not independently reviewed,
+    *a report* has top label *a label*,
 % --- Australian profile ---
     *a report* is at link *a link*,
+    *a report* states its link,
+    the profile applies,
     *a link* requires *a prior link*,
     *a report* has a link at *a link*,
     *a report* is missing a required link,
     *a report* has an audit certificate,
+    *a report* has its audit certificate,
     *a report* is an SMSF return,
     *a report* is shown as lodged with accepted exceptions.
 
@@ -147,9 +163,6 @@ an evidence item provides traceable support for a claim if
 
 % --- 1a. The chain: locked results only (D18) ---
 
-a report rests on a prior report if
-    the report rests on the prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
-
 a report rests on a link that is not assessed if
     the report rests on a prior report with locked accountability not assessed and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
 
@@ -159,11 +172,19 @@ a report rests on a failed link if
 a report has a locked failed link if
     the report rests on a failed link.
 
-a report rests on a trustworthy link if
-    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy yes and lock identifier a lock.
-
 a report rests on a link that is not trustworthy if
     the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy no and lock identifier a lock.
+
+a report rests on a clean link if
+    the report rests on a prior report with locked accountability accountable and locked checking second check and locked trustworthy yes and lock identifier a lock.
+
+a report rests on a clean link if
+    the report rests on a prior report with locked accountability accountable and locked checking single hand and locked trustworthy no and lock identifier a lock.
+
+a report rests on a link that is not clean if
+    the report rests on a prior report with locked accountability an accountability value and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock
+    and it is not the case that
+        the report rests on a clean link.
 
 a report has a locked accepted exception if
     the report rests on a prior report with locked accountability accepted with exceptions and locked checking a checking value and locked trustworthy a trust value and lock identifier a lock.
@@ -224,6 +245,11 @@ a person authored the judgement on a claim if
     and the actor is a natural person
     and the person is the actor.
 
+an actor made the policy judgement on a claim if
+    the practice evidence policy covers the claim
+    and the actor set the practice evidence policy
+    and the actor is a natural person.
+
 a person validly checked a claim if
     an actor recorded a check on the claim
     and the actor is a natural person
@@ -232,6 +258,8 @@ a person validly checked a claim if
         the actor has a conflict of interest on checking the claim
     and it is not the case that
         the actor recorded the judgement on the claim
+    and it is not the case that
+        the actor made the policy judgement on the claim
     and the person is the actor.
 
 a claim has a judgement if
@@ -256,10 +284,25 @@ a report has been signed off by a person if
     a person validly signed off the report.
 
 a report has a judgement made by another person if
-    a person P authored the judgement on a claim
+    an actor P recorded the judgement on a claim
+    and the actor P is a natural person
     and the report contains the claim
     and a person Q validly signed off the report
     and P is different from Q.
+
+a report has another person involved if
+    an actor prepared a claim
+    and the actor is a natural person
+    and the report contains the claim
+    and it is not the case that
+        the actor signed off the report.
+
+a report has another person involved if
+    an actor is responsible for a claim
+    and the actor is a natural person
+    and the report contains the claim
+    and it is not the case that
+        the actor signed off the report.
 
 % --- 4. The checking result of a report (W-B) ---
 
@@ -299,9 +342,11 @@ a report is work by one person if
     and it is not the case that
         the report is checked by second person
     and a person made every judgement on the report
-    and the person validly signed off the report
+    and the report has been signed off by a person
     and it is not the case that
-        the report has a check by another person.
+        the report has a check by another person
+    and it is not the case that
+        the report has another person involved.
 
 a report has unchecked judgements if
     the report is under assessment
@@ -330,6 +375,13 @@ a report has checking result unchecked judgements if
     the report has unchecked judgements.
 
 % --- 5. The practice setting and the evidence policy (D16, D25) ---
+
+the practice states a checking setting if
+    the practice accepts checking result a result.
+
+the practice checking setting is attributed if
+    an actor set the practice checking setting
+    and the actor is a natural person.
 
 a report has an accepted checking result if
     the report is checked by second person
@@ -402,13 +454,17 @@ a claim fails accountability with reason arrival level not stated if
     a report contains the claim
     and the claim is material
     and it is not the case that
-        the claim has arrival level a level.
+        the claim has arrival level a level
+    and it is not the case that
+        the claim has support from a link.
 
 a claim fails accountability with reason reading level not stated if
     a report contains the claim
     and the claim is material
     and it is not the case that
-        the claim has reading level a level.
+        the claim has reading level a level
+    and it is not the case that
+        the claim has support from a link.
 
 a claim fails accountability with reason missing supporting evidence if
     a report contains the claim
@@ -496,8 +552,23 @@ a report is rejected as a whole with reason unresolved report exception if
 a report is rejected as a whole with reason checking result not accepted if
     the report is under assessment
     and the report has some checking result
+    and the practice states a checking setting
+    and the practice checking setting is attributed
     and it is not the case that
         the report has an accepted checking result.
+
+a report is rejected as a whole with reason checking setting not stated if
+    the report is under assessment
+    and the report has some checking result
+    and it is not the case that
+        the practice states a checking setting.
+
+a report is rejected as a whole with reason checking setting not attributed if
+    the report is under assessment
+    and the report has some checking result
+    and the practice states a checking setting
+    and it is not the case that
+        the practice checking setting is attributed.
 
 a report is rejected as a whole with reason rests on unassessed link if
     the report is under assessment
@@ -536,8 +607,9 @@ a report has an acceptable base if
         the report rests on a failed link
     and it is not the case that
         the report is missing a required link
-    and it is not the case that
-        the report is rejected as a whole with reason missing audit certificate.
+    and the report has its audit certificate
+    and the practice checking setting is attributed
+    and the report states its link.
 
 a report is an accountable report if
     the report has an acceptable base
@@ -592,14 +664,12 @@ a report has effective accountability value accountable if
     and it is not the case that
         the report has a locked failed link.
 
-% --- 11. Trust (D15, D24) ---
-
-a report has a provisional opening if
-    the report is provisional.
+% --- 11. Trust and the two top labels (D15, D24, D30, D31) ---
 
 a report is trustworthy if
-    the report is an accountable report
-    and the report has an accepted checking result
+    the report has effective accountability value accountable
+    and the report is checked by second person
+    and the practice accepts checking result second check
     and the report has been signed off by a person
     and the report has completed required assurance procedures
     and it is not the case that
@@ -611,6 +681,44 @@ a report is trustworthy if
     and it is not the case that
         the report rests on a link that is not trustworthy.
 
+a report rests on a link prepared without independent review if
+    the report rests on a prior report with locked accountability accountable and locked checking single hand and locked trustworthy no and lock identifier a lock.
+
+a report is prepared not independently reviewed if
+    the report is an accountable report
+    and the report is work by one person
+    and the report has been signed off by a person
+    and the report has completed required assurance procedures
+    and it is not the case that
+        the report has a provisional opening
+    and it is not the case that
+        the report has a material claim with arrival level 5
+    and it is not the case that
+        the report has a material claim below the reading floor
+    and it is not the case that
+        the report rests on a link that is not clean.
+
+a report is prepared not independently reviewed if
+    the report is an accountable report
+    and the report is checked by second person
+    and the report rests on a link prepared without independent review
+    and the report has been signed off by a person
+    and the report has completed required assurance procedures
+    and it is not the case that
+        the report has a provisional opening
+    and it is not the case that
+        the report has a material claim with arrival level 5
+    and it is not the case that
+        the report has a material claim below the reading floor
+    and it is not the case that
+        the report rests on a link that is not clean.
+
+a report has top label trustworthy if
+    the report is trustworthy.
+
+a report has top label prepared not independently reviewed if
+    the report is prepared not independently reviewed.
+
 a report has a material claim with arrival level 5 if
     the report contains a claim
     and the claim is material
@@ -621,7 +729,9 @@ a claim is below the reading floor if
     and it is not the case that
         the claim has reading level 2
     and it is not the case that
-        the claim has arrival level 1.
+        the claim has arrival level 1
+    and it is not the case that
+        the claim has support from a link.
 
 a report has a material claim below the reading floor if
     the report contains a claim
@@ -651,6 +761,54 @@ a report is missing a required link if
 a report is rejected as a whole with reason missing required link if
     the report is under assessment
     and the report is missing a required link.
+
+the profile applies if
+    a link requires a prior link.
+
+a report states its link if
+    the report is at link a link.
+
+a report states its link if
+    the report is under assessment
+    and it is not the case that
+        the profile applies.
+
+a report is rejected as a whole with reason link not stated if
+    the report is under assessment
+    and the profile applies
+    and it is not the case that
+        the report states its link.
+
+% Provisional opening is derived, not declared (W-K, D29): a ledger link that does not
+% rest on a locked prior-year financial statements link is provisional.
+a report has a provisional opening if
+    the report is at link ledger
+    and it is not the case that
+        the report has a link at financial statements.
+
+the practice opening balance setting is attributed if
+    an actor set the practice opening balance setting
+    and the actor is a natural person.
+
+a report has an accepted opening balance if
+    the report has a provisional opening
+    and the practice allows a person to accept opening balances
+    and the practice opening balance setting is attributed
+    and an actor accepted the opening balances of the report
+    and the actor is a natural person
+    and the report has opening acceptance reason a reason.
+
+a report has a validly accepted exception if
+    the report has an accepted opening balance.
+
+a report has its audit certificate if
+    the report is an SMSF return
+    and the report has an audit certificate.
+
+a report has its audit certificate if
+    the report is under assessment
+    and it is not the case that
+        the report is an SMSF return.
 
 a report is an SMSF return if
     the report is at link smsf tax return.
@@ -700,6 +858,7 @@ scenario v7_happy_path is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_missing_evidence is:
     alice is a person.
@@ -726,6 +885,7 @@ scenario v7_missing_evidence is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_missing_provenance is:
     alice is a person.
@@ -752,6 +912,7 @@ scenario v7_missing_provenance is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_judgement_missing is:
     alice is a person.
@@ -778,6 +939,7 @@ scenario v7_judgement_missing is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_policy_judgement_unchecked is:
     alice is a person.
@@ -802,6 +964,7 @@ scenario v7_policy_judgement_unchecked is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     the practice evidence policy covers claim c1.
     bob set the practice evidence policy.
 
@@ -830,6 +993,7 @@ scenario v7_policy_judgement_checked is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     the practice evidence policy covers claim c1.
     bob set the practice evidence policy.
     carol recorded a check on claim c1.
@@ -859,6 +1023,7 @@ scenario v7_unchecked_judgement_not_accepted is:
     report r1 has completed required assurance procedures.
     the practice accepts checking result second check.
     the practice accepts checking result second check.
+    alice set the practice checking setting.
 
 scenario v7_one_persons_work is:
     alice is a person.
@@ -883,6 +1048,7 @@ scenario v7_one_persons_work is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     alice recorded the judgement on claim c1.
 
 scenario v7_check_unauthorised is:
@@ -910,6 +1076,7 @@ scenario v7_check_unauthorised is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_check_conflicted is:
     alice is a person.
@@ -937,6 +1104,7 @@ scenario v7_check_conflicted is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     carol has a conflict of interest on checking claim c1.
 
 scenario v7_judge_checks_own is:
@@ -963,6 +1131,7 @@ scenario v7_judge_checks_own is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     bob recorded a check on claim c1.
     bob is authorised to check claim c1.
 
@@ -992,6 +1161,7 @@ scenario v7_two_people_unchecked is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 contains claim c2.
     claim c2 is material.
     prep agent prepared claim c2.
@@ -1031,6 +1201,7 @@ scenario v7_floor_arrival5 is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     claim c1 has arrival level 5.
 
 scenario v7_floor_below is:
@@ -1057,6 +1228,7 @@ scenario v7_floor_below is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     claim c1 has reading level 3.
     claim c1 has arrival level 2.
 
@@ -1085,6 +1257,7 @@ scenario v7_floor_direct_feed is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     claim c1 has reading level 4.
 
 scenario v7_floor_matched_reading2 is:
@@ -1112,6 +1285,7 @@ scenario v7_floor_matched_reading2 is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     claim c1 has arrival level 2.
 
 scenario v7_floor_matched is:
@@ -1138,6 +1312,7 @@ scenario v7_floor_matched is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     claim c1 has arrival level 2.
     claim c1 has reading level 2.
 
@@ -1167,6 +1342,7 @@ scenario v7_chain_trustworthy is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r2 is under assessment.
     report r2 contains claim c2.
     claim c2 is material.
@@ -1212,6 +1388,7 @@ scenario v7_chain_link_untrustworthy is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r2 is under assessment.
     report r2 contains claim c2.
     claim c2 is material.
@@ -1257,6 +1434,7 @@ scenario v7_chain_link_failed is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r2 is under assessment.
     report r2 contains claim c2.
     claim c2 is material.
@@ -1302,6 +1480,7 @@ scenario v7_chain_link_unassessed is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r2 is under assessment.
     report r2 contains claim c2.
     claim c2 is material.
@@ -1347,6 +1526,7 @@ scenario v7_chain_link_accepted is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r2 is under assessment.
     report r2 contains claim c2.
     claim c2 is material.
@@ -1392,6 +1572,7 @@ scenario v7_accepted_exception is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     claim c1 has accepted exception ex 1.
     alice accepted ex 1.
     ex 1 has acceptance reason r.
@@ -1422,6 +1603,7 @@ scenario v7_unresolved_exception is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     claim c1 has unresolved exception ex 1.
 
 scenario v7_report_exception_agent_acceptance is:
@@ -1450,6 +1632,7 @@ scenario v7_report_exception_agent_acceptance is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 has accepted exception for the whole report ex 1.
     prep agent accepted ex 1.
     ex 1 has acceptance reason r.
@@ -1480,7 +1663,12 @@ scenario v7_provisional_opening is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
-    report r1 is provisional.
+    alice set the practice checking setting.
+    report r1 is at link ledger.
+    financial statements requires ledger.
+    tax reconciliation requires financial statements.
+    tax return requires tax reconciliation.
+    tax return individual requires source records.
 
 scenario v7_assurance_incomplete is:
     alice is a person.
@@ -1507,6 +1695,7 @@ scenario v7_assurance_incomplete is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_au_tax_return_no_prior is:
     alice is a person.
@@ -1534,6 +1723,7 @@ scenario v7_au_tax_return_no_prior is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 is at link tax return.
     financial statements requires ledger.
     tax reconciliation requires financial statements.
@@ -1566,6 +1756,7 @@ scenario v7_au_statements_no_ledger is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 is at link financial statements.
     financial statements requires ledger.
     tax reconciliation requires financial statements.
@@ -1598,6 +1789,7 @@ scenario v7_au_individual_no_source is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 is at link tax return individual.
     financial statements requires ledger.
     tax reconciliation requires financial statements.
@@ -1630,6 +1822,7 @@ scenario v7_au_individual_with_source is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 is at link tax return individual.
     report r1 rests on report r0 with locked accountability accountable and locked checking second check and locked trustworthy yes and lock identifier lock 000.
     report r0 is at link source records.
@@ -1664,6 +1857,7 @@ scenario v7_au_smsf_no_audit_certificate is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 is at link smsf tax return.
     financial statements requires ledger.
     tax reconciliation requires financial statements.
@@ -1696,6 +1890,7 @@ scenario v7_au_smsf_with_audit_certificate is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 is at link smsf tax return.
     report r1 has an audit certificate.
     report r1 rests on report r0 with locked accountability accountable and locked checking second check and locked trustworthy yes and lock identifier lock 000.
@@ -1731,6 +1926,7 @@ scenario v7_materiality_not_stated is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_missing_preparer is:
     alice is a person.
@@ -1757,6 +1953,7 @@ scenario v7_missing_preparer is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_missing_responsible_person is:
     alice is a person.
@@ -1783,6 +1980,7 @@ scenario v7_missing_responsible_person is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_arrival_level_not_stated is:
     alice is a person.
@@ -1809,6 +2007,7 @@ scenario v7_arrival_level_not_stated is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_reading_level_not_stated is:
     alice is a person.
@@ -1835,6 +2034,7 @@ scenario v7_reading_level_not_stated is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_actor_kind_not_stated is:
     alice is a person.
@@ -1861,6 +2061,7 @@ scenario v7_actor_kind_not_stated is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_actor_kind_contradictory is:
     alice is a person.
@@ -1888,6 +2089,7 @@ scenario v7_actor_kind_contradictory is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     carol is an agent.
 
 scenario v7_malformed_arrival_level is:
@@ -1915,6 +2117,7 @@ scenario v7_malformed_arrival_level is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     claim c1 has arrival level 7.
 
 scenario v7_self_citation is:
@@ -1943,6 +2146,7 @@ scenario v7_self_citation is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_circular_chain is:
     alice is a person.
@@ -1970,6 +2174,7 @@ scenario v7_circular_chain is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 rests on report r1 with locked accountability accountable and locked checking second check and locked trustworthy yes and lock identifier lock x.
 
 scenario v7_notice_unusable_evidence is:
@@ -1998,6 +2203,7 @@ scenario v7_notice_unusable_evidence is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     evidence e9 is linked to claim c1.
     evidence e9 has been superseded.
 
@@ -2027,6 +2233,7 @@ scenario v7_notice_immaterial_open_exception is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 contains claim c2.
     claim c2 is immaterial.
     claim c2 has unresolved exception ex 2.
@@ -2042,6 +2249,7 @@ scenario q1_unrelated_unauthorised_person_check is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 contains claim c1.
     claim c1 is material.
     prep agent prepared claim c1.
@@ -2066,6 +2274,7 @@ scenario q7_conflicted_checker_only is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 contains claim c1.
     claim c1 is material.
     prep agent prepared claim c1.
@@ -2091,6 +2300,7 @@ scenario q6_job_cannot_state_its_own_minimum is:
     report r1 has completed required assurance procedures.
     the practice accepts checking result second check.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 contains claim c1.
     claim c1 is material.
     prep agent prepared claim c1.
@@ -2144,6 +2354,7 @@ scenario q4_trust_resting_on_untrustworthy_link is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario q2_tax_return_no_prior_link is:
     alice is a person.
@@ -2156,6 +2367,7 @@ scenario q2_tax_return_no_prior_link is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 contains claim c1.
     claim c1 is material.
     prep agent prepared claim c1.
@@ -2223,6 +2435,7 @@ scenario q9_statements_rest_on_nothing is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario q11_circular_chain_unlabelled is:
     alice is a person.
@@ -2259,6 +2472,7 @@ scenario q11_circular_chain_unlabelled is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario q12_chain_of_8_links is:
     alice is a person.
@@ -2269,6 +2483,7 @@ scenario q12_chain_of_8_links is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 is under assessment.
     alice signed off report r1.
     report r1 has completed required assurance procedures.
@@ -2387,6 +2602,7 @@ scenario q13_chain_of_11_links is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     report r1 is under assessment.
     alice signed off report r1.
     report r1 has completed required assurance procedures.
@@ -2561,6 +2777,7 @@ scenario v7_dg_derived_type is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
 
 scenario v7_dg_materiality_contradictory is:
     alice is a person.
@@ -2588,8 +2805,510 @@ scenario v7_dg_materiality_contradictory is:
     the practice accepts checking result second check.
     the practice accepts checking result single hand.
     the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
     claim c1 is material.
     claim c1 is immaterial.
+
+scenario v7_probe_judgement_by_other_signed_by_alice is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    bob recorded the judgement on claim c1.
+
+scenario v7_probe_policy_setter_checks_own is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    the practice evidence policy covers claim c1.
+    bob set the practice evidence policy.
+    bob recorded a check on claim c1.
+    bob is authorised to check claim c1.
+
+scenario v7_probe_second_preparer is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    alice recorded the judgement on claim c1.
+    bob prepared claim c1.
+
+scenario v7_probe_second_responsible is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    alice recorded the judgement on claim c1.
+    bob is responsible for claim c1.
+
+scenario v7_probe_lock_accepted_with_trust_yes is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    alice recorded the judgement on claim c1.
+    report r1 rests on report r0 with locked accountability accepted with exceptions and locked checking second check and locked trustworthy yes and lock identifier lock 001.
+
+scenario v7_dg_lock_failed_trust_yes is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 rests on report r0 with locked accountability failed and locked checking second check and locked trustworthy yes and lock identifier lock 001.
+
+scenario v7_dg_lock_unassessed_trust_yes is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 rests on report r0 with locked accountability not assessed and locked checking second check and locked trustworthy yes and lock identifier lock 001.
+
+scenario v7_dg_lock_single_hand_trust_yes is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 rests on report r0 with locked accountability accountable and locked checking single hand and locked trustworthy yes and lock identifier lock 001.
+
+scenario v7_dg_two_locks_same_prior is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 rests on report r0 with locked accountability accountable and locked checking second check and locked trustworthy yes and lock identifier lock 001.
+    report r1 rests on report r0 with locked accountability accountable and locked checking second check and locked trustworthy yes and lock identifier lock 002.
+
+scenario v7_opening_accepted_allowed is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    financial statements requires ledger.
+    tax reconciliation requires financial statements.
+    tax return requires tax reconciliation.
+    tax return individual requires source records.
+    report r1 is at link ledger.
+    the practice allows a person to accept opening balances.
+    alice set the practice opening balance setting.
+    bob accepted the opening balances of report r1.
+    report r1 has opening acceptance reason opening not verified.
+
+scenario v7_opening_acceptance_not_allowed is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    financial statements requires ledger.
+    tax reconciliation requires financial statements.
+    tax return requires tax reconciliation.
+    tax return individual requires source records.
+    report r1 is at link ledger.
+    bob accepted the opening balances of report r1.
+    report r1 has opening acceptance reason opening not verified.
+
+scenario v7_opening_acceptance_no_reason is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    financial statements requires ledger.
+    tax reconciliation requires financial statements.
+    tax return requires tax reconciliation.
+    tax return individual requires source records.
+    report r1 is at link ledger.
+    the practice allows a person to accept opening balances.
+    alice set the practice opening balance setting.
+    bob accepted the opening balances of report r1.
+
+scenario v7_opening_with_prior_statements is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    financial statements requires ledger.
+    tax reconciliation requires financial statements.
+    tax return requires tax reconciliation.
+    tax return individual requires source records.
+    report r1 is at link ledger.
+    report r0 is at link financial statements.
+    report r1 rests on report r0 with locked accountability accountable and locked checking second check and locked trustworthy yes and lock identifier lock 000.
+
+scenario v7_profile_without_link is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    financial statements requires ledger.
+    tax reconciliation requires financial statements.
+    tax return requires tax reconciliation.
+    tax return individual requires source records.
+
+scenario v7_carried_fact is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+    alice set the practice checking setting.
+    report r1 rests on report r0 with locked accountability accountable and locked checking second check and locked trustworthy yes and lock identifier lock 001.
+
+scenario v7_checking_setting_no_setter is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
+    the practice accepts checking result second check.
+    the practice accepts checking result single hand.
+    the practice accepts checking result unchecked judgements.
+
+scenario v7_checking_setting_not_stated is:
+    alice is a person.
+    bob is a person.
+    carol is a person.
+    prep agent is an agent.
+    ingestor is an agent.
+    report r1 is under assessment.
+    report r1 contains claim c1.
+    claim c1 is material.
+    prep agent prepared claim c1.
+    alice is responsible for claim c1.
+    claim c1 has arrival level 1.
+    claim c1 has reading level 2.
+    evidence e1 is linked to claim c1.
+    evidence e1 is valid.
+    evidence e1 has source xero.
+    evidence e1 has timestamp timestamp 20261204 090000 z.
+    evidence e1 has system or actor ingestor.
+    bob recorded the judgement on claim c1.
+    carol recorded a check on claim c1.
+    carol is authorised to check claim c1.
+    alice signed off report r1.
+    report r1 has completed required assurance procedures.
 
 % =====================================================================
 % QUERIES
@@ -2606,6 +3325,9 @@ query check_checking_result is:
 
 query check_trustworthy is:
     which report is trustworthy.
+
+query check_top_label is:
+    which report has top label which label.
 
 query check_failure_reasons is:
     which report fails accountability on which claim with reason which reason.

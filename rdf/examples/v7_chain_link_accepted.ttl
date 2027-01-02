@@ -34,6 +34,7 @@ ex:report_r1 acct:assuranceProceduresCompleted true .
 ex:practice acct:acceptsCheckingResult "second_check" .
 ex:practice acct:acceptsCheckingResult "single_hand" .
 ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
+ex:alice acct:setCheckingSetting true .
 ex:report_r2 acct:containsClaim ex:claim_c2 .
 ex:claim_c2 acct:preparedBy ex:prep_agent .
 ex:claim_c2 acct:responsibleActor ex:alice .

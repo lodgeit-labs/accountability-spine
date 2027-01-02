@@ -29,3 +29,4 @@ ex:report_r1 acct:signedOffBy ex:alice .
 ex:report_r1 acct:assuranceProceduresCompleted true .
 ex:practice acct:acceptsCheckingResult "second_check" .
 ex:practice acct:acceptsCheckingResult "second_check" .
+ex:alice acct:setCheckingSetting true .

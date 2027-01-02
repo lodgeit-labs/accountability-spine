@@ -52,6 +52,9 @@ acct:restsOnUnassessedLink a acct:ReportFailureReason ; rdfs:label "rests on una
 acct:restsOnFailedLink a acct:ReportFailureReason ; rdfs:label "rests on failed link" .
 acct:missingRequiredLink a acct:ReportFailureReason ; rdfs:label "missing required link" .
 acct:missingAuditCertificate a acct:ReportFailureReason ; rdfs:label "missing audit certificate" .
+acct:checkingSettingNotStated a acct:ReportFailureReason ; rdfs:label "checking setting not stated" .
+acct:checkingSettingNotAttributed a acct:ReportFailureReason ; rdfs:label "checking setting not attributed" .
+acct:linkNotStated a acct:ReportFailureReason ; rdfs:label "link not stated" .
 
 acct:checkNotCounted a acct:Notice ; rdfs:label "check not counted" .
 acct:unusableEvidenceItem a acct:Notice ; rdfs:label "unusable evidence item" .
@@ -102,5 +105,9 @@ acct:lockId a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:st
 acct:policyCovers a owl:DatatypeProperty ; rdfs:domain acct:Claim ; rdfs:range xsd:boolean .
 acct:setEvidencePolicy a owl:DatatypeProperty ; rdfs:range xsd:boolean .
 acct:setCheckingSetting a owl:DatatypeProperty ; rdfs:range xsd:boolean .
-acct:provisional a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:boolean .
+acct:allowsOpeningAcceptance a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "the practice allows a person to accept opening balances" .
+acct:setOpeningSetting a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "set the practice opening balance setting" .
+acct:acceptedOpeningBy a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:range acct:Actor ; rdfs:label "accepted the opening balances" .
+acct:openingAcceptanceReason a owl:ObjectProperty ; rdfs:domain acct:Report ; rdfs:label "opening acceptance reason" .
+acct:provisional a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:boolean ; rdfs:comment "Derived (output only): a ledger link with no locked prior-year financial statements link." .
 acct:auditCertificate a owl:DatatypeProperty ; rdfs:domain acct:Report ; rdfs:range xsd:boolean .

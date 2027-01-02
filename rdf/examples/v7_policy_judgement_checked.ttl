@@ -30,6 +30,7 @@ ex:report_r1 acct:assuranceProceduresCompleted true .
 ex:practice acct:acceptsCheckingResult "second_check" .
 ex:practice acct:acceptsCheckingResult "single_hand" .
 ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
+ex:alice acct:setCheckingSetting true .
 ex:claim_c1 acct:policyCovers true .
 ex:bob acct:setEvidencePolicy true .
 ex:claim_c1 acct:checkedBy ex:carol .

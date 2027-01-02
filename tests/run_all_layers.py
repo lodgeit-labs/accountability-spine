@@ -70,7 +70,7 @@ EX = "https://lodgeit.org/examples/accountability-spine/"
 
 QUERIES = ["check_accountability_own", "check_accountability_effective", "check_checking_result",
            "check_trustworthy", "check_failure_reasons", "check_report_failure_reasons",
-           "check_failed_reports", "check_notices", "check_shown_as_lodged"]
+           "check_failed_reports", "check_notices", "check_shown_as_lodged", "check_top_label"]
 TEMPLATE_WORDS = {
     "check_accountability_own": {"has", "own", "accountability", "value"},
     "check_accountability_effective": {"has", "effective", "accountability", "value"},
@@ -81,6 +81,7 @@ TEMPLATE_WORDS = {
     "check_failed_reports": {"fails", "accountability"},
     "check_notices": {"carries", "notice", "on", "with"},
     "check_shown_as_lodged": {"is", "shown", "as", "lodged", "with", "accepted", "exceptions"},
+    "check_top_label": {"has", "top", "label"},
 }
 ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})Z$")
 
@@ -119,7 +120,10 @@ LE_SENTENCES = {
     "policy_covers": "the practice evidence policy covers {0}.",
     "policy_set_by": "{0} set the practice evidence policy.",
     "checking_setting_set_by": "{0} set the practice checking setting.",
-    "provisional": "{0} is provisional.",
+    "practice_allows_opening_acceptance": "the practice allows a person to accept opening balances.",
+    "opening_setting_set_by": "{0} set the practice opening balance setting.",
+    "accepted_opening": "{1} accepted the opening balances of {0}.",
+    "opening_acceptance_reason": "{0} has opening acceptance reason {1}.",
     "audit_certificate": "{0} has an audit certificate.",
 }
 RDF_ONLY = {"asserted_derived_type", "cites_assessed_result"}
@@ -253,8 +257,14 @@ def turtle(case: dict) -> str:
             typ(a[0], "Actor"); triples.append((a[0], "acct:setEvidencePolicy", "true"))
         elif k == "checking_setting_set_by":
             typ(a[0], "Actor"); triples.append((a[0], "acct:setCheckingSetting", "true"))
-        elif k == "provisional":
-            typ(a[0], "Report"); triples.append((a[0], "acct:provisional", "true"))
+        elif k == "practice_allows_opening_acceptance":
+            triples.append(("practice", "acct:allowsOpeningAcceptance", "true"))
+        elif k == "opening_setting_set_by":
+            typ(a[0], "Actor"); triples.append((a[0], "acct:setOpeningSetting", "true"))
+        elif k == "accepted_opening":
+            typ(a[0], "Report"); typ(a[1], "Actor"); triples.append((a[0], "acct:acceptedOpeningBy", node(a[1])))
+        elif k == "opening_acceptance_reason":
+            typ(a[0], "Report"); triples.append((a[0], "acct:openingAcceptanceReason", node(a[1])))
         elif k == "audit_certificate":
             typ(a[0], "Report"); triples.append((a[0], "acct:auditCertificate", "true"))
         elif k == "cites_assessed_result":
@@ -360,7 +370,21 @@ def run_classic(engine: Path, le_file: Path) -> dict:
     text = done.stdout + "\n" + done.stderr
     if "LOAD OK" not in text:
         raise Tooling("the original engine did not load the file\n" + text[-3000:])
-    return collect(text, parse_terms, "classic")
+    results = collect(text, parse_terms, "classic")
+    # A classic timeout is NOT an empty answer. An empty answer is the literal []
+    # in the ANS line and prints no warning. The original engine prints
+    # "Warning: Time limit of <n> seconds exceeded ..." when its internal reasoner
+    # limit fires, and can return partial answers with unbound variables (_123).
+    # Both are treated as a tooling error, never as an answer.
+    if "Time limit of" in text or "time_limit_exceeded" in text:
+        raise Tooling("the original engine hit its internal time limit (a timeout is not an empty answer); "
+                      "keep the long chain out of the classic run")
+    for case_id, qs in results.items():
+        for q, rows in qs.items():
+            for row in rows:
+                if any(re.match(r"^_\d+$", a) for a in row):
+                    raise Tooling("the original engine returned an unbound-variable answer in %s/%s (timeout, not an empty answer)" % (case_id, q))
+    return results
 
 
 def run_mirror(cases_pl: Path) -> dict:
@@ -432,7 +456,8 @@ def expected_rules(case: dict) -> dict:
             "check_report_failure_reasons": sorted(e["report_failures"]),
             "check_failed_reports": [[r] for r in failed],
             "check_notices": sorted(e["notices"]),
-            "check_shown_as_lodged": sorted([r] for r in e.get("shown_as_lodged", []))}
+            "check_shown_as_lodged": sorted([r] for r in e.get("shown_as_lodged", [])),
+            "check_top_label": pairs(e.get("top_label", {}))}
 
 
 BLOCKING_VIOLATIONS = {"self_citation", "circular_chain"}
@@ -544,7 +569,10 @@ def main() -> int:
             if a.le2:
                 layers["le2"], warnings = run_le2(Path(a.le2).resolve(), le_file, [c["id"] for c in rule_cases])
             if a.classic:
-                layers["classic"] = run_classic(Path(a.classic).resolve(), le_file)
+                classic_cases = [c for c in rule_cases if not c.get("classic_skipped")]
+                classic_file = tmp / "cases_classic.le"
+                classic_file.write_text(le_with_cases(rules, classic_cases), encoding="utf-8", newline="\n")
+                layers["classic"] = run_classic(Path(a.classic).resolve(), classic_file)
         generated[LE_WITH_CASES] = le_with_cases(rules, [c for c in all_cases if c["id"] not in blocked])
     except Tooling as e:
         print("TOOLING ERROR: %s" % e, file=sys.stderr)
@@ -566,6 +594,10 @@ def main() -> int:
             rows.append(row)
             continue
         for name, results in layers.items():
+            if name == "classic" and c.get("classic_skipped"):
+                row["layers"]["classic"] = True
+                row["classic_skipped"] = c.get("classic_skipped_reason", "skipped for the classic engine")
+                continue
             got = results.get(c["id"])
             if got is None or any(q not in got for q in QUERIES):
                 row["problems"].append("%s: case or query missing from the run" % name)

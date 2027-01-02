@@ -61,3 +61,4 @@ ex:link_tax_return acct:requiresLink ex:link_tax_reconciliation .
 ex:practice acct:acceptsCheckingResult "second_check" .
 ex:practice acct:acceptsCheckingResult "single_hand" .
 ex:practice acct:acceptsCheckingResult "unchecked_judgements" .
+ex:alice acct:setCheckingSetting true .
