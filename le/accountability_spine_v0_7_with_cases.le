@@ -44,6 +44,7 @@ the templates are:
     *a claim* is below the reading floor,
     *an actor* is a person,
     *an actor* is an agent,
+    *an actor* is a natural person,
     *an actor* signed off *a report*,
     *a person* validly signed off *a report*,
     *a report* has been signed off by a person,
@@ -83,6 +84,7 @@ the templates are:
     *a report* has a locked accepted exception,
     *a report* has a locked failed link,
     *a report* has an accepted checking result,
+    *a report* has an acceptable base,
     *a report* has a provisional opening,
 % --- core: failures, notices, results ---
     *a claim* fails accountability with reason *a reason*,
@@ -118,6 +120,13 @@ the knowledge base accountability_spine includes:
 % =====================================================================
 % CORE. No country in it.
 % =====================================================================
+
+% --- 0. Who counts as a person (D17) ---
+
+an actor is a natural person if
+    the actor is a person
+    and it is not the case that
+        the actor is an agent.
 
 % --- 1. Evidence and provenance ---
 
@@ -188,9 +197,7 @@ a claim has a recorded preparer if
 
 a claim has a responsible person if
     an actor is responsible for the claim
-    and the actor is a person
-    and it is not the case that
-        the actor is an agent.
+    and the actor is a natural person.
 
 a claim has valid supporting evidence if
     an evidence item provides valid support for the claim.
@@ -208,24 +215,18 @@ a claim has traceable supporting evidence if
 
 a person authored the judgement on a claim if
     an actor recorded the judgement on the claim
-    and the actor is a person
-    and it is not the case that
-        the actor is an agent
+    and the actor is a natural person
     and the person is the actor.
 
 a person authored the judgement on a claim if
     the practice evidence policy covers the claim
     and an actor set the practice evidence policy
-    and the actor is a person
-    and it is not the case that
-        the actor is an agent
+    and the actor is a natural person
     and the person is the actor.
 
 a person validly checked a claim if
     an actor recorded a check on the claim
-    and the actor is a person
-    and it is not the case that
-        the actor is an agent
+    and the actor is a natural person
     and the actor is authorised to check the claim
     and it is not the case that
         the actor has a conflict of interest on checking the claim
@@ -248,9 +249,7 @@ a claim has an unchecked judgement if
 
 a person validly signed off a report if
     an actor signed off the report
-    and the actor is a person
-    and it is not the case that
-        the actor is an agent
+    and the actor is a natural person
     and the person is the actor.
 
 a report has been signed off by a person if
@@ -348,9 +347,7 @@ a report has an accepted checking result if
 
 an exception is validly accepted if
     an actor accepted the exception
-    and the actor is a person
-    and it is not the case that
-        the actor is an agent
+    and the actor is a natural person
     and the exception has acceptance reason a reason.
 
 a claim has a validly accepted exception if
@@ -523,7 +520,7 @@ a report carries notice on a claim with notice a notice if
 
 % --- 10. Results ---
 
-a report is an accountable report if
+a report has an acceptable base if
     the report is under assessment
     and the report has a material claim
     and it is not the case that
@@ -540,48 +537,19 @@ a report is an accountable report if
     and it is not the case that
         the report is missing a required link
     and it is not the case that
-        the report is rejected as a whole with reason missing audit certificate
+        the report is rejected as a whole with reason missing audit certificate.
+
+a report is an accountable report if
+    the report has an acceptable base
     and it is not the case that
         the report has a validly accepted exception.
 
 a report is accepted with exceptions if
-    the report is under assessment
-    and the report has a material claim
-    and it is not the case that
-        the report has an unaccountable material claim
-    and it is not the case that
-        the report has a claim without stated materiality
-    and it is not the case that
-        the report has an open report exception
-    and the report has an accepted checking result
-    and it is not the case that
-        the report rests on a link that is not assessed
-    and it is not the case that
-        the report rests on a failed link
-    and it is not the case that
-        the report is missing a required link
-    and it is not the case that
-        the report is rejected as a whole with reason missing audit certificate
+    the report has an acceptable base
     and the report has a validly accepted exception.
 
 a report is accepted with exceptions if
-    the report is under assessment
-    and the report has a material claim
-    and it is not the case that
-        the report has an unaccountable material claim
-    and it is not the case that
-        the report has a claim without stated materiality
-    and it is not the case that
-        the report has an open report exception
-    and the report has an accepted checking result
-    and it is not the case that
-        the report rests on a link that is not assessed
-    and it is not the case that
-        the report rests on a failed link
-    and it is not the case that
-        the report is missing a required link
-    and it is not the case that
-        the report is rejected as a whole with reason missing audit certificate
+    the report has an acceptable base
     and the report has a locked accepted exception.
 
 a report has own accountability value accountable if
