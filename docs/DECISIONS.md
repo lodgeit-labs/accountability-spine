@@ -1,58 +1,77 @@
-# Accountability Spine: rule decisions (v0.6)
+# Accountability Spine: rule decisions (v0.7)
 
 **Status:** record of decisions. The rules remain an experimental candidate, not LodgeiT canon.
 
-## Decided by Andrew
+Earlier decisions D1 to D14 (v0.5 record) and the v0.6 working design W1 to W12 stand in
+the repository history. The v0.7 rules are built on the rulings D15 to D25 (Andrew,
+2 January 2027) and the proposed working design W-A to W-G below. Where a rule is
+working design rather than a ruling, this file says so.
 
-D1 to D5 (24 December 2026), C1 to C4 (28 December 2026, also called D6 to D9), and
-D10 to D14 (1 January 2027) stand unchanged. In particular: a sole practitioner works
-alone and that is not a failure; no sign-off by a person is not a failure, only not
-trustworthy; the spine judges the accounts and lodgement depends on the chain;
-accepting exceptions is routine and recorded. See the v0.5 record for the earlier text.
+## Ruled by Andrew, 2 January 2027 (D15 to D25)
 
-## Proposed working design for v0.6 (W1 to W12). NOT ruled by Andrew.
+- **D15.** A report is trustworthy only if every link it rests on is trustworthy.
+- **D16.** Which checking results a practice accepts is set by the LodgeiT Owner or Admin, recorded with who set it. A job cannot state or change it.
+- **D17.** Only a person can be the responsible actor or the checker.
+- **D18.** Assess one link at a time. A link's result is locked and passed forward as a recorded fact. Rules never recompute an earlier link.
+- **D19.** Checking is about judgements. Every judgement has a named person. A judgement is any point where a person decided something, including accepting a document as evidence or accepting an exception. An agent's output becomes a judgement when a person adopts it. Publishing, lodging and the client's signature are system steps, not checks and not the practitioner's sign-off.
+- **D20.** Evidence that arrives by a traced route needs no judgement about how it arrived. A document a person decides is acceptable is a judgement.
+- **D21.** Australian chain, as profile data: source records rest on nothing; ledger rests on source records where held and on last year's locked financial statements for opening balances; financial statements rest on the ledger; tax reconciliation is its own link resting on the financial statements, and every tax fact in it states its origin (copied from the ledger, or its own record); tax return rests on the tax reconciliation (individual with business or investments, company, trust, partnership, SMSF); an individual with no business or investments: tax return rests on source records; lodgement is an event on the tax return after the client signs, not a link; SMSF: the audit certificate is required evidence before lodgement; first year with no locked prior year is "provisional opening", not a failure and not trustworthy until the prior year is locked.
+- **D22.** Accepting a client ledger without tracing to source records is not a failure. It is recorded.
+- **D23.** Two ordered ladders replace the single evidence level. No numeric weights.
+  - **Arrival:** 1 direct feed from the source system; 2 captured automatically from a known sender, fingerprint stored; 3 uploaded by the client through the portal; 4 attached by hand by staff; 5 no document.
+  - **Reading:** 1 already structured data; 2 read by AI with page and position recorded and matched to a second independent source; 3 read by AI, not matched; 4 read and typed by a person.
+- **D24.** Floor for trustworthy: every material claim is arrival 1 or reading 2. Anything less is not a failure, only not trustworthy.
+- **D25.** The practice's evidence policy is set by the Owner or Admin, with who and when. It states which AI-read facts are accepted without a person reading them, up to what dollar amount. That policy is the named judgement for every fact it covers. A fact outside it needs a person's own judgement.
+
+## Proposed working design for v0.7 (W-A to W-G). NOT ruled by Andrew.
 
 Implemented as described unless marked. Views are ClawDog's.
 
 | # | Item | As built | My view |
 |---|---|---|---|
-| W1 | Two results: Accountability (accountable > accepted_with_exceptions > failed) and Review (independent > single_principal > unreviewed); drop "prepared but not independently reviewed". | Done. Every report under assessment has one own and one effective value on each result; the runner asserts it. | Agree. |
-| W2 | Each result has an own value and an effective value, the weakest over the whole chain. | Done with positive carry-forward rules (`has effective failure`, `has effective accepted exception`, `has effective unreviewed claim`, `has effective single-principal review signal`, `has effective ledger-only claim`). | Agree. |
-| W3 | Positive rules; negation only in the final summary. | Followed, except that the chain-citation rule negates `has effective failure` (a positive predicate) inside `has its assessed result support`, and that predicate feeds a claim failure reason that feeds own failure. LE2 therefore still warns non-stratified (predicates listed in the handoff). The gate rejects cycles, so the instance graph is acyclic. | The warning is a real loop at predicate level; acceptable only because circular input never reaches the rules (W10). |
-| W4 | Review levels per material claim; report takes weakest material claim. independent: authorised person, not preparer, not responsible, no conflict. single_principal: no independent review, but a person reviewed the claim or a responsible person signed off the report. unreviewed: neither. | Done. | Agree. |
-| W5 | Required minimum review on the report (independent or single_principal; default independent); below minimum fails with `review_below_required_minimum`; replaces the one-person declaration; two people acting is not a failure. | Done. One difference of reading: "a person responsible for the claim signed off the report" is implemented as that responsible person signing off; a sign-off by a different person does not count (W4's literal words). | Agree; flagged for Andrew. |
-| W6 | Only people count: responsible actor must be a person, review counts only if a person did it, sign-off and acceptance by a person; agent may prepare. Work with no responsible person fails. | Done; the failure reason reuses `missing_responsible_actor` and now means "no responsible person". My own wording would be a new name, but reuse avoids name churn. | Agree; Andrew has not ruled. |
-| W7 | One exception model at both levels; open unless validly accepted (person + reason); open fails the claim or the report. | Done. Claim: `unresolved_exception`. Report: `unresolved_report_exception` (new name). An invalid acceptance leaves it open. | Agree. |
-| W8 | Trustworthy: effective accountability accountable, effective review independent, person signed-off, assurance complete, no effective ledger-only claim. | Done. Note: trust does NOT require the prior link to be trustworthy, only accountable and independent in effect (no effective ledger-only). So a report resting on an accountable-but-unsigned link can be trustworthy itself. | Flag: this differs from v0.5; I think W8's words are right, but Andrew may want the stronger rule. |
-| W9 | Citation only if rests_on, prior under assessment, prior not failed; resting on failed/unassessed fails with a named reason. | Done: `rests_on_failed_link`, `rests_on_unassessed_link`. A citation without rests_on is simply not support (`missing_supporting_evidence`) - that is what stops p9. | Agree. |
-| W10 | Circular input never reaches the rules; data gate rejects with named violations; runner does not hang, reports and skips rules. | Done in the runner's graph check (`self_citation`, `circular_chain`); SHACL shapes cannot traverse. Runner prints "rules skipped for <id>" and treats the case as data-only. | Agree. |
-| W11 | Core + Australian profile. | Done: profile supplies link names, tax-return-needs-statements with the individual-return exception, and lodgement display. | Agree. |
-| W12 | Evidence level on material claims only. | Done. | Agree. |
+| W-A | Each material claim records who made the judgement and who checked it. The checker is a different person, authorised to check. | Done. A judgement is counted for a named person (`a person authored the judgement on a claim`); a check counts only from a different, authorised person without a conflict and not the judgement's maker. | Agree; flagged for Andrew. |
+| W-B | Checking result: "Checked by a second person"; "One person's work"; "Has unchecked judgements" (list). | Done: `second_check`, `single_hand`, `unchecked_judgements`, one per report under assessment (the runner asserts exactly one). | Agree; flagged for Andrew. |
+| W-C | A check by someone unauthorised or conflicted does not count; a notice names the reason. | Done in the check rules; the notices are the data-gate/notice vocabulary (`unusable_evidence_item`, `check_not_counted` on the claim). | Agree; flagged for Andrew. |
+| W-D | If the result is not one the practice accepts, the job fails. | Done: `checking result not accepted` rejects the report as a whole. | Agree; flagged for Andrew. |
+| W-E | A material claim outside the evidence policy with no person's judgement fails with its own reason. | Done: `judgement_missing`. | Agree; flagged for Andrew. |
+| W-F | A judgement made by policy belongs to whoever set the policy and does not by itself make the job "more than one person". | Done: the policy setter is the named maker of the judgement for covered claims. | Agree; flagged for Andrew. |
+| W-G | Flag for Andrew: a client ledger without source records is arrival 5, so cannot be trustworthy; an audit certificate captured from the auditor's email and read by AI without a second source does not meet the D24 floor. | Built as flagged: the rules do not decide these two cases' trust separately; they follow the ladders. Both are listed for Andrew. | Flagged for Andrew. |
 
-## Questions for Andrew
+## How the v0.7 rules are put together
 
-1. W6 name: keep `missing_responsible_actor` or rename to a person-specific name?
-2. W8: should trust also require the prior link to be trustworthy?
-3. Should single_principal require the responsible person themselves to sign off, or any person?
-4. The non-stratified predicate loop (W3): accept, or redesign the citation rule (e.g. assess citations against the prior's raw facts only)?
+- **Core** holds evidence and provenance, judgements and checks, people and sign-off,
+  the checking result, the practice setting and evidence policy, exceptions, the chain,
+  failures and notices, the two results (accountability and trust).
+- **Australian profile** is data: link names and their `link requires` facts, the SMSF
+  audit-certificate requirement, the individual-return link, the provisional opening,
+  and the "shown as lodged" display. The chain is never hard-coded in the core rules.
+- **The chain (D18).** A report rests on a prior report only through a
+  `rests_on_locked` fact carrying the prior's locked accountability, checking, trust
+  values and a lock identifier. Rules never recompute the prior link.
+- **People (D17).** `an actor is a natural person` (person and not agent) is the one
+  helper every person check uses: responsible actor, judgement maker, checker, sign-off,
+  accepting an exception.
+- **Ladders (D23, D24).** Arrival 1 to 5 and reading 1 to 4 on material claims; the trust
+  floor is arrival 1 or reading 2 (see `a claim is below the reading floor`).
+- **Positive accountability definition.** `a report has an acceptable base` (the shared
+  conditions); `accountable report` (base, no validly accepted own exception);
+  `accepted with exceptions` (base and a validly accepted exception, or a locked
+  accepted exception). The runner asserts, on every case and layer, that a report's value
+  is `accountable` exactly when it is neither `failed` nor `accepted_with_exceptions`.
 
-## Names (one list checked across every layer)
+## Departures from the brief
 
-- Claim failure reasons (7): materiality_not_stated, evidence_level_not_stated,
-  missing_preparer, missing_responsible_actor, missing_supporting_evidence,
-  missing_traceable_provenance, unresolved_exception.
-- Report failure reasons (6): missing_material_claim, review_below_required_minimum,
-  unresolved_report_exception, rests_on_unassessed_link, rests_on_failed_link,
-  missing_required_prior_link.
-- Notices (3): unusable_evidence_item, ineligible_reviewer,
-  unresolved_exception_on_immaterial_claim.
-- Data violations (10): materiality_not_stated, materiality_contradictory,
-  missing_preparer, evidence_level_not_stated, actor_kind_not_stated,
-  actor_kind_contradictory, derived_fact_asserted, malformed_value, self_citation,
-  circular_chain.
-- Accountability values (3): accountable, accepted_with_exceptions, failed.
-- Review values (3): independent, single_principal, unreviewed.
-- Required review values (2): independent, single_principal.
-- Evidence levels (4): ledger_only, client_confirmed, document_held, connected_system.
-- Australian profile links (5): source_records, ledger, financial_statements,
-  tax_return, lodgement.
+- The classic Logical English engine's own tokenizer rejects an apostrophe in a template
+  ("one person's work"); the wording is `is work by one person`.
+- The classic engine does not treat two "a person" phrases in one rule as the same
+  variable; the second reference uses "the person". The classic engine also needs the
+  reason/notice constants written as separate words for a negation to match; rule
+  constants are written spaced (the runner normalises).
+- The classic engine has a built-in 0.5 second reasoner limit and 0.4 second answer
+  limit. The 11-link chain exceeds it when the interpreter times the whole query. The
+  agreement run used a local copy of the classic clone with those two constants raised
+  to 5 seconds; no other engine change. This is an environment note, not a rule change.
+- "is different from" in LE2 works only when the two variables are introduced as
+  different variables: the distinct-person rules use the all-caps id form (`a person P`,
+  `a person Q`) and an explicit `P is different from Q`, and a rule that also needs a
+  person carries the person with `the person is the actor`.

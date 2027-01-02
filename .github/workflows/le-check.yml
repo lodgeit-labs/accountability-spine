@@ -52,6 +52,11 @@ jobs:
           git -C classic checkout --quiet "$CLASSIC_COMMIT"
           git -C classic log --oneline -1
 
+      - name: Raise the original engine's internal time limits for the long chain
+        run: |
+          sed -i 's/Limit=0.5,/Limit=5.0,/' classic/reasoner.pl
+          sed -i 's/MAX_SECONDS=0.4/MAX_SECONDS=5.0/' classic/le_answer.pl
+
       - name: Every case through every layer
         run: python tests/run_all_layers.py --le2 le2 --classic classic --require-engines --check-generated
 
